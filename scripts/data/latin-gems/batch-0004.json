@@ -50,7 +50,7 @@
   {
     "id": "Gems/Emerald",
     "title": "Smaragdus",
-    "summary": "Smaragdus inter gemmas virentes principatum obtinet. Viriditate translucet, politus imagines reddit, et in multis regionibus invenitur.",
+    "summary": "Smaragdus inter gemmas virentes principatum obtinet. Viriditate translucet, politus imagines reddit, et in multis regionibus invenitur. Duodecim species traduntur; Arnoldus sex nominat: Scythicos, Britannicos, Nyliacos, eos qui in venis aeris nascuntur, \"mal colosi\" (lectio incerta), et Chalcedonios. Scythicos optimos dicit; formam planam vel concavam meliorem esse. Locus de hostibus lacunam habet; Stange editor verba “[hostes valet]” supplet (a) Lücke.",
     "overview": [
       [
         "Nomina",
@@ -58,11 +58,15 @@
       ],
       [
         "Species",
-        "Intense viridis et translucens; planities polita imagines reddit."
+        "Viridissima et translucens; duodecim species, quarum sex apud Arnoldum nominantur. Forma plana vel concava melior est."
       ],
       [
         "Locus",
         "Scythia; Bactria; Aegyptus; alia loca quoque traduntur."
+      ],
+      [
+        "Virtus",
+        "De hostibus locus lacunosus est; Stange editor verba “[hostes valet]” supplet (a) Lücke."
       ]
     ],
     "sources": [
@@ -80,6 +84,11 @@
         "title": "Camillus Leonardi, Speculum lapidum",
         "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#galacidem-cross-reference-to-smaragdus",
         "text": "Galacidem idem quod Smaragdus."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Smaragdus",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-smaragdus",
+        "text": "Smaragdus gemma est. Nam huius color viridissimus. Et sunt duodecim species: Scythici, Brittanici, Nyliaci, qui in venis aeris nascuntur, et mal colosi, et calcidonii. Meliores sunt Scythici. Hic eripitur de grifibus. Et equos visus penetrat, et eorum luce tingitur aer, nec lux mutat nec umbra. Forma plana vel concava melior est. Opes auget et in causis dat verba persuasiora. Collo suspensus curat emitriteum et caducum morbum. Visum debilem confortat et oculos conservat illesos. Libidinosos motus compescit et memoriam reddit. Contra daemonum illusiones et [hostes valet]ᵃ. Et tempestatem avertit atque divinare et quaedam praedicere volentibus confert. a) Lücke."
       }
     ]
   },
@@ -212,7 +221,7 @@
   {
     "id": "Gems/Epistrites",
     "title": "Epistrites sive Epistides",
-    "summary": "Epistrites rutilans ac rubicundus est; in mari aut Corintho inveniri dicitur. Gestatus ante pectus a periculis tueri traditur.",
+    "summary": "Epistrites rutilans ac rubicundus est; in mari, Corintho aut Bymari inveniri dicitur. Gestatus ante pectus a periculis tueri traditur.",
     "overview": [
       [
         "Nomina",
@@ -224,7 +233,7 @@
       ],
       [
         "Locus",
-        "In mari; Corinthi quoque reperiri dicitur."
+        "In mari; Corinthi; Bymari (apud Arnoldum)."
       ]
     ],
     "sources": [
@@ -237,6 +246,11 @@
         "title": "Camillus Leonardi, Speculum lapidum",
         "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#epistides-sive-epistrites",
         "text": "Epistides sive Epistrites [lectio nominis incerta] in colore rubicundus ac rutilans est. In Corintho nascitur."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-epystrites",
+        "text": "Epystrites. Lapis rutilans et rubicundus, in Bymari natus. Parte cordis gestatus tutum servat, seditiones compescit, locustas et volucres a fructibus terrae arcet, nebulas steriles, grandinem et turbinem prohibet. Soli oppositus ignem et radios emittit. Si in aquam ferventem proiciatur, eius ebullitio cessat, et postea aqua frigescit."
       }
     ]
   },
@@ -413,11 +427,11 @@
   {
     "id": "Gems/Filaterius",
     "title": "Filaterius",
-    "summary": "Filaterius colore chrysoliti est. Animi terrores fugare atque hilaritatem inducere dicitur.",
+    "summary": "Filaterius colore chrysoliti est. Animi terrores fugare atque hilaritatem inducere dicitur. Arnoldus Filaterium cum chrysolito eandem gemmam esse atque eiusdem virtutis dicit.",
     "overview": [
       [
         "Nomina",
-        "Filaterius."
+        "Filaterius; Filaterium (apud Arnoldum)."
       ],
       [
         "Species",
@@ -433,6 +447,11 @@
         "title": "Camillus Leonardi, Speculum lapidum",
         "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#filaterius",
         "text": "Filaterius lapis est habens colorem Crisoliti; terrores fugat ac passiones melancholicas. Hilaritatem sapientiamque inducit, ac morigeratum gestantem efficit, et spiritualia confortat."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-filaterium",
+        "text": "Filaterium. Gemma et chrysolitus unum idemque sunt et eiusdem virtutis."
       }
     ]
   },

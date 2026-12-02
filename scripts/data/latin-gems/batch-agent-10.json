@@ -72,15 +72,15 @@
   {
     "id": "Gems/Liparea",
     "title": "Liparea",
-    "summary": "Liparea, sive Lippares vel Liparia, in Libya invenitur. Feras a canibus venatoribusque persecutatas ad lapidem quasi ad patronum currere dicitur. Suffita omnes bestias evocare traditur.",
+    "summary": "Liparea, quam Arnoldus Lyppariam vocat, in Libya et Scythicis partibus invenitur. Ferae ad eam cito properant et eam intuentur; suffita omnes bestias evocare traditur.",
     "overview": [
       [
         "Nomina",
-        "Liparea; Lippares sive Liparia apud Camillum."
+        "Liparea; Lippares; Liparia; Lipparea; Lypparia (apud Arnoldum)."
       ],
       [
         "Locus",
-        "In Libya invenitur."
+        "In Libya et Scythicis partibus invenitur."
       ],
       [
         "Virtus",
@@ -102,6 +102,11 @@
         "title": "Camillus Leonardi, Speculum lapidum, Lippares sive Liparia",
         "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#lippares-sive-liparia",
         "text": "Lippares sive Liparia, ad quam sponte sua quasi quodam naturali instinctu animalium omne genus accedit; et ideo nonnulli dicunt homini hunc lapidem non esse necesse ad feras capiendas alia invenire ingenia. Est lapis frequenter inventus in Lybia. Alii dicunt quod eius virtus est mirabilis in tuendis animalibus. Nam cum bestia seu fera a canibus ac venatore infestatur, ad hunc lapidem inveniendum festinat accedere tamquam ad protectorem suum ac defensorem. Nam quamdiu tale animal dictum lapidem conspicit, nec canes nec venator videre potest, quod valde mirabile esset; et a doctoribus ponitur. Et in hoc dictum Plinii credo verissimum, cum dicit quod nullum est tam audax mendacium quod auctoritate careat."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Lypparia",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-lypparia",
+        "text": "Lapis e Scythicis partibus. Eius proprietas est, quod omne genus ferarum ad praesentiam eius cito properat et ipsum intuetur. ^arnold-lypparia"
       }
     ]
   },

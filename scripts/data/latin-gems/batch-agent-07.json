@@ -72,7 +72,7 @@
   {
     "id": "Gems/Nitrum",
     "title": "Nitrum",
-    "summary": "Nitrum colore salis et perspicuum est. Ex salsedine terrae fit; dissolvere et attrahere dicitur.",
+    "summary": "Nitrum colore salis et perspicuum est. Ex salsedine terrae fit; dissolvere et attrahere dicitur, et contra icteritiam valere dicitur.",
     "overview": [
       [
         "Species",
@@ -84,7 +84,7 @@
       ],
       [
         "Proprietas",
-        "Virtus dissolvendi ac attrahendi ei tribuitur."
+        "Virtus dissolvendi ac attrahendi ei tribuitur; contra icteritiam valere dicitur."
       ]
     ],
     "sources": [
@@ -92,17 +92,22 @@
         "title": "Camillus Leonardi, Speculum lapidum",
         "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#nitrum",
         "text": "Nitrum inter lapides a doctoribus connumeratur, licet non sit, ut et de multis diximus. In colore salis ac perspicuum est; cuius virtus dissolvendi ac attrahendi est. Artificiose ex salsedine terrae fit, ubi bestiae ac homines minxerunt."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Nitrum",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-nitrum",
+        "text": "Lapis subalbidus, perspicuus. Virtus eius dissolvendi et attrahendi est, et contra icteritiam valet. ^arnold-nitrum"
       }
     ]
   },
   {
     "id": "Gems/Nusae",
     "title": "Nusae",
-    "summary": "Nusae gemmae duo genera habere dicuntur: unum subalbidum, alterum nigrum et imagine bufonis notatum.",
+    "summary": "Nusae, quam Arnoldus Nosen appellat, gemma duo genera habere dicitur: unum subalbidum, alterum varium vel nigrum, imagine bufonis notatum. Ex capite bufonis antequam bibat aut aquam tangat trahi dicitur. Veneno praesente lapis varius digitum tangentis adurit; duo genera simul includenda sunt.",
     "overview": [
       [
         "Nomina",
-        "Nusae."
+        "Nusae; Nose (apud Arnoldum)."
       ],
       [
         "Species",
@@ -110,7 +115,7 @@
       ],
       [
         "Proprietas",
-        "Veneno praesente variari dicitur genus subalbidum."
+        "Veneno praesente lapis varius digitum tangentis adurit; contra morsus reptilium et venenum valet; duo genera simul includenda sunt."
       ]
     ],
     "sources": [
@@ -118,6 +123,11 @@
         "title": "Albertus Magnus, De mineralibus, tractatus II",
         "href": "../Texts/Albertus%20-%20Book%20of%20Minerals%20-%20Latin.html",
         "text": "NUSAE. Sunt quidam qui dicunt quod lapis sit ita vocatus, et quod sit de genere lapidum buffonis, et in multis invenitur buffonibus. Et sunt duo genera : unus subalbidus sicut si lac intraverit sanguinem et vicerit eum, ideo sanguinis obscuras venas dicunt in eo apparere : et alter est niger, et aliquando in eo depingitur buffo sparsis pedibus ante et post. Dicunt etiam quod si ambo simul includantur praesente veneno, eos adurere manum tangentis. Probationem autem hujus lapidis esse dicunt, quod exhibitus buffoni vivo, buffo elevatur contra eum, et tangit eum si potest. Dicitur etiam quod praesente veneno varius efficitur qui subalbidus est."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Nose",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-nose",
+        "text": "Lapis est. Duo genera, unum subalbidum, aliud varium. De bufonis capite trahuntur, antequam bibat dudum vel aquam tangat. Et forte in eis quandoque apparet forma buphonis cum pedibus sparsis. Hic lapis valet contra morsus reptilium et venenum. Nam praesente veneno varius lapis tangentis digitum adurit. Et ambo simul includendi sunt. ^arnold-nose"
       }
     ]
   },
@@ -724,7 +734,7 @@
   {
     "id": "Gems/Pearl",
     "title": "Margarita",
-    "summary": "Margarita in conchis invenitur; candidae pallidis aut rufis meliores esse dicuntur.",
+    "summary": "Margarita in conchis invenitur; candidae pallidis aut rufis meliores esse dicuntur. Tonitruo conchae margaritas abortu eicere dicuntur; praestantiores ex India et Britannia mittuntur. Spiritus confortare atque contra cardiacam passionem, syncopim, sanguinis fluxum, lienteriam et diarrhoeam valere dicitur.",
     "overview": [
       [
         "Nomina",
@@ -740,7 +750,7 @@
       ],
       [
         "Proprietas",
-        "Castum gestantem reddere dicitur."
+        "Castum gestantem reddere dicitur; spiritus confortare atque contra cardiacam passionem, syncopim, sanguinis fluxum, lienteriam et diarrhoeam valere traditur."
       ]
     ],
     "sources": [
@@ -748,6 +758,11 @@
         "title": "Thomas Cantimpratensis, Liber de natura rerum, XIV",
         "href": "../Texts/Thomas%20Cantimpre%20-%20Liber%20de%20natura%20rerum%20-%20Latin.html#margarita",
         "text": "Margarita invenitur in conchis. meliores sunt candide quam pallide sive rufe. Et quia nunquam due in una concha reperiuntur. dicuntur uniones. Margarita in aqua mollis est. excepta durescit in lapidera. Vltra semiunciam non reperiuntur. Summa laus coloris est. quando sicut alumen micat. Alique sunt oblonge alique vero rotunde. In aceto posite cicius resolvuntur. Hie lapis tritus et confectus secundum modum debitum. sanat debilitatem stomachi. Habet etiam virtutem concordie atque patrandi sanitatem mentis et corporis. Mentis quidem. quia castum gestantem reddit."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Margarita",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-margarita",
+        "text": "Gemma candida; conchis maritimis eruitur. Quaedam perforatae sunt, et in tonitruo abortum faciunt. Meliores ex India et Britannia mittuntur. Habent virtutem confortandi spiritus. Et contra cardiacam et syncopim et contra fluxum sanguinis valent, et lienteriam et diarrhoeam. ^arnold-margarita"
       }
     ]
   },
@@ -1130,7 +1145,7 @@
     "overview": [
       [
         "Nomina",
-        "Pyrites."
+        "Pyrites; Virites."
       ],
       [
         "Species",
@@ -1146,6 +1161,11 @@
         "title": "Isidorus Hispalensis, Etymologiae",
         "href": "../Texts/Isidore%20-%20Etymologies%20-%20Latin.html#caput-iv-de-lapidibus-insignioribus",
         "text": "Pyrites Persicus lapis fulvus, aeris simulans qualitatem, cuius plurimus ignis, siquidem facile scintillas emittit: hic tenentis manum, si vehementius prematur, adurit, propter quod ab igne nomen accepit. Est alius pyrites vulgaris, quem vivum lapidem appellant, qui ferro vel lapide percussus scintillas emittit, quae excipiuntur sulpure vel aliis fungis vel foliis, et dicto celerius praebet ignem."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Virites vel pyrites",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-virites-vel-pyrites",
+        "text": "Virites vel pyrites idem gemma est. Color fulgens ut ignis. Leviter tangenda est; si nimis prematur, digitos tangentis adurit."
       }
     ]
   },

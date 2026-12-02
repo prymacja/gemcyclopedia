@@ -8,6 +8,7 @@ const siteRoot = path.resolve(__dirname, "..");
 const vaultTexts = process.env.GEMCYCLOPEDIA_VAULT_TEXTS || "D:/Obsidian/Gemcyclopedia/Texts";
 const pageId = "Texts/Arnoldus Saxo - De gemmarum virtutibus";
 const file = "Arnoldus Saxo - De gemmarum virtutibus.html";
+const latinSourceFile = "Arnoldus Saxo - De gemmarum virtutibus - Latin.md";
 
 function escapeHtml(value) {
   return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
@@ -44,14 +45,22 @@ function inline(source) {
   return text.replace(/\uE000(\d+)\uE001/g, (_, index) => links[Number(index)]);
 }
 
-function markdownToHtml(markdown) {
+function markdownToHtml(markdown, canonicalEntries = null) {
   const out = [];
   let paragraph = [];
+  let arnoldEntryIndex = 0;
   const flush = () => {
-    if (paragraph.length) out.push(`<p>${inline(paragraph.join(" ").trim())}</p>`);
+    if (paragraph.length) {
+      const sourceEntry = paragraph.join(" ").trim();
+      const isEntry = /^\*\*[^*]+\*\*/.test(sourceEntry);
+      const canonicalName = isEntry ? canonicalEntries?.[arnoldEntryIndex++] : null;
+      if (isEntry && canonicalEntries && !canonicalName) throw new Error("Arnold translation has more gem entries than the Latin source.");
+      const sourceAnchor = canonicalName ? `arnold-${slug(canonicalName)}` : "";
+      out.push(`<p${sourceAnchor ? ` id="${sourceAnchor}"` : ""}>${inline(sourceEntry)}</p>`);
+    }
     paragraph = [];
   };
-  for (const line of markdown.replace(/\r/g, "").split("\n")) {
+  for (const line of markdown.replace(/\r/g, "").replace(/\s+\^arnold-[a-z0-9-]+$/gm, "").split("\n")) {
     const heading = line.match(/^(#{1,6})\s+(.+)$/);
     if (!line.trim()) { flush(); continue; }
     if (heading) {
@@ -63,7 +72,20 @@ function markdownToHtml(markdown) {
     }
   }
   flush();
+  if (canonicalEntries && arnoldEntryIndex !== canonicalEntries.length) {
+    throw new Error(`Arnold translation has ${arnoldEntryIndex} entry paragraphs; Latin source has ${canonicalEntries.length}.`);
+  }
   return out.join("\n");
+}
+
+function slug(value) {
+  return String(value).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function canonicalArnoldEntries() {
+  const raw = fs.readFileSync(path.join(vaultTexts, latinSourceFile), "utf8");
+  const { body } = extract(raw);
+  return [...body.matchAll(/^\*\*([^*]+)\*\*/gm)].map((match) => match[1].replace(/\.$/, "").trim());
 }
 
 function pageHtml({ locale, title, description, content }) {
@@ -138,6 +160,7 @@ function updateContentIndex(pages, routes) {
 }
 
 function main() {
+  const canonicalEntries = canonicalArnoldEntries();
   const configurations = [
     { locale: "en", source: "Arnold of Saxony - On the Virtues of Gems.md", title: "Arnold of Saxony — On the Virtues of Gems", href: `Texts/${file}` },
     { locale: "pl", source: "Arnold z Saksonii - O mocach kamieni szlachetnych.md", title: "Arnold z Saksonii — O mocach kamieni szlachetnych", href: `pl/Texts/${file}` },
@@ -147,7 +170,7 @@ function main() {
   for (const config of configurations) {
     const raw = fs.readFileSync(path.join(vaultTexts, config.source), "utf8");
     const { meta, body } = extract(raw);
-    const content = markdownToHtml(body);
+    const content = markdownToHtml(body, canonicalEntries);
     const plain = body.replace(/^#+\s+/gm, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*_`]/g, "").replace(/\s+/g, " ").trim();
     const description = plain.slice(0, 290);
     const outDir = config.locale === "pl" ? path.join(siteRoot, "pl", "Texts") : path.join(siteRoot, "Texts");

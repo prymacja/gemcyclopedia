@@ -523,11 +523,11 @@
   {
     "id": "Gems/Hiena",
     "title": "Hyaenia",
-    "summary": "Hyaenia lapis in oculis hyaenae invenitur. Sub lingua posita futura praedicere dicitur.",
+    "summary": "Hyaenia lapis in oculis hyaenae invenitur. Sub lingua posita futura praedicere dicitur; Jena quoque apud Arnoldum vocatur.",
     "overview": [
       [
         "Nomina",
-        "Hyaenia; Hyena."
+        "Hyaenia; Hyena; Jena (apud Arnoldum)."
       ],
       [
         "Species",
@@ -543,6 +543,11 @@
         "title": "Isidorus Hispalensis, Etymologiae XVI, caput XV",
         "href": "../Texts/Isidore%20-%20Etymologies%20-%20Latin.html#caput-xv-de-aureis",
         "text": "Hyaenia lapis in oculis hyaenae bestiae invenitur; qui si sub lingua hominis subditus fuerit, futura eum praecinere dicunt."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Jena",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-jena",
+        "text": "Lapis. Qui eum sub lingua gerit divinare et quaedam praedicere potest. ^arnold-jena"
       }
     ]
   },
@@ -800,11 +805,11 @@
   {
     "id": "Gems/Iris",
     "title": "Iris",
-    "summary": "Iris crystallo similis et hexagona est. In Arabia et mari Rubro invenitur; solis radiis opposita colores arcus in pariete reddit.",
+    "summary": "Iris crystallo similis et hexagona est. In Arabia et mari Rubro invenitur; solis radiis opposita arcus colores rubros, flavos, virides et citrinos in pariete reddit.",
     "overview": [
       [
         "Nomina",
-        "Iris."
+        "Iris; Jyrim (apud Arnoldum)."
       ],
       [
         "Species",
@@ -816,7 +821,7 @@
       ],
       [
         "Proprietas",
-        "Solis radiis opposita radios iridis similes in pariete emittit."
+        "Solis radiis opposita arcus colores rubros, flavos, virides et citrinos in pariete reddit."
       ]
     ],
     "sources": [
@@ -824,6 +829,11 @@
         "title": "Camillus Leonardi, Speculum lapidum",
         "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#iris",
         "text": "Iris cristallini coloris lapis est: inventus apud Arabiam in mari rubro, & hodiernis temporibus in montibus Germaniae apud Rhenum fluvium, habens Sexagonam formam, & durissimus existit: Cum autem pars ejus sub radiis solis teneatur: & altera in umbra sub tecto in opposito pariete radios similes iridis caelestis emittit: & ob hoc nomen sumpsit."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Jyrim",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-jyrim",
+        "text": "Lapis crystallo similis, figura sexangula, ex Mari Rubro transmittitur. Solis radiis subiectus vario colore arcus caelestis proximum parietem inficit, ut colore rubeo, flavo, viridi ac citrino, velut in radii dispersione per remos. ^arnold-jyrim"
       }
     ]
   },
@@ -887,15 +897,15 @@
   {
     "id": "Gems/Jet",
     "title": "Gagates",
-    "summary": "Gagates niger, planus et levis est; igni admotus ardet. Sicilia primum repertus est, sed in Britannia quoque abundat.",
+    "summary": "Gagates niger, planus et levis est; igni admotus ardet. Kacabre idem lapis est, sed mollior neque colore neque virtutibus diversus, ut Arnoldus scribit.",
     "overview": [
       [
         "Nomina",
-        "Gagates."
+        "Gagates; Kacabre (apud Arnoldum)."
       ],
       [
         "Species",
-        "Niger, planus et levis; igni admotus ardet."
+        "Niger, planus et levis; igni admotus ardet; Kacabre mollior est, sed colore et virtutibus idem."
       ],
       [
         "Locus",
@@ -907,6 +917,11 @@
         "title": "Isidorus Hispalensis, Etymologiae XVI, caput IV",
         "href": "../Texts/Isidore%20-%20Etymologies%20-%20Latin.html#caput-iv-de-lapidibus-insignioribus",
         "text": "Gagates lapis primum inventus est in Sicilia, Gagatis fluminis fluore reiectus; unde et nominatus, licet in Brittania sit plurimus. Est autem niger, planus, levis et ardens igni admotus."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Kacabre",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-kacabre",
+        "text": "Lapis est et gagates idem, scilicet mollior, nec virtutibus ab eo discrepans aut colore. ^arnold-kacabre"
       }
     ]
   },
@@ -966,11 +981,11 @@
   {
     "id": "Gems/Kamam",
     "title": "Kamam",
-    "summary": "Kamam albus est et variis coloribus distinctus. In locis sulphureis et calidis invenitur, saepe cum onychibus mixtus.",
+    "summary": "Kamam albus est et variis coloribus distinctus. In locis sulphureis et calidis invenitur, saepe cum onychibus mixtus. Virtus eius ex sculpturarum varietate maxime pendet.",
     "overview": [
       [
         "Nomina",
-        "Kamam; Kakama."
+        "Kamam; Kakama; Kauman; Cauma (apud Arnoldum)."
       ],
       [
         "Species",
@@ -979,6 +994,10 @@
       [
         "Locus",
         "Locis sulphureis et calidis invenitur."
+      ],
+      [
+        "Virtus",
+        "Ex sculpturarum varietate maxime pendet."
       ]
     ],
     "sources": [
@@ -986,6 +1005,16 @@
         "title": "Camillus Leonardi, Speculum lapidum",
         "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#kamam-sive-kakama",
         "text": "Kamam sive Kakama. Est albus, variis coloribus distinctus; a Kaumate dicitur, quod incendium importat. Reperitur in locis sulphureis ac calidis, et frequentissime onici admixtus."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Kauman",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-kauman",
+        "text": "Lapis est. Color albus, vel variis coloribus distinctus. ^arnold-kauman"
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Cauma",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-cauma",
+        "text": "Idem, quod incendium. Nam in locis sulphureis calidis reperitur. Huius virtus maxime existit ex diversitate sculpturae in eo. ^arnold-cauma"
       }
     ]
   },
@@ -1088,7 +1117,7 @@
     "overview": [
       [
         "Nomina",
-        "Lapis lazuli; Zemech; Zememelazuli."
+        "Lapis lazuli; Zemech; Zememelazuli; Zimech; Celestis."
       ],
       [
         "Species",
@@ -1104,6 +1133,11 @@
         "title": "Camillus Leonardi, Speculum lapidum",
         "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#lapis-lazuli-zememelazoli-cross-reference",
         "text": "Zememelazuli sive Zemech, Latina vero lapis lazuli. Color huius lapidis flavus in colore caeli cum maxima serenitate existit, non transparens, aureisque crepusculis nitet; ac igne subsistit. A sua pulchritudine caelestis lapis sive stellatus lapis dicitur. Apparatus ut medici ponunt melancholicas curat aegritudines. Ex eo quoque fit color vocatus azurum ultramarinum."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Zimech vel celestis",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-zimech-vel-celestis",
+        "text": "Zimech vel celestis. Color est flavus, corpusculis aureis. Ex eo azurum fit. Virtus eius contra melancholicam passionem, quartanam et syncopim ex vaporibus melancholicis valet."
       }
     ]
   },
@@ -1303,11 +1337,11 @@
   {
     "id": "Gems/Ligurius",
     "title": "Ligurius",
-    "summary": "Ligurius ex urina lyncis nascitur et in lapidem durescit. Rubicundus est, sed alii eum electro similem aut viridem dicunt.",
+    "summary": "Ligurius, quem Arnoldus Lygurium appellat, ex urina lyncis nascitur et in lapidem durescit. Rubicundus est, sed alii eum electro similem aut viridem dicunt. Paleas attrahit; contra dolorem stomachi, icteritiam et fluxum ventris valet.",
     "overview": [
       [
         "Nomina",
-        "Ligurius."
+        "Ligurius; Lygurius (apud Arnoldum)."
       ],
       [
         "Species",
@@ -1316,6 +1350,10 @@
       [
         "Origo",
         "Ex urina lyncis nascitur."
+      ],
+      [
+        "Virtus",
+        "Paleas attrahit; contra dolorem stomachi, icteritiam et fluxum ventris valet."
       ]
     ],
     "sources": [
@@ -1323,6 +1361,11 @@
         "title": "Thomas Cantimpratensis, Liber de natura rerum XIV",
         "href": "../Texts/Thomas%20Cantimpre%20-%20Liber%20de%20natura%20rerum%20-%20Latin.html#ligurius",
         "text": "Ligurius lapis est unus ex xij. qui nascitur ex urina lincis et durescit in lapidem. Color eius igneus et rubicundus carbunculo similis. nisi quod de nocte non lucet ut dicit plinius. Evax dicit gemmam hanc electro similem lapidarius vero viridem."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Lygurius",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-lygurius",
+        "text": "Lapis coloris electri. Cum materia ab inguine lyncis distillat, in lapidem solidatur. Paleas attrahit; contra dolorem stomachi, icteritiam et fluxum ventris valet. ^arnold-lygurius"
       }
     ]
   },

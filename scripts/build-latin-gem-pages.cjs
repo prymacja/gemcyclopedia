@@ -70,13 +70,17 @@ function loadData() {
 
 function paragraph(text) { return `<p>${esc(text)}</p>`; }
 
+function cleanSourceText(text) {
+  return String(text ?? "").replace(/\s+\^arnold-[a-z0-9-]+$/g, "");
+}
+
 function renderPage(row) {
   const filename = row.file || `${row.id.slice("Gems/".length)}.html`;
   const pageId = row.id;
   const title = row.title;
   const summary = esc(row.summary);
   const overviewRows = row.overview.map(([label, value]) => `<tr><th scope="row">${esc(label)}</th><td>${esc(value)}</td></tr>`).join("");
-  const witnesses = row.sources.map((source, i) => `<section class="latin-testimony"><h3 id="witness-${i + 1}">${esc(source.title)}</h3>${paragraph(source.text)}<p><a href="${attr(source.href)}">Textum fontis lege</a></p></section>`).join("\n");
+  const witnesses = row.sources.map((source, i) => `<section class="latin-testimony"><h3 id="witness-${i + 1}">${esc(source.title)}</h3>${paragraph(cleanSourceText(source.text))}<p><a href="${attr(source.href)}">Textum fontis lege</a></p></section>`).join("\n");
   const sourceList = row.sources.map((source, i) => `<li><a href="${attr(source.href)}">${esc(source.title)}</a></li>`).join("\n");
   const image = row.featureImage ? `<div class="infobox-image"><figure class="embedded-image"><img alt="${attr(title)}" loading="lazy" src="../../${row.featureImage.split("/").map(encodeURIComponent).join("/")}"/></figure><p><em>${row.imageSource ? `<a href="${attr(row.imageSource)}" target="_blank" rel="noopener noreferrer">Fons imaginis</a>` : `<a href="../../${row.featureImage.split("/").map(encodeURIComponent).join("/")}">Fons imaginis</a>`}.</em></p></div>` : "";
   return `<!DOCTYPE html>

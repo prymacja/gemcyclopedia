@@ -6,7 +6,7 @@
     "overview": [
       [
         "Nomina",
-        "Quiritia."
+        "Quiritia; Quirin."
       ],
       [
         "Locus",
@@ -22,6 +22,11 @@
         "title": "Albertus Magnus, De mineralibus, tractatus II",
         "href": "../Texts/Albertus%20-%20Book%20of%20Minerals%20-%20Latin.html",
         "text": "QUIRITIA lapis est, qui invenitur in nido upupae aliquando, quae tota est avis praestigiosa et multa augurans, ut dicunt magi et augures. Est autem lapis hic proditor secretorum, et phantasias commovens si ponatur super pectus dormientis."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Quirin",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-quirin",
+        "text": "Quirin lapis in nidis upupae repertus. Secretorum proditor est in somno et phantasmata auget."
       }
     ]
   },
@@ -58,7 +63,7 @@
     "overview": [
       [
         "Nomina",
-        "Radaim."
+        "Radaim; Radaym; Donatites."
       ],
       [
         "Species",
@@ -78,6 +83,11 @@
         "title": "Camillus Leonardi, Speculum lapidum",
         "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#radaim",
         "text": "Radaim lapis est niger ac translucens. Invenitur in capite galli; quamvis aliqui dicant in capite gatti maris, ut supra diximus capitulo Doriatides. Cum exciditur subito et ponitur ut formicae carnem edant, consumpta carne reperitur. Gratiam ac honores gestanti praebet et ad imperandum iuvat."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Radaym et Donatites",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-radaym-et-donatites",
+        "text": "Radaym et Donatites idem lapis, niger et translucens. In capite maris galli invenitur, cum formicis ad edendum detur. Gestatus ad quodlibet impetrandum valet."
       }
     ]
   },
@@ -614,7 +624,7 @@
     "overview": [
       [
         "Nomina",
-        "Selenites; Latine lunaris."
+        "Selenites; Sylenites; Latine lunaris."
       ],
       [
         "Locus",
@@ -630,6 +640,11 @@
         "title": "Isidorus Hispalensis, Etymologiae XVI.IV.6",
         "href": "../Texts/Isidore%20-%20Etymologies%20-%20Latin.html#caput-iv-de-lapidibus-insignioribus",
         "text": "Selenites, qui Latine lunaris interpretatur, eo quod interiorem eius candorem cum luna crescere atque deficere aiunt, gignitur in Persida."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Sylenites",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-sylenites",
+        "text": "Sylenites gemma est, ut herbae virenti similis, iaspidis colore; in Persia nascitur. Motus lunares servat: crescente luna crescit, decrescente decrescit et minor fit. Amorem reconciliat; gestatus languentes et debiles curat."
       }
     ]
   },
@@ -1198,7 +1213,7 @@
     "overview": [
       [
         "Nomina",
-        "Turchois."
+        "Turchois; Turcois."
       ],
       [
         "Species",
@@ -1214,6 +1229,11 @@
         "title": "Albertus Magnus, De mineralibus, tractatus II",
         "href": "../Texts/Albertus%20-%20Book%20of%20Minerals%20-%20Latin.html",
         "text": "TURCHOIS lapis est coloris flavi et lucidi candentis, ac si lac penetraret in flavum colorem, et resultet per ipsum ad superficiem. Dicunt autem quod visum conservat, et a nocivis casibus portantem se defendit."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Turcois",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-turcois",
+        "text": "Turcois lapis est coloris flavi in album vergentis, a regione Turciae in qua nascitur nominatus. Visum salvum conservat et a casibus extrinsecis nocivis, dum super ipsum est, tutatur; hilaritatem inducit."
       }
     ]
   },
@@ -1302,7 +1322,7 @@
     "overview": [
       [
         "Nomina",
-        "Vulturis lapis; Quaidros."
+        "Vulturis lapis; Quaidros; Quanidros."
       ],
       [
         "Locus",
@@ -1323,6 +1343,11 @@
         "title": "Camillus Leonardi, Speculum lapidum, Quaidros",
         "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#quaidros",
         "text": "Quaidros idem quod Vulturis, de quo infra."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Quanidros",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-quanidros",
+        "text": "Quanidros lapis e cerebro vulturis extractus. Contra quaslibet causas nocivas valet et mamillas lacte replet."
       }
     ]
   },
@@ -1407,11 +1432,11 @@
   {
     "id": "Gems/Zigrites",
     "title": "Zigrites",
-    "summary": "Zigrites vitri colorem habet; collo gestatus sanguinem stringere et mentis alienationem depellere dicitur.",
+    "summary": "Zigrites vitri colorem habet; collo gestatus sanguinem stringere et mentis alienationem depellere dicitur. Si gemma igni admovetur, flamma extinguitur.",
     "overview": [
       [
         "Nomina",
-        "Zigrites; Evax."
+        "Zigrites; Zignites; Evax."
       ],
       [
         "Species",
@@ -1419,7 +1444,7 @@
       ],
       [
         "Virtus",
-        "Collo gestatus sanguinem stringit et mentis alienationem depellere dicitur."
+        "Collo gestatus sanguinem stringit et mentis alienationem depellere dicitur; si gemma igni admovetur, flamma extinguitur."
       ]
     ],
     "sources": [
@@ -1427,6 +1452,11 @@
         "title": "Albertus Magnus, De mineralibus, tractatus II",
         "href": "../Texts/Albertus%20-%20Book%20of%20Minerals%20-%20Latin.html",
         "text": "ZIGRITES lapis est coloris vitrei, alio nomine etiam evax vocatus. Et dicitur quod gestatus collo, stringit sanguinem, et depellit mentis alienationem."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Zignites",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-zignites",
+        "text": "Si igni admoveatur, flamma extinguitur."
       }
     ]
   },

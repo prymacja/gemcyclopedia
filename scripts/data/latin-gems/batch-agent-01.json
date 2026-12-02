@@ -392,11 +392,11 @@
   {
     "id": "Gems/Alabaster",
     "title": "Alabastrum",
-    "summary": "Alabastrum, quod Nicomar etiam vocatur, candidum et nitidum marmor est. Frigiditate sua unguenta aromatica servat; Bartholomaeus ait optimum ex India afferri.",
+    "summary": "Alabastrum, quod Nicomar et Nycomar vocatur, candidum et nitidum marmor est. Frigiditate sua unguenta aromatica servat; victoriam praebere et amicitiam conservare ac generare dicitur.",
     "overview": [
       [
         "Nomina",
-        "Alabastrum; Nicomar (apud Albertum et Bartholomaeum); Ebastrum (apud Bartholomaeum)."
+        "Alabastrum; Nicomar; Nycomar (apud Arnoldum); Ebastrum (apud Bartholomaeum)."
       ],
       [
         "Species",
@@ -408,7 +408,7 @@
       ],
       [
         "Proprietas",
-        "Frigiditate sua aromatica unguenta servat incorrupta."
+        "Frigiditate sua aromatica unguenta servat incorrupta; victoriam praebere et amicitiam conservare ac generare dicitur."
       ]
     ],
     "sources": [
@@ -421,6 +421,11 @@
         "title": "Bartholomaeus Anglicus, De proprietatibus rerum XVI, caput 3",
         "href": "../Texts/Bartholomaeus%20-%20De%20proprietatibus%20rerum%20Book%20XVI%20-%20Latin.html#ebastrum",
         "text": "Ebastrum, ut dicit Isidorus libro XVI capitulo V, est lapis candidus intercinctus variis coloribus, . Ex hoc enim cavantur vasa unguentaria, quia unguenta custodiunt peroptime incorrupta. Nascitur autem circa Thebas Aegyptias et Damascum; sine ceteris candidior, sed praestantissimus de India transportatur. Hic lapis a Diascoride Nicomar dicitur, et dicit valere hunc ad victoriam obtinendam, et dicit etiam quod generat et conservat amicitiam."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Nycomar vel alabasteum",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-nycomar-vel-alabasteum",
+        "text": "Idem lapis albus. Prebet victoriam, et amicitiam conservat et generat. ^arnold-nycomar-vel-alabasteum"
       }
     ]
   },

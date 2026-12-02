@@ -222,11 +222,11 @@
   {
     "id": "Gems/Chalazia",
     "title": "Chalazias",
-    "summary": "Chalazias grandinis candorem et figuram praefert, adamantina duritie; in igne frigus suum retinere dicitur.",
+    "summary": "Chalazias grandinis candorem et figuram praefert, adamantina duritie; in igne frigus suum retinere dicitur. Arnoldus Galaciam nominat; descriptio eius cum Chalaziae descriptione congruit: candorem et figuram grandinis habet, semper frigida est.",
     "overview": [
       [
         "Nomina",
-        "Chalazias."
+        "Chalazias; Galacia (apud Arnoldum)."
       ],
       [
         "Species",
@@ -242,6 +242,11 @@
         "title": "Isidorus Hispalensis, Etymologiae XVI, caput X",
         "href": "../Texts/Isidore%20-%20Etymologies%20-%20Latin.html#caput-x-de-candidis",
         "text": "Chalazias grandinis et candorum praefert et figuram, duritia quoque invicta, ut adamas; etiam in ignes posita manere suum frigus."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-galacia",
+        "text": "Galacia. Gemma candorem et figuram grandinis habet. Semper frigida est nec ab igne umquam calefit."
       }
     ]
   },

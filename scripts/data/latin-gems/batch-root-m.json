@@ -2,7 +2,7 @@
   {
     "id": "Gems/Magnet",
     "title": "Magnes",
-    "summary": "Magnes ferrum attrahit; color eius ferrugineus est, et melior esse dicitur qui magis caeruleus est.",
+    "summary": "Magnes ferrum attrahit; color eius ferrugineus est, et melior esse dicitur qui magis caeruleus est. Coniuges reconciliat, gratiam, persuasionem sermonisque decorem auget; cum mulsa (aqua melle temperata) hydropisim, splenem, alopeciam (in fonte: allopitiam) et arsuram curare dicitur. In artibus magicis potens esse traditur.",
     "overview": [
       [
         "Nomina",
@@ -18,7 +18,7 @@
       ],
       [
         "Virtus",
-        "Ferrum attrahit, atque catenam anulorum facere potest."
+        "Ferrum attrahit; coniuges reconciliat, sermonis gratiam et persuasionem auget; cum mulsa hydropisim, splenem, alopeciam et arsuram curare dicitur. In artibus magicis potens esse traditur."
       ]
     ],
     "sources": [
@@ -26,6 +26,11 @@
         "title": "Isidorus Hispalensis, Etymologiae, XVI",
         "href": "../Texts/Isidore%20-%20Etymologies%20-%20Latin.html#caput-iv-de-lapidibus-insignioribus",
         "text": "Magnes lapis Indicus ab inventore vocatus. Fuit autem in India primum repertus, clavis crepidarum baculique cuspide haerens, cum armenta idem Magnes pasceret; postea et passim inventus. Est autem colore ferrugineus, sed probatur cum ferro adiunctus eius fecerit raptum. Nam adeo adprehendit ferrum ut catenam faciat anulorum: unde et cum vulgus ferrum vivum appellat. Liquorem quoque vitri ut ferrum trahere creditur; cuius tanta vis est, ut refert beatissimus Augustinus (Civ. 21, 4), quod quidam eundem magneten lapidem tenuerit sub vase argenteo, ferrumque super argentum posuerit, deinde subtermovente manu cum lapide ferrum cursim desuper movebatur. Unde factum est ut in quodam templo simulacrum e ferro pendere in aere videretur. Est quippe et alius in Aethiopia magnes qui ferrum omne abigit respuitque. Omnis autem magnes tanto melior est quanto magis caeruleus est."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Magnes",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-magnes",
+        "text": "Lapis est ferruginei colloris. Transmittitur de Tragoditis vel Yndia. Hic ferrum trahit. Reconciliat maritum uxoribus et e contrario. Et auget gratiam et persuasionem et decorem sermonis et facultatem disceptandi. Et cum mulsa curat ydropisim et splenem et allopitiam et arsuram. Pulvis eius aspersus carbonibus per angulos domus ei, qui in ea est, false edificii ruina videbitur ex vertigine et cerebri commotione. Et si caste mulieris dormientis capiti supponatur, suo se marito tunc applicat, sed si adultera est, subito a lecto timore fantacie se movebit. Et est potens in artibus magicis. ^arnold-magnes"
       }
     ]
   },
@@ -63,11 +68,11 @@
   {
     "id": "Gems/Malachite",
     "title": "Malachites",
-    "summary": "Malachites lapis mollis est, smaragdi claritati aliquatenus similis. In Arabia, Cypro et Persia reperitur; infantes a casibus adversis tueri dicitur.",
+    "summary": "Malachites, quem Arnoldus Molochiten appellat, lapis mollis est, smaragdi claritati aliquatenus similis. In Arabia, Cypro et Persia reperitur; infantes a casibus adversis tueri dicitur.",
     "overview": [
       [
         "Nomina",
-        "Malachites; Melochites (apud Albertum)."
+        "Malachites; Melochites (apud Albertum); Molochites (apud Arnoldum)."
       ],
       [
         "Species",
@@ -92,6 +97,11 @@
         "title": "Albertus Magnus, De mineralibus, tractatus II",
         "href": "../Texts/Albertus%20-%20Book%20of%20Minerals%20-%20Latin.html",
         "text": "MELOCHITES quem quidam melonitem vocant, lapis est Arabicus grossae viriditatis, sed non translucidus, sicut smaragdus, et est mollis. Fertur autem quod virtutem habet custodiendi gestantem se a nocivis casibus, et similiter cunabula infantium."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Molochites",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-molochites",
+        "text": "Gemma viridis, smaragdo similis et valde mollis. Membra a casibus nocivis et cunas infantium custodit. ^arnold-molochites"
       }
     ]
   },
@@ -208,7 +218,7 @@
   {
     "id": "Gems/Median Stone",
     "title": "Medus",
-    "summary": "Medus lapis ex Media nomen sumpsit; duae eius species dicuntur, nigra et viridis, cui Medinus nomen est.",
+    "summary": "Medus lapis ex Media nomen sumpsit; duae eius species dicuntur, nigra et viridis, cui Medinus nomen est. Contra caecitatem oculorum, podagram veterem et morbos renum valere dicitur; fessos et debiles refovet. Species nigra venenosa esse dicitur, si sumatur.",
     "overview": [
       [
         "Nomina",
@@ -221,6 +231,10 @@
       [
         "Locus",
         "Media."
+      ],
+      [
+        "Proprietas",
+        "Contra caecitatem oculorum, podagram veterem et morbos renum valere dicitur; fessos et debiles refovet. Species nigra, si bibatur, vomitum et stomachi subversionem afferre dicitur."
       ]
     ],
     "sources": [
@@ -228,6 +242,11 @@
         "title": "Camillus Leonardi, Speculum lapidum",
         "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#medus",
         "text": "Medus a regione sui nominis, in qua primo inventus est, nomen sumpsit. Lapis est cuius binae sunt species: niger et viridis; sed viridis Medinus dicitur."
+      },
+      {
+        "title": "Arnoldus Saxo, De gemmarum virtutibus, Medus",
+        "href": "../Texts/Arnoldus%20Saxo%20-%20De%20gemmarum%20virtutibus%20-%20Latin.html#arnold-medus",
+        "text": "Lapis est. Color huius unius viridis, alterius niger. Transmittitur a regione Medorum. Virtus eius contra caecitatem oculorum et veterem podagram et nephreticam. Refovet fessos et debiles; sed si nigri lapidis fragmenta in aqua calida resoluta fuerint et ad lavandum hosti suspecto tibi dederis [excoriationem oculorum portendit, et si ad potandum dederis], peribit vomitu et stomachi subversione. ^arnold-medus"
       }
     ]
   },

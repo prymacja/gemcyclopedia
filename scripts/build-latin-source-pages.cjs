@@ -190,7 +190,7 @@ function inlineMarkdown(source) {
 }
 
 function extractMarkdown(markdown) {
-  let body = markdown.replace(/^\uFEFF/, "");
+  let body = markdown.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
   const frontMatter = {};
   if (body.startsWith("---\n")) {
     const end = body.indexOf("\n---", 4);
@@ -207,10 +207,11 @@ function extractMarkdown(markdown) {
   return { frontMatter, body };
 }
 
-function markdownToHtml(markdown) {
-  const lines = markdown.replace(/\r/g, "").split("\n");
+function markdownToHtml(markdown, canonicalArnoldEntries = null) {
+  const lines = markdown.replace(/\r/g, "").replace(/\s+\^arnold-[a-z0-9-]+$/gm, "").split("\n");
   const out = [];
   let paragraph = [];
+  let arnoldEntryIndex = 0;
   let quote = [];
   let list = [];
   let listType = "ul";
@@ -220,7 +221,12 @@ function markdownToHtml(markdown) {
       const parts = paragraph.filter((part) => part.text.trim());
       if (parts.length) {
         const joined = parts.map((part, index) => `${inlineMarkdown(part.text.trim())}${index < parts.length - 1 ? (part.hardBreak ? "<br/>" : " ") : ""}`).join("");
-        out.push(`<p>${joined}</p>`);
+        const sourceText = parts.map((part) => part.text.trim()).join(" ");
+        const isArnoldEntry = /^\*\*[^*]+\*\*/.test(sourceText);
+        const canonicalName = isArnoldEntry ? canonicalArnoldEntries?.[arnoldEntryIndex++] : null;
+        if (isArnoldEntry && canonicalArnoldEntries && !canonicalName) throw new Error("Arnold Latin page has more entry paragraphs than its heading list.");
+        const sourceAnchor = canonicalName ? `arnold-${slug(canonicalName)}` : "";
+        out.push(`<p${sourceAnchor ? ` id="${sourceAnchor}"` : ""}>${joined}</p>`);
       }
       paragraph = [];
     }
@@ -283,6 +289,9 @@ function markdownToHtml(markdown) {
     paragraph.push({ text: line, hardBreak });
   }
   flushBlocks();
+  if (canonicalArnoldEntries && arnoldEntryIndex !== canonicalArnoldEntries.length) {
+    throw new Error(`Arnold Latin page has ${arnoldEntryIndex} entry paragraphs; source has ${canonicalArnoldEntries.length}.`);
+  }
   return out.join("\n");
 }
 
@@ -640,11 +649,17 @@ function prepareLatinSource(inputFile, body, raw) {
 }
 
 function simpleSourceLinks(author, fallbackTitle, links) {
-  const sourceAuthor = author || fallbackTitle;
+  const fullTitle = String(fallbackTitle || "");
+  const titleParts = fullTitle.split(/\s+[—–-]\s+/);
+  const sourceAuthor = String(author || (titleParts.length > 1 ? titleParts[0] : "")).trim();
+  const authorWords = new Set(String(sourceAuthor).toLocaleLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+  const firstTitleWords = titleParts[0].toLocaleLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const titleRepeatsAuthor = titleParts.length > 1 && firstTitleWords.length > 0 && firstTitleWords.every((word) => authorWords.has(word));
+  const sourceTitle = titleRepeatsAuthor ? titleParts.slice(1).join(" — ") : fullTitle;
   return links.map((entry) => {
-    const label = entry.label || fallbackTitle;
     const url = escapeHtml(entry.url);
-    return "<p>" + escapeHtml(sourceAuthor) + " — " + escapeHtml(label) + " — <a href=\"" + url + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + url + "</a></p>";
+    const heading = sourceAuthor ? escapeHtml(sourceAuthor) + " — " + escapeHtml(sourceTitle) : escapeHtml(sourceTitle);
+    return "<p>" + heading + " — <a href=\"" + url + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + url + "</a></p>";
   }).join("\n");
 }
 
@@ -696,7 +711,10 @@ function main() {
     const title = latinDisplayTitles[inputFile] || firstHeading(body, frontMatter.title || inputFile.replace(/\.md$/i, ""));
     const prepared = prepareLatinSource(inputFile, body, raw);
     const description = "Latin source text";
-    const content = markdownToHtml(prepared.markdown) + "\n" + simpleSourceLinks(frontMatter.author || title, title, prepared.links);
+    const canonicalArnoldEntries = inputFile === "Arnoldus Saxo - De gemmarum virtutibus - Latin.md"
+      ? [...body.matchAll(/^\*\*([^*]+)\*\*/gm)].map((match) => match[1].replace(/\.$/, "").trim())
+      : null;
+    const content = markdownToHtml(prepared.markdown, canonicalArnoldEntries) + "\n" + simpleSourceLinks(frontMatter.author, title, prepared.links);
     const outputPath = path.join(outputDir, outputFile);
     fs.writeFileSync(outputPath, shell({ title, description, pageId: id, content, hasLocaleMap: Boolean(mapping) }), "utf8");
     pages.push({ file: outputFile, title, author: frontMatter.author || "", summary: prepared.preview || "" });
