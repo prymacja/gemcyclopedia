@@ -59,23 +59,23 @@
   {
     "id": "Gems/Radaim",
     "title": "Radaim",
-    "summary": "Radaim lapis niger ac translucens est, in capite galli repertus. Gestanti gratiam et honores praebere atque ad imperandum iuvare dicitur.",
+    "summary": "Radaim lapis niger, lucidus ac translucens est. In capite galli vel animalis quod murilage vocatur invenitur; aliqui etiam gattum maris memorant. Postquam formicae carnem ederunt, lapis reperiri potest. Optata implere, honores gestanti praebere atque ad imperandum iuvare dicitur.",
     "overview": [
       [
         "Nomina",
-        "Radaim; Radaym; Donatites."
+        "Radaim; Doriatides; Donatides; Radaym; Donatites."
       ],
       [
         "Species",
-        "Niger ac translucens."
+        "Niger, lucidus ac translucens."
       ],
       [
         "Locus",
-        "In capite galli; aliqui etiam caput gatti maris memorant."
+        "In capite galli vel animalis quod murilage vocatur; aliqui etiam gattum maris memorant."
       ],
       [
         "Virtus",
-        "Gestanti gratiam et honores praebet atque ad imperandum iuvat."
+        "Optata perficere dicitur; gestanti honores confert atque ad imperandum iuvat."
       ]
     ],
     "sources": [
@@ -83,6 +83,11 @@
         "title": "Camillus Leonardi, Speculum lapidum",
         "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#radaim",
         "text": "Radaim lapis est niger ac translucens. Invenitur in capite galli; quamvis aliqui dicant in capite gatti maris, ut supra diximus capitulo Doriatides. Cum exciditur subito et ponitur ut formicae carnem edant, consumpta carne reperitur. Gratiam ac honores gestanti praebet et ad imperandum iuvat."
+      },
+      {
+        "title": "Camillus Leonardi, Speculum lapidum, Doriatides",
+        "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#doriatides",
+        "text": "Doriatides. Lapis invenitur in capite [murilaginis?], cum subito excidit, et ad [vescendum?] datur formicis; color eius niger, lucidus est. Nonnulli volunt quod ex capite galli extrahatur, ut infra [Radam?]. Optata perficere ac ad vota omnia deducere virtus eius est."
       },
       {
         "title": "Arnoldus Saxo, De gemmarum virtutibus, Radaym et Donatites",

@@ -64,6 +64,17 @@ function loadData() {
         throw new Error(`${row.id}: source href must be a local Latin text page or HTTPS link: ${source.href}`);
       }
     }
+    if (row.variantImages !== undefined) {
+      if (!Array.isArray(row.variantImages)) throw new Error(`${row.id}: variantImages must be an array`);
+      for (const image of row.variantImages) {
+        if (!image.title || !image.image || !image.alt || !image.caption || !image.source) {
+          throw new Error(`${row.id}: each variant image requires title, image, alt, caption, and source`);
+        }
+        if (!/^https:\/\/(?:commons\.wikimedia\.org\/wiki\/File:|naturalhistory\.si\.edu\/object\/)/i.test(image.source)) {
+          throw new Error(`${row.id}: variant image source must link to an open Commons or Smithsonian record: ${image.source}`);
+        }
+      }
+    }
   }
   return rows;
 }
@@ -83,6 +94,7 @@ function renderPage(row) {
   const witnesses = row.sources.map((source, i) => `<section class="latin-testimony"><h3 id="witness-${i + 1}">${esc(source.title)}</h3>${paragraph(cleanSourceText(source.text))}<p><a href="${attr(source.href)}">Textum fontis lege</a></p></section>`).join("\n");
   const sourceList = row.sources.map((source, i) => `<li><a href="${attr(source.href)}">${esc(source.title)}</a></li>`).join("\n");
   const image = row.featureImage ? `<div class="infobox-image"><figure class="embedded-image"><img alt="${attr(title)}" loading="lazy" src="../../${row.featureImage.split("/").map(encodeURIComponent).join("/")}"/></figure><p><em>${row.imageSource ? `<a href="${attr(row.imageSource)}" target="_blank" rel="noopener noreferrer">Fons imaginis</a>` : `<a href="../../${row.featureImage.split("/").map(encodeURIComponent).join("/")}">Fons imaginis</a>`}.</em></p></div>` : "";
+  const variantGallery = row.variantImages?.length ? `<section class="latin-variant-gallery"><h2 id="species-depictae">Species depictae</h2><div class="latin-variant-grid">${row.variantImages.map((item) => `<figure class="latin-variant-card"><img alt="${attr(item.alt)}" loading="lazy" src="../../${item.image.split("/").map(encodeURIComponent).join("/")}"/><figcaption><strong>${esc(item.title)}</strong><br/>${esc(item.caption)} <a href="${attr(item.source)}" target="_blank" rel="noopener noreferrer">Fons imaginis</a>.</figcaption></figure>`).join("")}</div></section>` : "";
   return `<!DOCTYPE html>
 <html data-locale="la" data-theme="dark" lang="la">
 <head>
@@ -92,14 +104,14 @@ function renderPage(row) {
 <link href="../../assets/gem-mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="../../assets/site.css?v=3" rel="stylesheet"/>
 <script defer="" src="../../assets/content-index.js?v=6"></script><script defer="" src="../../assets/site.js?v=6"></script>
-<style>.article-content[data-page-title]{line-height:1.7}.latin-testimony{margin-block:1.5rem}.latin-testimony p{font-family:Georgia,serif}.latin-testimony a{font-family:inherit}</style>
+<style>.article-content[data-page-title]{line-height:1.7}.latin-testimony{margin-block:1.5rem}.latin-testimony p{font-family:Georgia,serif}.latin-testimony a{font-family:inherit}.latin-variant-gallery{clear:both;margin:2rem 0}.latin-variant-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.latin-variant-card{margin:0;padding:8px;border:1px solid var(--line);background:var(--bg-soft)}.latin-variant-card img{display:block;width:100%;max-height:180px;object-fit:contain}.latin-variant-card figcaption{margin-top:7px;color:var(--muted);font:12px/1.45 var(--body-font)}</style>
 </head>
 <body class="content-page" data-current-page="${attr(pageId)}" data-site-base="../..">
 <header class="topbar"><button aria-expanded="false" aria-label="Open navigation" class="mobile-nav-toggle" id="mobile-nav-toggle">☰</button><a class="brand" href="../../en/index.html"><strong data-i18n="brand">Gemcyclopedia</strong></a><div class="search-wrap"><label class="sr-only" data-i18n="searchLabel" for="site-search">Search the encyclopedia</label><input autocomplete="off" id="site-search" placeholder="Search gems, powers, places, and sources…" type="search"/><kbd>⌘ K</kbd><div class="search-results" id="search-results" role="listbox"></div></div><div class="top-actions"><button aria-label="Switch light and dark appearance" class="theme-toggle" id="theme-toggle" title="Switch light and dark appearance" type="button">◐</button><label class="language-select"><span data-i18n="language">Lingua</span><select aria-label="Language" id="language-select"><option value="en">English · EN</option><option value="pl">Polski · PL</option></select></label></div></header>
 <div class="page-shell with-toc"><aside class="left-rail" id="left-rail"><div class="rail-label">DISCOVER</div><nav class="primary-nav"><a class="home-link" data-i18n="home" href="../../en/index.html">Home</a><a data-i18n="gems" href="index.html">Gems</a><a data-i18n="powers" href="../../Powers/Browse.html">Powers</a><a data-i18n="locations" href="../../Locations/Browse.html">Locations</a><a data-i18n="sources" href="../Texts/index.html">Sources</a></nav><div class="rail-divider"></div><button class="rail-action" data-i18n="randomArticle" id="random-article">Open random article</button><button class="rail-action" data-i18n="randomGem" id="random-gem">Open random gem</button></aside>
 <main class="main-column" id="main-content"><div class="breadcrumbs"><a data-i18n="home" href="../../en/index.html">Home</a><span>/</span><a href="index.html">Gemme Latine</a><span>/</span><span>${esc(title)}</span></div><div class="article-toolbar"><span class="page-type">Gemma · Latin</span></div>
 <article class="article-content" data-page-title="${attr(title)}"><div class="article-heading"><div><h1>${esc(title)}</h1></div></div><aside class="article-infobox"><h2 id="overview">${esc(title)}</h2>${image}<div class="infobox-table"><table class="overview-table"><tbody>${overviewRows}</tbody></table></div></aside><div class="article-text">
-<h2 id="summarium">Summarium</h2>${paragraph(summary)}
+<h2 id="summarium">Summarium</h2>${paragraph(summary)}${variantGallery}
 <h2 id="testimonia">Testimonia</h2>${witnesses}
 <h2 id="fontes">Fontes</h2><ol>${sourceList}</ol>
 </div></article><footer class="site-footer"><span>Gemcyclopedia · 2026</span><a href="../../en/index.html">Gemcyclopedia</a></footer></main><aside class="right-rail"><div class="rail-card"><h2 data-i18n="contents">In hac pagina</h2><nav class="toc"></nav></div></aside></div></body></html>`;
@@ -159,17 +171,21 @@ function updateIndex(rows) {
 }
 
 function main() {
-  const rows = loadData();
+  const allRows = loadData();
+  const onlyArg = process.argv.slice(2).find((arg) => arg.startsWith("--only="));
+  const onlyId = onlyArg?.slice("--only=".length);
+  const rows = onlyId ? allRows.filter((row) => row.id === onlyId) : allRows;
+  if (onlyId && !rows.length) throw new Error(`No Latin gem entry found for ${onlyId}`);
   fs.mkdirSync(outputDir, { recursive: true });
   for (const row of rows) {
     const filename = row.file || `${row.id.slice("Gems/".length)}.html`;
     fs.writeFileSync(path.join(outputDir, filename), renderPage(row), "utf8");
   }
-  if (rows.length) {
+  if (rows.length && !onlyId) {
     fs.writeFileSync(path.join(outputDir, "index.html"), renderIndex(rows), "utf8");
     updateIndex(rows);
   }
-  console.log(`Built ${rows.length} Latin gem pages${rows.length ? " and their alphabetic index" : ""}.`);
+  console.log(`Built ${rows.length} Latin gem pages${rows.length && !onlyId ? " and their alphabetic index" : ""}.`);
 }
 
 main();

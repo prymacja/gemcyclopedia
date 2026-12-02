@@ -269,6 +269,85 @@
         "href": "../Texts/Solinus%20-%20Collectanea%20rerum%20memorabilium%20-%20Latin.html#52-61",
         "text": "Beryllos in sexangulas formas Indi atterunt, ut hebetem coloris lenitatem angulorum repercussu excitent ad vigorem. Beryllorum genus dividitur in speciem multifariam: eximii intervirente glauci et caeruli temperamento quandam praeferunt puri maris gratiam."
       }
+    ],
+    "variantImages": [
+      {
+        "title": "Species I — Beryllus pallidus",
+        "image": "Images/Beryl-Subtype-I-Water-Bubble.jpg",
+        "alt": "Beryllus pallidus cum inclusione fluida",
+        "caption": "Exemplum hodiernum inclusionis fluidae; varietas antiqua non certo identificatur.",
+        "source": "https://commons.wikimedia.org/wiki/File:Beryl-192093.jpg"
+      },
+      {
+        "title": "Species II — Beryllus Tauricus",
+        "image": "Images/Beryl-Subtype-II-Opaque-Aquamarine.jpg",
+        "alt": "Aquamarini opaci caeruleo-virides",
+        "caption": "Aquamarini opaci e Brasilia; color et opacitas tantum comparantur, non species Taurica.",
+        "source": "https://commons.wikimedia.org/wiki/File:Opaque_aquamarines.JPG"
+      },
+      {
+        "title": "Species III — Pupilla draconis",
+        "image": "Images/Beryl-Subtype-III-Cat-Eye.jpg",
+        "alt": "Chrysoberyllus oculo felino",
+        "caption": "Chrysoberyllus oculo felino; imago ad similitudinem pupillae, non beryllus.",
+        "source": "https://commons.wikimedia.org/wiki/File:Cymophane.jpg"
+      },
+      {
+        "title": "Species IV — Cerae albae similis",
+        "image": "Images/Beryl-Subtype-IV-White-Beryl.jpg",
+        "alt": "Beryllus candidus et opacus",
+        "caption": "Beryllus candidus, ad ceram albam comparandus; species historica non identificata.",
+        "source": "https://commons.wikimedia.org/wiki/File:Beryl-136232.jpg"
+      },
+      {
+        "title": "Species V — Gelu similis",
+        "image": "Images/Beryl-Subtype-V-Icy-Beryl.png",
+        "alt": "Beryllus pallide caeruleus et pellucidus",
+        "caption": "Beryllus pallide caeruleus et pellucidus, ad formam gelu similem comparatus.",
+        "source": "https://commons.wikimedia.org/wiki/File:8216M-beryl1.png"
+      },
+      {
+        "title": "Species VI — Beryllus Indicus viridis",
+        "image": "Images/Beryl-Subtype-VI-Green-Beryl.jpg",
+        "alt": "Smaragdus pallide viridis",
+        "caption": "Smaragdus pallide viridis ex Italia; coloris exemplum, non locus Indicus.",
+        "source": "https://commons.wikimedia.org/wiki/File:Beryl-250331.jpg"
+      },
+      {
+        "title": "Species VII — Catel",
+        "image": "Images/Beryl-Subtype-VII-Catel.jpg",
+        "alt": "Crystalli berylli translucidi in matrice obscura",
+        "caption": "Crystalli berylli translucidi in matrice obscura; Catel non certo ostenditur.",
+        "source": "https://commons.wikimedia.org/wiki/File:Beryl-164959.jpg"
+      },
+      {
+        "title": "Species VIII — Beryllus falsus",
+        "image": "Images/Beryl-Subtype-VIII-Pale-Beryl.jpg",
+        "alt": "Beryllus pallidus cum reflexibus aureis",
+        "caption": "Goshenites pallidus, reflexibus aureis; coloris comparatio tantum, non beryllus falsus.",
+        "source": "https://commons.wikimedia.org/wiki/File:Beryl-131567.jpg"
+      },
+      {
+        "title": "Species IX — Crisopilon",
+        "image": "Images/Beryl-Subtype-IX-Pale-Goshenite.jpg",
+        "alt": "Goshenites pallidus",
+        "caption": "Goshenites pallidus, colore tantum comparatus; Crisopilon non certo ostenditur.",
+        "source": "https://commons.wikimedia.org/wiki/File:Beryl-131478.jpg"
+      },
+      {
+        "title": "Species X — Crisopassus, color aureus",
+        "image": "Images/Beryl-Subtype-X-Golden-Beryl.jpg",
+        "alt": "Beryllus aureus lapidatus",
+        "caption": "Heliodorus aureus e collectione Smithsonianensi; coloris pars tantum comparatur, Crisopassus non est.",
+        "source": "https://naturalhistory.si.edu/object/nmnhmineralsciences_13140537"
+      },
+      {
+        "title": "Species XII — Berylli species obscurae",
+        "image": "Images/Beryl-Subtype-XII-Varieties.jpg",
+        "alt": "Tres crystalli berylli coloribus diversis",
+        "caption": "Tres species berylli hodiernae; viridis dextra ad colorem olivaceum comparatur.",
+        "source": "https://commons.wikimedia.org/wiki/File:Beryl09.jpg"
+      }
     ]
   },
   {
