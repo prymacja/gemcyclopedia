@@ -35,7 +35,7 @@
             {
               "id": "settings",
               "title": "Gem settings",
-              "html": "Some gem powers are bound to a gold setting. A sapphire used in the mouth as medicine must be set in a ring of the purest gold, without tin, with nothing but gold beneath the stone; another metal makes the ring harmful.<a href=\"#source-3\">³</a> Set in gold, <a href=\"../Gems/Chrysolite.html\">Chrysolitus</a> drives away night terrors, brings wisdom and honors, and dispels folly.<a href=\"#source-4\">⁴</a> A white <a href=\"../Gems/Hyacinth.html\">Hyacinth</a> bearing the Horse engraving is set in gold to win favor with men and animals; a <a href=\"../Gems/Carnelian.html\">Carnelian</a> bearing the Man engraving is set in gold so that those touched obey the bearer.<a href=\"#source-5\">⁵</a> The <a href=\"../Gems/Diamond.html\">Diamond</a> has greater power when mounted in gold.<a href=\"#source-6\">⁶</a>"
+              "html": "Some gem powers are bound to a gold setting. A sapphire used in the mouth as medicine must be set in a ring of the purest gold, without tin, with nothing but gold beneath the stone; another metal makes the ring harmful.<a href=\"#source-3\">³</a> Set in gold, <a href=\"../Gems/Chrysolite.html\">Chrysolitus</a> drives away night terrors, brings wisdom and honors, and dispels folly.<a href=\"#source-4\">⁴</a> A white <a href=\"../Gems/Hyacinth.html\">Hyacinth</a> bearing the Horse engraving is set in gold to win favor with men and animals; another passage says gold increases this engraving’s virtue, making its bearer victorious in civil lawsuits, well-mannered, kind, and amiable.<a href=\"#source-5\">⁵</a> A <a href=\"../Gems/Carnelian.html\">Carnelian</a> bearing the Man engraving is set in gold so that those touched obey the bearer.<a href=\"#source-5\">⁵</a> The <a href=\"../Gems/Diamond.html\">Diamond</a> has greater power when mounted in gold.<a href=\"#source-6\">⁶</a>"
             }
           ],
           "sources": [
@@ -67,7 +67,7 @@
               "title": "Camillo Leonardi — Speculum Lapidum, engraved gems",
               "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum.html#hyacinth-engraving-horse-for-legal-favor",
               "label": "Open the cited text",
-              "quote": "“It must be set in gold.”"
+              "quote": "“it must be bound in gold because its virtue is increased by gold”"
             },
             {
               "title": "St. Albertus Magnus — The Book of Minerals, Adamas",
@@ -109,7 +109,7 @@
             {
               "id": "settings",
               "title": "Oprawy kamieni",
-              "html": "Niektóre moce kamieni zależą od oprawy ze złota. Szafir stosowany doustnie jako lekarstwo musi być osadzony w pierścieniu z najczystszego złota, bez cyny i z samym złotem pod kamieniem; inny metal sprawia, że pierścień szkodzi.<a href=\"#source-3\">³</a> <a href=\"../Gems/Chrysolite.html\">Krisolitus</a> oprawiony w złoto odpędza nocne koszmary, przynosi mądrość i zaszczyty oraz rozprasza głupotę.<a href=\"#source-4\">⁴</a> Biały <a href=\"../Gems/Hyacinth.html\">hiacynt</a> z wyobrażeniem konia należy oprawić w złoto, by noszący zyskał przychylność ludzi i zwierząt; <a href=\"../Gems/Carnelian.html\">karneol</a> z wyobrażeniem człowieka oprawiony w złoto sprawia, że dotknięci nim spełniają wolę noszącego.<a href=\"#source-5\">⁵</a> <a href=\"../Gems/Diamond.html\">Diament</a> ma większą moc w złotej oprawie.<a href=\"#source-6\">⁶</a>"
+              "html": "Niektóre moce kamieni zależą od oprawy ze złota. Szafir stosowany doustnie jako lekarstwo musi być osadzony w pierścieniu z najczystszego złota, bez cyny i z samym złotem pod kamieniem; inny metal sprawia, że pierścień szkodzi.<a href=\"#source-3\">³</a> <a href=\"../Gems/Chrysolite.html\">Krisolitus</a> oprawiony w złoto odpędza nocne koszmary, przynosi mądrość i zaszczyty oraz rozprasza głupotę.<a href=\"#source-4\">⁴</a> Biały <a href=\"../Gems/Hyacinth.html\">hiacynt</a> z wyobrażeniem konia należy oprawić w złoto, by noszący zyskał przychylność ludzi i zwierząt; inny fragment mówi, że złoto zwiększa moc tej ryciny, zapewniając zwycięstwo w procesach sądowych oraz dobre maniery, życzliwość i sympatię.<a href=\"#source-5\">⁵</a> <a href=\"../Gems/Carnelian.html\">Karneol</a> z wyobrażeniem człowieka oprawiony w złoto sprawia, że dotknięci nim spełniają wolę noszącego.<a href=\"#source-5\">⁵</a> <a href=\"../Gems/Diamond.html\">Diament</a> ma większą moc w złotej oprawie.<a href=\"#source-6\">⁶</a>"
             }
           ],
           "sources": [
@@ -141,7 +141,7 @@
               "title": "Camillo Leonardi — Speculum Lapidum, grawerowane kamienie",
               "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum.html#hyacinth-engraving-horse-for-legal-favor",
               "label": "Otwórz cytowany tekst",
-              "quote": "„Należy oprawić go w złoto”."
+              "quote": "„należy go oprawić w złoto, ponieważ złoto zwiększa jego moc”"
             },
             {
               "title": "Św. Albert Wielki — Księga minerałów, Adamas",
@@ -183,7 +183,7 @@
             {
               "id": "settings",
               "title": "Gemmae auro inclusae",
-              "html": "Sapphirus in annulo ex auro purissimo ponatur; sub lapide nihil aliud quam aurum sit. Tum sapphirus pro medicina in os sumi potest; aliter annulus nocet.<a href=\"#source-3\">³</a> <a href=\"../Gems/Chrysolite.html\">Crisolitus</a> in auro locatus nocturnis timoribus obstat, sapientiam ac honorem dat, stultitiamque repellit.<a href=\"#source-4\">⁴</a> <a href=\"../Gems/Diamond.html\">Adamas</a> in auro maiorem virtutem habet.<a href=\"#source-5\">⁵</a>"
+              "html": "Sapphirus in annulo ex auro purissimo ponatur; sub lapide nihil aliud quam aurum sit. Tum sapphirus pro medicina in os sumi potest; aliter annulus nocet.<a href=\"#source-3\">³</a> <a href=\"../Gems/Chrysolite.html\">Crisolitus</a> in auro locatus nocturnis timoribus obstat, sapientiam ac honorem dat, stultitiamque repellit.<a href=\"#source-4\">⁴</a> <a href=\"../Gems/Diamond.html\">Adamas</a> in auro maiorem virtutem habet.<a href=\"#source-5\">⁵</a> <a href=\"../Gems/Hyacinth.html\">Hyacinthus</a> albus cum equi figura in auro ligandus est, quoniam ex auro virtus eius augmentatur; gestantem victorem in causis civilibus, ornatum, morigeratum et amabilem reddit.<a href=\"#source-6\">⁶</a> <a href=\"../Gems/Carnelian.html\">Cornelius</a> cum imagine hominis in auro ligatus omnes quos sigillo tetigerit voluntati gestantis oboedire facit.<a href=\"#source-6\">⁶</a>"
             }
           ],
           "sources": [
@@ -216,6 +216,12 @@
               "href": "../Texts/Albertus%20-%20Book%20of%20Minerals%20-%20Latin.html",
               "label": "Textum fontis lege",
               "quote": "“Major autem virtus ejus est in auro vel argento vel chalybe”"
+            },
+            {
+              "title": "Camillus Leonardi, Speculum Lapidum, De imaginibus magicis",
+              "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#liber-iii-caput-xiv-de-imaginibus-magicis",
+              "label": "Textum fontis lege",
+              "quote": "“Debet in auro ligari, quoniam ex auro virtus eius augmentatur.”"
             }
           ]
         }
@@ -392,6 +398,11 @@
               "id": "properties",
               "title": "Properties",
               "html": "Iron alone receives the lodestone’s virtue and keeps it for a long time. A temple vault of magnets once held an iron statue so that it seemed to hang in the air.<a href=\"#source-1\">¹</a> Iron heated red and quenched repeatedly in wine or milk makes those liquids medicinal for the spleen and other sicknesses.<a href=\"#source-2\">²</a> Human blood quickly rusts iron.<a href=\"#source-1\">¹</a>"
+            },
+            {
+              "id": "gem-settings",
+              "title": "Gem settings",
+              "html": "The first kind of <a href=\"../Gems/Diamond.html\">Diamond</a> is said to have greater power when its setting is made of iron. Yet, in keeping with the stone’s dignity, its ring is made of gold.<a href=\"#source-3\">³</a> A Solomon engraving, useful in planting and treasure-finding and for protection and healing, has greater virtue when set in an iron ring twice the stone’s weight.<a href=\"#source-4\">⁴</a>"
             }
           ],
           "sources": [
@@ -406,6 +417,18 @@
               "href": "../Texts/Bartholomaeus%20Anglicanus%20-%20De%20proprietatibus%20rerum.html#of-iron-chap-45",
               "label": "Open the cited text",
               "quote": "“Iron takes soon rust by touching of blood”"
+            },
+            {
+              "title": "Thomas Cantimpre — Liber de natura rerum, Book XIV: “On Precious Stones”, Adamas — Diamond",
+              "href": "../Texts/Thomas%20Cantimpre%20-%20Liber%20de%20natura%20rerum.html#adamas-diamond",
+              "label": "Open the cited text",
+              "quote": "“Its power is said to be greater if its setting is made of iron.”"
+            },
+            {
+              "title": "Camillo Leonardi — Speculum Lapidum, “Engravings or Images of Solomon”",
+              "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum.html#engravings-or-images-of-solomon",
+              "label": "Open the cited text",
+              "quote": "“And so that it may have a greater virtue, it must be set in an iron ring double the weight of the stone.”"
             }
           ]
         },
@@ -437,6 +460,11 @@
               "id": "properties",
               "title": "Właściwości",
               "html": "Tylko żelazo przejmuje moc magnesu i długo ją zachowuje. W Aleksandrii sklepienie świątyni z magnesów podtrzymywało żelazny posąg, który zdawał się wisieć w powietrzu.<a href=\"#source-1\">¹</a> Żelazo rozgrzane do czerwoności i wielokrotnie hartowane w winie lub mleku nadaje tym płynom właściwości lecznicze na choroby śledziony i inne dolegliwości.<a href=\"#source-2\">²</a> Ludzka krew szybko powoduje rdzewienie żelaza.<a href=\"#source-1\">¹</a>"
+            },
+            {
+              "id": "gem-settings",
+              "title": "Oprawy kamieni",
+              "html": "Mówi się, że pierwsza odmiana <a href=\"../Gems/Diamond.html\">diamentu</a> ma większą moc, gdy jej oprawę wykonano z żelaza. Mimo to, ze względu na godność kamienia, pierścień wykonuje się ze złota.<a href=\"#source-3\">³</a> Pieczęć Salomona, przydatna przy uprawie ziemi i szukaniu skarbów, a także w ochronie i leczeniu, ma większą moc, gdy oprawi się ją w żelazny pierścień ważący dwa razy tyle co kamień.<a href=\"#source-4\">⁴</a>"
             }
           ],
           "sources": [
@@ -451,6 +479,18 @@
               "href": "../Texts/Bartholomaeus%20Anglicanus%20-%20De%20proprietatibus%20rerum.html#of-iron-chap-45",
               "label": "Otwórz cytowany tekst",
               "quote": "„Żelazo szybko rdzewieje w zetknięciu z krwią”"
+            },
+            {
+              "title": "Tomasz z Cantimpré — Liber de natura rerum, Księga XIV: „O kamieniach szlachetnych”, Adamas — Diament",
+              "href": "../Texts/Thomas%20Cantimpre%20-%20Liber%20de%20natura%20rerum.html#adamas-diamond",
+              "label": "Otwórz cytowany tekst",
+              "quote": "„Jego moc ma być większa, gdy oprawiono go w żelazo.”"
+            },
+            {
+              "title": "Camillo Leonardi — Speculum Lapidum, „Ryciny lub obrazy Salomona”",
+              "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum.html#engravings-or-images-of-solomon",
+              "label": "Otwórz cytowany tekst",
+              "quote": "„Aby miał większą moc, należy go oprawić w żelazny pierścień ważący dwa razy tyle co kamień.”"
             }
           ]
         },
@@ -482,6 +522,11 @@
               "id": "properties",
               "title": "Virtutes",
               "html": "Ferrum magnetis virtutem accipit et diu retinet. Architectus quidam Alexandrinus templum magnetibus concameravit, ut simulacrum ferreum in aere pendere videretur.<a href=\"#source-1\">¹</a> Ferrum candens in vino vel lacte saepius extinctum vinum spleneticis et aliis morbidis medicinale facit.<a href=\"#source-2\">²</a> Ferrum ex sanguine cito rubiginem contrahit.<a href=\"#source-1\">¹</a>"
+            },
+            {
+              "id": "gem-settings",
+              "title": "Gemmae inclusae",
+              "html": "Prima <a href=\"../Gems/Diamond.html\">adamantis</a> species maiorem vim habere dicitur, si sedes eius ex ferro fiat; tamen anulus pro dignitate lapidis ex auro fit.<a href=\"#source-3\">³</a> Imago Salomonis ad culturas, thesauros, tutelam et sanationem utilis maiorem virtutem habet, si in annulo ferreo duplici lapidis pondere includatur.<a href=\"#source-4\">⁴</a>"
             }
           ],
           "sources": [
@@ -496,6 +541,18 @@
               "href": "../Texts/Bartholomaeus%20-%20De%20proprietatibus%20rerum%20Book%20XVI%20-%20Latin.html#ferrum",
               "label": "Textum fontis lege",
               "quote": "“Ferrum candens si in vino vel in lacte saepius extinctum fuerit”"
+            },
+            {
+              "title": "Thomas Cantimpratensis, Liber de natura rerum, XIV: Adamas",
+              "href": "../Texts/Thomas%20Cantimpre%20-%20Liber%20de%20natura%20rerum%20-%20Latin.html#adamas",
+              "label": "Textum fontis lege",
+              "quote": "“Huius vis maior perhibetur, si sedes eius fiat in ferro.”"
+            },
+            {
+              "title": "Camillus Leonardi, Speculum Lapidum, Sculpturae seu imagines Salomonis",
+              "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#sculpturae-seu-imagines-salomonis",
+              "label": "Textum fontis lege",
+              "quote": "“Ut maiorem virtutem habeat, debet poni in annulo ferreo in duplici pondere ad lapidem.”"
             }
           ]
         }
