@@ -113,11 +113,11 @@
   {
     "id": "Gems/Lycopthalmos",
     "title": "Lycopthalmos",
-    "summary": "Lycopthalmos quattuor colores habet: rutilum, sanguineum, nigrum et candidum. In medio nigrum candido cingitur, ut luporum oculi.",
+    "summary": "Lycopthalmos, etiam Leucoptalmus appellatus, quattuor colores habet: rutilum, sanguineum, nigrum et candidum. In medio nigrum candido cingitur, ut luporum oculi.",
     "overview": [
       [
-        "Nomen",
-        "Lycopthalmos."
+        "Nomina",
+        "Lycopthalmos; Leucoptalmus."
       ],
       [
         "Species",
@@ -129,6 +129,11 @@
         "title": "Isidorus Hispalensis, Etymologiae XVI, caput XV, §20",
         "href": "../Texts/Isidore%20-%20Etymologies%20-%20Latin.html#caput-xv-de-aureis",
         "text": "lycopthalmos quattuor colorum, ex rutilo sanguinea, in medio nigrum candido cingit, ut luporum oculi; meconites papaver exprimit."
+      },
+      {
+        "title": "Camillus Leonardi, Speculum lapidum, Leucoptalmus",
+        "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#leucoptalmus",
+        "text": "Leucoptalmus ex quattuor coloribus habens similitudinem lupini oculi lapis est. Unde nomen sumpsit. Quidam putant quod idem sit quod Obtallius."
       }
     ]
   }
