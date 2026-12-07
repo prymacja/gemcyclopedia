@@ -162,6 +162,11 @@ function updateIndex(rows) {
     page.laDescription = row.summary;
     page.laSearchText = [row.title, row.summary, ...row.overview.flat()].join(" ");
   }
+  // Keep locale routes only for catalogued gems. Redirect-only legacy URLs
+  // (such as Doriatides -> Radaim) must not act like standalone page records.
+  for (const id of Object.keys(data.pageLocales)) {
+    if (id.startsWith("Gems/") && !byId.has(id)) delete data.pageLocales[id];
+  }
   data.pageLocales.home = { ...(data.pageLocales.home || {}), en: "en/index.html", pl: "pl/index.html", la: "la/index.html" };
   data.pageLocales.__gems_browse__ = { ...(data.pageLocales.__gems_browse__ || {}), en: "Gems/index.html", pl: "pl/Gems/index.html", la: "la/Gems/index.html" };
   data.pageLocales.__powers_browse__ = { ...(data.pageLocales.__powers_browse__ || {}), en: "Powers/Browse.html", pl: "pl/Powers/Browse.html", la: "la/Powers/Browse.html" };
