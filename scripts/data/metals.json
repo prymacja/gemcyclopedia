@@ -1,0 +1,883 @@
+{
+  "articles": [
+    {
+      "file": "Gold.html",
+      "locales": {
+        "en": {
+          "title": "Gold",
+          "pageType": "Metal",
+          "summary": "Gold gladdens the heart, comforts the body, and cleanses its gathered excess. Its filings and heated sheets serve remedies for leprosy, fainting, heart-sickness, spleen ailments, melancholy, and eye spots.",
+          "rows": [
+            [
+              "Names",
+              "Gold; Aurum; Chrysos.<a href=\"#source-2\">²</a>"
+            ],
+            [
+              "Appearance",
+              "Bright and shining; it endures in fire and can be beaten into thin sheets.<a href=\"#source-2\">²</a>"
+            ],
+            [
+              "Found in",
+              "Not specified in these passages."
+            ]
+          ],
+          "sections": [
+            {
+              "id": "description",
+              "title": "Description",
+              "html": "Gold is the most compact and fairest of metals. It does not waste in fire, and the hammer spreads it into very thin leaves without breaking it.<a href=\"#source-2\">²</a>"
+            },
+            {
+              "id": "properties",
+              "title": "Properties",
+              "html": "Gold gladdens the heart.<a href=\"#source-1\">¹</a> It comforts the body and cleanses gathered superfluities; filings taken with food, drink, or as medicine preserve against leprosy. Filings with borage juice and a stag’s heart bone help against fainting and heart-sickness. Thin leaves, heated red and quenched in wine, make the wine useful against spleen ailments and melancholy. Powder from gold workings clears spots of the eyes.<a href=\"#source-2\">²</a>"
+            },
+            {
+              "id": "settings",
+              "title": "Gem settings",
+              "html": "Some gem powers are bound to a gold setting. A sapphire used in the mouth as medicine must be set in a ring of the purest gold, without tin, with nothing but gold beneath the stone; another metal makes the ring harmful.<a href=\"#source-3\">³</a> Set in gold, Chrysolitus drives away night terrors, brings wisdom and honors, and dispels folly.<a href=\"#source-4\">⁴</a> A white <a href=\"../Gems/Hyacinth.html\">Hyacinth</a> bearing the Horse engraving is set in gold to win favor with men and animals; a <a href=\"../Gems/Carnelian.html\">Carnelian</a> bearing the Man engraving is set in gold so that those touched obey the bearer.<a href=\"#source-5\">⁵</a> The <a href=\"../Gems/Diamond.html\">Diamond</a> has greater power when mounted in gold.<a href=\"#source-6\">⁶</a>"
+            }
+          ],
+          "sources": [
+            {
+              "title": "St. Thomas Aquinas — De operationibus occultis naturae (excerpt), “Sapphire”",
+              "href": "../Texts/Thomas%20Aquinas%20-%20De%20operationibus%20occultis%20naturae%20%28excerpt%29.html#sapphire",
+              "label": "Open the cited text",
+              "quote": "“Gold has the power to gladden the heart.”"
+            },
+            {
+              "title": "Bartholomaeus Anglicanus — De proprietatibus rerum, “Of Gold,” chapter 4",
+              "href": "../Texts/Bartholomaeus%20Anglicanus%20-%20De%20proprietatibus%20rerum.html#of-gold-chap-4",
+              "label": "Open the cited text",
+              "quote": "“Among metal is nothing so effectuall in virtue, as gold.”"
+            },
+            {
+              "title": "St. Hildegard of Bingen — Physica, VI: Sapphire",
+              "href": "../Texts/Hildegard%20-%20Physica%20Stones.html#vi-sapphire",
+              "label": "Open the cited text",
+              "quote": "“the purest gold, without tin”"
+            },
+            {
+              "title": "Camillo Leonardi — Speculum Lapidum, Chrysolitus",
+              "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum.html#crisolitus-source-passage-1",
+              "label": "Open the cited text",
+              "quote": "“Set in gold, it chases away night terrors.”"
+            },
+            {
+              "title": "Camillo Leonardi — Speculum Lapidum, engraved gems",
+              "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum.html#jasper-engraving-green-warrior-trampling-serpent",
+              "label": "Open the cited text",
+              "quote": "“It must be set in gold.”"
+            },
+            {
+              "title": "St. Albertus Magnus — The Book of Minerals, Adamas",
+              "href": "../Texts/Albertus%20-%20Book%20of%20Minerals%20%28Text%20Only%29.html#adamas",
+              "label": "Open the cited text",
+              "quote": "“its power is greater if mounted in gold, silver, or steel”"
+            }
+          ]
+        },
+        "pl": {
+          "title": "Złoto",
+          "pageType": "Metal",
+          "summary": "Złoto raduje serce, wzmacnia ciało i oczyszcza nagromadzone w nim nadmiary. Opiłki i rozgrzane płytki złota leczą trąd, omdlenia, choroby serca i śledziony, melancholię oraz plamy w oczach.",
+          "rows": [
+            [
+              "Nazwy",
+              "Złoto; aurum; chrysos.<a href=\"#source-2\">²</a>"
+            ],
+            [
+              "Wygląd",
+              "Jasne i lśniące; nie ubywa go w ogniu, a pod młotem daje się rozklepywać na cienkie płatki.<a href=\"#source-2\">²</a>"
+            ],
+            [
+              "Występowanie",
+              "W tych fragmentach nie podano miejsca."
+            ]
+          ],
+          "sections": [
+            {
+              "id": "description",
+              "title": "Opis",
+              "html": "Złoto jest najbardziej zwartym i najpiękniejszym z metali. Nie ubywa go w ogniu, a młot pozwala rozklepywać je na bardzo cienkie płatki bez łamania.<a href=\"#source-2\">²</a>"
+            },
+            {
+              "id": "properties",
+              "title": "Właściwości",
+              "html": "Złoto ma moc radowania serca.<a href=\"#source-1\">¹</a> Wzmacnia ciało i oczyszcza nagromadzone w nim nadmiary; opiłki zażywane z jedzeniem, piciem lub jako lek chronią przed trądem. Opiłki zmieszane z sokiem ogórecznika i kością z serca jelenia pomagają na omdlenia i dolegliwości serca. Cienkie płytki rozgrzane do czerwoności i zahartowane w winie nadają mu właściwości pomocne na choroby śledziony i melancholię. Proszek z pozostałości złota oczyszcza plamy w oczach.<a href=\"#source-2\">²</a>"
+            },
+            {
+              "id": "settings",
+              "title": "Oprawy kamieni",
+              "html": "Niektóre moce kamieni zależą od oprawy ze złota. Szafir stosowany doustnie jako lekarstwo musi być osadzony w pierścieniu z najczystszego złota, bez cyny i z samym złotem pod kamieniem; inny metal sprawia, że pierścień szkodzi.<a href=\"#source-3\">³</a> Krisolitus oprawiony w złoto odpędza nocne koszmary, przynosi mądrość i zaszczyty oraz rozprasza głupotę.<a href=\"#source-4\">⁴</a> Biały <a href=\"../Gems/Hyacinth.html\">hiacynt</a> z wyobrażeniem konia należy oprawić w złoto, by noszący zyskał przychylność ludzi i zwierząt; <a href=\"../Gems/Carnelian.html\">karneol</a> z wyobrażeniem człowieka oprawiony w złoto sprawia, że dotknięci nim spełniają wolę noszącego.<a href=\"#source-5\">⁵</a> <a href=\"../Gems/Diamond.html\">Diament</a> ma większą moc w złotej oprawie.<a href=\"#source-6\">⁶</a>"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Św. Tomasz z Akwinu — De operationibus occultis naturae (fragment), „Szafir”",
+              "href": "../Texts/Thomas%20Aquinas%20-%20De%20operationibus%20occultis%20naturae%20%28excerpt%29.html#sapphire",
+              "label": "Otwórz cytowany tekst",
+              "quote": "„Złoto ma moc radowania serca”."
+            },
+            {
+              "title": "Bartholomaeus Anglicanus — De proprietatibus rerum, „O złocie”, rozdział 4",
+              "href": "../Texts/Bartholomaeus%20Anglicanus%20-%20De%20proprietatibus%20rerum.html#of-gold-chap-4",
+              "label": "Otwórz cytowany tekst",
+              "quote": "„Żaden metal nie ma tylu użytecznych właściwości”."
+            },
+            {
+              "title": "Św. Hildegarda z Bingen — Physica, VI: Szafir",
+              "href": "../Texts/Hildegard%20-%20Physica%20Stones.html#vi-sapphire",
+              "label": "Otwórz cytowany tekst",
+              "quote": "„z najczystszego złota, bez cyny”"
+            },
+            {
+              "title": "Camillo Leonardi — Speculum Lapidum, Krisolitus",
+              "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum.html#crisolitus-source-passage-1",
+              "label": "Otwórz cytowany tekst",
+              "quote": "„Oprawiony w złoto odpędza nocne koszmary”."
+            },
+            {
+              "title": "Camillo Leonardi — Speculum Lapidum, grawerowane kamienie",
+              "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum.html#jasper-engraving-green-warrior-trampling-serpent",
+              "label": "Otwórz cytowany tekst",
+              "quote": "„Należy oprawić go w złoto”."
+            },
+            {
+              "title": "Św. Albert Wielki — Księga minerałów, Adamas",
+              "href": "../Texts/Albertus%20-%20Book%20of%20Minerals%20%28Text%20Only%29.html#adamas",
+              "label": "Otwórz cytowany tekst",
+              "quote": "„Większą moc ma w oprawie złotej, srebrnej lub stalowej”."
+            }
+          ]
+        },
+        "la": {
+          "title": "Aurum",
+          "pageType": "Metallum",
+          "summary": "Aurum cor laetificat, corpus confortat et superflua purgat. Limatura eius contra lepram, sincopim et cardiacam passionem valet. Sapphirus in annulo auri purissimi pro medicina sumi potest.",
+          "rows": [
+            [
+              "Nomina",
+              "Aurum; Chrysos.<a href=\"#source-2\">²</a>"
+            ],
+            [
+              "Species",
+              "Clarum, fulgens, solidum; in tenuissimas laminas extenditur.<a href=\"#source-2\">²</a>"
+            ],
+            [
+              "Locus",
+              "In his testimoniis non indicatur."
+            ]
+          ],
+          "sections": [
+            {
+              "id": "description",
+              "title": "Species",
+              "html": "Aurum fulget et inter metalla solidissimum est. In igne non consumitur; malleo in tenuissimas laminas extenditur.<a href=\"#source-2\">²</a>"
+            },
+            {
+              "id": "properties",
+              "title": "Virtutes",
+              "html": "Aurum virtutem laetificandi cor habet.<a href=\"#source-1\">¹</a> Virtutem confortativam et superfluitatum in corpore coadunatarum extersivam habet. Limatura eius in cibo, potu vel medicina contra lepram valet; cum succo boraginis et osse de corde cervi contra sincopim et cardiacam passionem prodest.<a href=\"#source-2\">²</a>"
+            },
+            {
+              "id": "settings",
+              "title": "Gemmae auro inclusae",
+              "html": "Sapphirus in annulo ex auro purissimo ponatur; sub lapide nihil aliud quam aurum sit. Tum sapphirus pro medicina in os sumi potest; aliter annulus nocet.<a href=\"#source-3\">³</a> Crisolitus in auro locatus nocturnis timoribus obstat, sapientiam ac honorem dat, stultitiamque repellit.<a href=\"#source-4\">⁴</a> <a href=\"../Gems/Diamond.html\">Adamas</a> in auro maiorem virtutem habet.<a href=\"#source-5\">⁵</a>"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Thomas Aquinas, De operationibus occultis naturae (excerptum)",
+              "href": "../Texts/Thomas%20Aquinas%20-%20De%20operationibus%20occultis%20naturae%20-%20Latin.html",
+              "label": "Textum fontis lege",
+              "quote": "“aurum habet virtutem laetificandi cor”"
+            },
+            {
+              "title": "Bartholomaeus, De proprietatibus rerum, Aurum",
+              "href": "../Texts/Bartholomaeus%20-%20De%20proprietatibus%20rerum%20Book%20XVI%20-%20Latin.html#aurum",
+              "label": "Textum fontis lege",
+              "quote": "“virtutem habet confortativam”"
+            },
+            {
+              "title": "Hildegardis, Physica, VI. De sapphiro",
+              "href": "../Texts/Hildegard%20-%20Physica%20Stones%20-%20Latin.html#vi-de-sapphiro",
+              "label": "Textum fontis lege",
+              "quote": "“sub eodem lapide nihil aliud est, quam aurum”"
+            },
+            {
+              "title": "Camillus Leonardi, Speculum Lapidum, Crisolitus",
+              "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#crisolitus",
+              "label": "Textum fontis lege",
+              "quote": "“Locatus in auro nocturnis timoribus obstat”"
+            },
+            {
+              "title": "Albertus Magnus, Liber de mineralibus, Adamas",
+              "href": "../Texts/Albertus%20-%20Book%20of%20Minerals%20-%20Latin.html",
+              "label": "Textum fontis lege",
+              "quote": "“Major autem virtus ejus est in auro vel argento vel chalybe”"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "Electrum.html",
+      "locales": {
+        "en": {
+          "title": "Electrum",
+          "pageType": "Metal",
+          "summary": "Metallic electrum shines more brightly than gold or silver. Natural electrum reveals poison in a vessel by sounding and changing into rainbow colors.",
+          "rows": [
+            [
+              "Names",
+              "Electrum; metallic electrum.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Appearance",
+              "Bright as sunlight; natural electrum and the made alloy share three parts gold to one part silver.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Found in",
+              "Natural metallic electrum is found in the earth.<a href=\"#source-1\">¹</a>"
+            ]
+          ],
+          "sections": [
+            {
+              "id": "description",
+              "title": "Description",
+              "html": "The name Electrum is used for more than one substance. The liquid that flows from pine branches and hardens is <a href=\"../Gems/Amber.html\">amber</a>; metallic electrum is found in the earth, and an alloy is made from three parts gold and one part silver. Natural metallic electrum has the same nature as the made alloy.<a href=\"#source-1\">¹</a>"
+            },
+            {
+              "id": "properties",
+              "title": "Properties",
+              "html": "At a feast, natural metallic electrum shines more brightly by lamplight than the other metals. It reveals poison: a poisoned drink poured into a vessel of electrum makes a harsh sound and causes the metal to flash in changing colors like a rainbow.<a href=\"#source-1\">¹</a> <a href=\"#source-2\">²</a>"
+            }
+          ],
+          "sources": [
+            {
+              "title": "St. Isidore of Seville — Etymologies, Book XVI, XXIV: Electrum",
+              "href": "../Texts/Isidore%20-%20Etymologies%20Book%20XVI.html#xxiv-electrum",
+              "label": "Open the cited text",
+              "quote": "“It also reveals poison”"
+            },
+            {
+              "title": "Bartholomaeus Anglicanus — De proprietatibus rerum, “Of Electro,” chapter 38",
+              "href": "../Texts/Bartholomaeus%20Anglicanus%20-%20De%20proprietatibus%20rerum.html#of-electro-chap-38",
+              "label": "Open the cited text",
+              "quote": "“Electrum is a metal”"
+            }
+          ]
+        },
+        "pl": {
+          "title": "Elektrum",
+          "pageType": "Metal",
+          "summary": "Elektrum metaliczne lśni jaśniej niż złoto i srebro. Naturalne elektrum ujawnia truciznę w naczyniu: wydaje dźwięk i mieni się barwami tęczy.",
+          "rows": [
+            [
+              "Nazwy",
+              "Elektrum; elektrum metaliczne.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Wygląd",
+              "Lśni jak promień słońca; naturalne elektrum i sporządzony stop mają proporcję trzech części złota do jednej części srebra.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Występowanie",
+              "Naturalne elektrum metaliczne znajduje się w ziemi.<a href=\"#source-1\">¹</a>"
+            ]
+          ],
+          "sections": [
+            {
+              "id": "description",
+              "title": "Opis",
+              "html": "Nazwa elektrum obejmuje różne substancje. Płynna żywica wypływająca z sosny, która potem twardnieje, to <a href=\"../Gems/Amber.html\">bursztyn</a>; odmiana metaliczna występuje w ziemi, a stop sporządza się z trzech części złota i jednej części srebra. Naturalne elektrum metaliczne ma tę samą naturę co stop sztuczny.<a href=\"#source-1\">¹</a>"
+            },
+            {
+              "id": "properties",
+              "title": "Właściwości",
+              "html": "Podczas uczty naturalne elektrum metaliczne jaśnieje w świetle lamp mocniej niż pozostałe metale. Ujawnia truciznę: gdy zatruty napój wleje się do naczynia z elektrum, metal wydaje ostry dźwięk i mieni się zmiennymi barwami niczym tęcza.<a href=\"#source-1\">¹</a> <a href=\"#source-2\">²</a>"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Św. Izydor z Sewilli — Etymologie, Księga XVI, XXIV: Elektrum",
+              "href": "../Texts/Isidore%20-%20Etymologies%20Book%20XVI.html#xxiv-electrum",
+              "label": "Otwórz cytowany tekst",
+              "quote": "„Ma też ujawniać truciznę”"
+            },
+            {
+              "title": "Bartholomaeus Anglicanus — De proprietatibus rerum, „O elektrum”, rozdział 38",
+              "href": "../Texts/Bartholomaeus%20Anglicanus%20-%20De%20proprietatibus%20rerum.html#of-electro-chap-38",
+              "label": "Otwórz cytowany tekst",
+              "quote": "„Elektrum jest metalem”"
+            }
+          ]
+        },
+        "la": {
+          "title": "Electrum",
+          "pageType": "Metallum",
+          "summary": "Electrum metallicum auro argentoque clarius fulget. Electrum naturale venenum in vase prodit: stridorem edit et colores varios in modum arcus caelestis emittit.",
+          "rows": [
+            [
+              "Nomina",
+              "Electrum metallicum.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Species",
+              "Auro argentoque clarius; naturale cum artificiali tribus auri partibus et una argenti comparatur.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Locus",
+              "Electrum metallicum in Graecia invenitur.<a href=\"#source-1\">¹</a>"
+            ]
+          ],
+          "sections": [
+            {
+              "id": "description",
+              "title": "Species",
+              "html": "Electrum nomen etiam sucum ex arbore fluentem significat, qui postea in lapidis vel crystalli duritiem transit; hic electrum ad <a href=\"../Gems/Amber.html\">succinum</a> pertinet. Electrum metallicum in Graecia invenitur; artificiale ex tribus partibus auri et una argenti fit. Naturale eiusdem naturae est.<a href=\"#source-1\">¹</a>"
+            },
+            {
+              "id": "properties",
+              "title": "Virtutes",
+              "html": "Electrum naturale in convivio ad lumina ceteris metallis clarius fulget et venenum prodit. Si venenum in vas electro factum infunditur, metallum stridorem edit et colores varios emittit.<a href=\"#source-1\">¹</a> <a href=\"#source-2\">²</a>"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Isidorus Hispalensis, Etymologiae, XVI, XXIV: De electro",
+              "href": "../Texts/Isidore%20-%20Etymologies%20-%20Latin.html#caput-xxiv-de-electro",
+              "label": "Textum fontis lege",
+              "quote": "“venenum prodat”"
+            },
+            {
+              "title": "Bartholomaeus, De proprietatibus rerum, Electrum",
+              "href": "../Texts/Bartholomaeus%20-%20De%20proprietatibus%20rerum%20Book%20XVI%20-%20Latin.html#electrum",
+              "label": "Textum fontis lege",
+              "quote": "“Electrum est vocatum”"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "Iron.html",
+      "locales": {
+        "en": {
+          "title": "Iron",
+          "pageType": "Metal",
+          "summary": "Iron is hard and solid. It receives the lodestone’s power and retains it; iron heated and quenched in wine or milk lends those liquids medicinal virtues for spleen ailments and other sicknesses.",
+          "rows": [
+            [
+              "Names",
+              "Iron; Ferrum; Chalybs.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Appearance",
+              "Hard and solid; it is tempered by heating and quenching.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Found in",
+              "Iron mines occur almost everywhere; Chinese iron is prized, followed by Parthian iron.<a href=\"#source-1\">¹</a>"
+            ]
+          ],
+          "sections": [
+            {
+              "id": "description",
+              "title": "Description",
+              "html": "Iron is hard, solid, and strong enough to beat and spread other metals. Its kind varies with the land from which it is dug. The best is Seric (Chinese) iron; Parthian iron follows it.<a href=\"#source-1\">¹</a>"
+            },
+            {
+              "id": "properties",
+              "title": "Properties",
+              "html": "Iron alone receives the lodestone’s virtue and keeps it for a long time. A temple vault of magnets once held an iron statue so that it seemed to hang in the air.<a href=\"#source-1\">¹</a> Iron heated red and quenched repeatedly in wine or milk makes those liquids medicinal for the spleen and other sicknesses.<a href=\"#source-2\">²</a> Human blood quickly rusts iron.<a href=\"#source-1\">¹</a>"
+            }
+          ],
+          "sources": [
+            {
+              "title": "St. Isidore of Seville — Etymologies, Book XVI, XXI: Iron",
+              "href": "../Texts/Isidore%20-%20Etymologies%20Book%20XVI.html#xxi-iron",
+              "label": "Open the cited text",
+              "quote": "“iron alone takes on the power of that stone and retains it for a long time”"
+            },
+            {
+              "title": "Bartholomaeus Anglicanus — De proprietatibus rerum, “Of Iron,” chapter 45",
+              "href": "../Texts/Bartholomaeus%20Anglicanus%20-%20De%20proprietatibus%20rerum.html#of-iron-chap-45",
+              "label": "Open the cited text",
+              "quote": "“Iron takes soon rust by touching of blood”"
+            }
+          ]
+        },
+        "pl": {
+          "title": "Żelazo",
+          "pageType": "Metal",
+          "summary": "Żelazo jest twarde i zwarte. Przejmuje moc magnesu i długo ją zachowuje; rozgrzane i hartowane w winie lub mleku nadaje tym płynom właściwości lecznicze na choroby śledziony i inne dolegliwości.",
+          "rows": [
+            [
+              "Nazwy",
+              "Żelazo; ferrum; chalybs.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Wygląd",
+              "Twarde i zwarte; hartuje się je przez ogrzewanie i zanurzanie.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Występowanie",
+              "Kopalnie żelaza są niemal wszędzie; cenione jest żelazo chińskie, a po nim partyjskie.<a href=\"#source-1\">¹</a>"
+            ]
+          ],
+          "sections": [
+            {
+              "id": "description",
+              "title": "Opis",
+              "html": "Żelazo jest twarde, zwarte i dość mocne, by pod młotem spłaszczać i rozciągać inne metale. Jego odmiany różnią się zależnie od krainy wydobycia. Najwyżej cenione jest żelazo Serów, czyli chińskie; po nim partyjskie.<a href=\"#source-1\">¹</a>"
+            },
+            {
+              "id": "properties",
+              "title": "Właściwości",
+              "html": "Tylko żelazo przejmuje moc magnesu i długo ją zachowuje. W Aleksandrii sklepienie świątyni z magnesów podtrzymywało żelazny posąg, który zdawał się wisieć w powietrzu.<a href=\"#source-1\">¹</a> Żelazo rozgrzane do czerwoności i wielokrotnie hartowane w winie lub mleku nadaje tym płynom właściwości lecznicze na choroby śledziony i inne dolegliwości.<a href=\"#source-2\">²</a> Ludzka krew szybko powoduje rdzewienie żelaza.<a href=\"#source-1\">¹</a>"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Św. Izydor z Sewilli — Etymologie, Księga XVI, XXI: Żelazo",
+              "href": "../Texts/Isidore%20-%20Etymologies%20Book%20XVI.html#xxi-iron",
+              "label": "Otwórz cytowany tekst",
+              "quote": "„tylko ono przejmuje jego moc i długo ją zachowuje”"
+            },
+            {
+              "title": "Bartholomaeus Anglicanus — De proprietatibus rerum, „O żelazie”, rozdział 45",
+              "href": "../Texts/Bartholomaeus%20Anglicanus%20-%20De%20proprietatibus%20rerum.html#of-iron-chap-45",
+              "label": "Otwórz cytowany tekst",
+              "quote": "„Żelazo szybko rdzewieje w zetknięciu z krwią”"
+            }
+          ]
+        },
+        "la": {
+          "title": "Ferrum",
+          "pageType": "Metallum",
+          "summary": "Ferrum durum et solidum est. Virtutem magnetis accipit et diu retinet; ferrum candens in vino vel lacte extinctum vina ipsa spleneticis medicinalia facit.",
+          "rows": [
+            [
+              "Nomina",
+              "Ferrum; Chalybs.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Species",
+              "Durum et solidum; calefactione et ictibus temperatur.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Locus",
+              "Fodinae ferri fere ubique sunt; ferrum Sericum praecipuum est, deinde Parthicum.<a href=\"#source-1\">¹</a>"
+            ]
+          ],
+          "sections": [
+            {
+              "id": "description",
+              "title": "Species",
+              "html": "Ferrum durum et solidum est; cetera metalla feriendo comprimit et dilatat. Secundum terrae genus variatur. Ferrum Sericum praecipuum est; secundum locum Parthicum tenet.<a href=\"#source-1\">¹</a>"
+            },
+            {
+              "id": "properties",
+              "title": "Virtutes",
+              "html": "Ferrum magnetis virtutem accipit et diu retinet. Architectus quidam Alexandrinus templum magnetibus concameravit, ut simulacrum ferreum in aere pendere videretur.<a href=\"#source-1\">¹</a> Ferrum candens in vino vel lacte saepius extinctum vinum spleneticis et aliis morbidis medicinale facit.<a href=\"#source-2\">²</a> Ferrum ex sanguine cito rubiginem contrahit.<a href=\"#source-1\">¹</a>"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Isidorus Hispalensis, Etymologiae, XVI, XXI: De ferro",
+              "href": "../Texts/Isidore%20-%20Etymologies%20-%20Latin.html#caput-xxi-de-ferro",
+              "label": "Textum fontis lege",
+              "quote": "“ferrum magnetis virtutem accipit”"
+            },
+            {
+              "title": "Bartholomaeus, De proprietatibus rerum, Ferrum",
+              "href": "../Texts/Bartholomaeus%20-%20De%20proprietatibus%20rerum%20Book%20XVI%20-%20Latin.html#ferrum",
+              "label": "Textum fontis lege",
+              "quote": "“Ferrum candens si in vino vel in lacte saepius extinctum fuerit”"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "Silver.html",
+      "locales": {
+        "en": {
+          "title": "Silver",
+          "pageType": "Metal",
+          "summary": "Silver is white and leaves a dark trace when rubbed against the body. As a gem setting, silver increases the virtue of Jasper.",
+          "rows": [
+            [
+              "Names",
+              "Silver; Argentum.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Appearance",
+              "White, but it leaves black lines when rubbed against the body.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Found in",
+              "Not specified in these passages."
+            ]
+          ],
+          "sections": [
+            {
+              "id": "description",
+              "title": "Description",
+              "html": "Silver is white and bright. When rubbed against the body, it leaves black lines.<a href=\"#source-1\">¹</a>"
+            },
+            {
+              "id": "powers",
+              "title": "Powers in gem settings",
+              "html": "Silver increases Jasper’s virtue when the stone is set in it. The <a href=\"../Gems/Jasper.html\">Jasper</a> article gives the powers that silver strengthens: it heals fevers and dropsy, clears sight, drives away phantasms, restrains lust, helps childbirth, and staunches blood.<a href=\"#source-2\">²</a> <a href=\"#source-3\">³</a> The <a href=\"../Gems/Diamond.html\">Diamond</a> also has greater power when mounted in silver.<a href=\"#source-4\">⁴</a>"
+            }
+          ],
+          "sources": [
+            {
+              "title": "St. Isidore of Seville — Etymologies, Book XVI, XIX: Silver",
+              "href": "../Texts/Isidore%20-%20Etymologies%20Book%20XVI.html#xix-silver",
+              "label": "Open the cited text",
+              "quote": "“although it is white, it leaves black lines”"
+            },
+            {
+              "title": "Bartholomaeus Anglicanus — De proprietatibus rerum, “Of Iaspis,” chapter 53",
+              "href": "../Texts/Bartholomaeus%20Anglicanus%20-%20De%20proprietatibus%20rerum.html#of-iaspis-chap-53",
+              "label": "Open the cited text",
+              "quote": "“more virtuous in silver than in gold”"
+            },
+            {
+              "title": "Camillo Leonardi — Speculum Lapidum, Iaspis",
+              "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum.html#iaspis-jaspers",
+              "label": "Open the cited text",
+              "quote": "“set in silver, which increases its virtues”"
+            },
+            {
+              "title": "St. Albertus Magnus — The Book of Minerals, Adamas",
+              "href": "../Texts/Albertus%20-%20Book%20of%20Minerals%20%28Text%20Only%29.html#adamas",
+              "label": "Open the cited text",
+              "quote": "“its power is greater if mounted in gold, silver, or steel”"
+            }
+          ]
+        },
+        "pl": {
+          "title": "Srebro",
+          "pageType": "Metal",
+          "summary": "Srebro jest białe i pozostawia ciemny ślad, gdy pociera się nim ciało. Jako oprawa klejnotu zwiększa moc jaspisu.",
+          "rows": [
+            [
+              "Nazwy",
+              "Srebro; argentum.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Wygląd",
+              "Białe, lecz po potarciu ciała pozostawia czarne linie.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Występowanie",
+              "W tych fragmentach nie podano miejsca."
+            ]
+          ],
+          "sections": [
+            {
+              "id": "description",
+              "title": "Opis",
+              "html": "Srebro jest białe i lśniące. Potarte o ciało pozostawia na nim czarne linie.<a href=\"#source-1\">¹</a>"
+            },
+            {
+              "id": "powers",
+              "title": "Moce oprawionych kamieni",
+              "html": "Srebro zwiększa moc jaspisu, gdy kamień zostanie w nim oprawiony. W artykule o <a href=\"../Gems/Jasper.html\">jaspisie</a> wymieniono moce wzmacniane przez srebrną oprawę: leczenie gorączki i puchliny, poprawę wzroku, odpędzanie widziadeł, poskramianie pożądania, pomoc przy porodzie i tamowanie krwi.<a href=\"#source-2\">²</a> <a href=\"#source-3\">³</a> <a href=\"../Gems/Diamond.html\">Diament</a> ma też większą moc w srebrnej oprawie.<a href=\"#source-4\">⁴</a>"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Św. Izydor z Sewilli — Etymologie, Księga XVI, XIX: Srebro",
+              "href": "../Texts/Isidore%20-%20Etymologies%20Book%20XVI.html#xix-silver",
+              "label": "Otwórz cytowany tekst",
+              "quote": "„choć jest białe, pozostawia czarne linie”"
+            },
+            {
+              "title": "Bartholomaeus Anglicanus — De proprietatibus rerum, „O jaspisie”, rozdział 53",
+              "href": "../Texts/Bartholomaeus%20Anglicanus%20-%20De%20proprietatibus%20rerum.html#of-iaspis-chap-53",
+              "label": "Otwórz cytowany tekst",
+              "quote": "„jego moc ma być większa w srebrze niż w złocie”"
+            },
+            {
+              "title": "Camillo Leonardi — Speculum Lapidum, Jaspisy",
+              "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum.html#iaspis-jaspers",
+              "label": "Otwórz cytowany tekst",
+              "quote": "„Należy oprawić go w srebro, które zwiększa jego moc”."
+            },
+            {
+              "title": "Św. Albert Wielki — Księga minerałów, Adamas",
+              "href": "../Texts/Albertus%20-%20Book%20of%20Minerals%20%28Text%20Only%29.html#adamas",
+              "label": "Otwórz cytowany tekst",
+              "quote": "„Większą moc ma w oprawie złotej, srebrnej lub stalowej”."
+            }
+          ]
+        },
+        "la": {
+          "title": "Argentum",
+          "pageType": "Metallum",
+          "summary": "Argentum album est et corpori impressum lineas nigras reddit. Iaspis in argento maiorem virtutem quam in auro habet.",
+          "rows": [
+            [
+              "Nomina",
+              "Argentum.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Species",
+              "Album, clarum; corpori impressum lineas nigras reddit.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Locus",
+              "In his testimoniis non indicatur."
+            ]
+          ],
+          "sections": [
+            {
+              "id": "description",
+              "title": "Species",
+              "html": "Argentum album et clarum est; corpori impressum lineas nigras reddit.<a href=\"#source-1\">¹</a>"
+            },
+            {
+              "id": "powers",
+              "title": "Virtutes gemmarum in argento",
+              "html": "Iaspis in argento maiorem virtutem habet quam in auro. Vide <a href=\"../Gems/Jasper.html\">Iaspidem</a>, cuius virtutes argento augentur.<a href=\"#source-2\">²</a> <a href=\"../Gems/Diamond.html\">Adamas</a> quoque in argento maiorem virtutem habet.<a href=\"#source-3\">³</a>"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Isidorus Hispalensis, Etymologiae, XVI, XIX: De argento",
+              "href": "../Texts/Isidore%20-%20Etymologies%20-%20Latin.html#caput-xix-de-argento",
+              "label": "Textum fontis lege",
+              "quote": "“impressum corpori lineas nigras reddat”"
+            },
+            {
+              "title": "Bartholomaeus, De proprietatibus rerum, Argentum",
+              "href": "../Texts/Bartholomaeus%20-%20De%20proprietatibus%20rerum%20Book%20XVI%20-%20Latin.html#argentum",
+              "label": "Textum fontis lege",
+              "quote": "“Maiorem autem virtutem habet iaspis in argento quam in auro”"
+            },
+            {
+              "title": "Albertus Magnus, Liber de mineralibus, Adamas",
+              "href": "../Texts/Albertus%20-%20Book%20of%20Minerals%20-%20Latin.html",
+              "label": "Textum fontis lege",
+              "quote": "“Major autem virtus ejus est in auro vel argento vel chalybe”"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "Steel.html",
+      "locales": {
+        "en": {
+          "title": "Steel",
+          "pageType": "Metal",
+          "summary": "The Diamond has greater power when mounted in steel.",
+          "rows": [
+            [
+              "Names",
+              "Steel; chalybs.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Appearance",
+              "The Diamond pierces iron and other gems, but not steel.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Found in",
+              "Not specified in this passage."
+            ]
+          ],
+          "sections": [
+            {
+              "id": "description",
+              "title": "Description",
+              "html": "The <a href=\"../Gems/Diamond.html\">Diamond</a> pierces iron and other gems, but steel holds it.<a href=\"#source-1\">¹</a>"
+            },
+            {
+              "id": "powers",
+              "title": "Power in gem settings",
+              "html": "The Diamond has greater power when mounted in steel.<a href=\"#source-1\">¹</a>"
+            }
+          ],
+          "sources": [
+            {
+              "title": "St. Albertus Magnus — The Book of Minerals, Adamas",
+              "href": "../Texts/Albertus%20-%20Book%20of%20Minerals%20%28Text%20Only%29.html#adamas",
+              "label": "Open the cited text",
+              "quote": "“its power is greater if mounted in gold, silver, or steel”"
+            }
+          ]
+        },
+        "pl": {
+          "title": "Stal",
+          "pageType": "Metal",
+          "summary": "Diament ma większą moc, gdy jest oprawiony w stal.",
+          "rows": [
+            [
+              "Nazwy",
+              "Stal; chalybs.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Wygląd",
+              "Diament przebija żelazo i inne klejnoty, lecz nie stal.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Występowanie",
+              "W tym fragmencie nie podano miejsca."
+            ]
+          ],
+          "sections": [
+            {
+              "id": "description",
+              "title": "Opis",
+              "html": "<a href=\"../Gems/Diamond.html\">Diament</a> przebija żelazo i inne klejnoty, lecz stal go zatrzymuje.<a href=\"#source-1\">¹</a>"
+            },
+            {
+              "id": "powers",
+              "title": "Moc w oprawie kamieni",
+              "html": "Diament ma większą moc, gdy jest oprawiony w stal.<a href=\"#source-1\">¹</a>"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Św. Albert Wielki — Księga minerałów, Adamas",
+              "href": "../Texts/Albertus%20-%20Book%20of%20Minerals%20%28Text%20Only%29.html#adamas",
+              "label": "Otwórz cytowany tekst",
+              "quote": "„Większą moc ma w oprawie złotej, srebrnej lub stalowej”."
+            }
+          ]
+        },
+        "la": {
+          "title": "Chalybs",
+          "pageType": "Metallum",
+          "summary": "Adamas in chalybe maiorem virtutem habet.",
+          "rows": [
+            [
+              "Nomina",
+              "Chalybs.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Species",
+              "Adamas ferrum et gemmas penetrat, sed in chalybe retinetur.<a href=\"#source-1\">¹</a>"
+            ],
+            [
+              "Locus",
+              "In hoc testimonio non indicatur."
+            ]
+          ],
+          "sections": [
+            {
+              "id": "description",
+              "title": "Species",
+              "html": "<a href=\"../Gems/Diamond.html\">Adamas</a> ferrum et alias gemmas penetrat, sed in chalybe retinetur.<a href=\"#source-1\">¹</a>"
+            },
+            {
+              "id": "powers",
+              "title": "Virtus in gemma inclusa",
+              "html": "Adamas in chalybe maiorem virtutem habet.<a href=\"#source-1\">¹</a>"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Albertus Magnus, Liber de mineralibus, Adamas",
+              "href": "../Texts/Albertus%20-%20Book%20of%20Minerals%20-%20Latin.html",
+              "label": "Textum fontis lege",
+              "quote": "“Major autem virtus ejus est in auro vel argento vel chalybe”"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "indexes": {
+    "en": {
+      "title": "Metals",
+      "eyebrow": "5 metals",
+      "description": "Browse historical accounts of the powers and properties of metals.",
+      "intro": "Browse metals and their accounts in the historical sources.",
+      "cards": [
+        [
+          "Electrum",
+          "Natural metallic electrum reveals poison by sound and color."
+        ],
+        [
+          "Gold",
+          "Gold gladdens the heart and lends powers to particular gem settings."
+        ],
+        [
+          "Iron",
+          "Iron retains the lodestone’s power and lends medicinal virtue to wine or milk."
+        ],
+        [
+          "Silver",
+          "Silver increases the virtues of Jasper and Diamond when set in it."
+        ],
+        [
+          "Steel",
+          "Diamond has greater power when mounted in steel."
+        ]
+      ]
+    },
+    "pl": {
+      "title": "Metale",
+      "eyebrow": "5 metali",
+      "description": "Przeglądaj historyczne opisy mocy i właściwości metali.",
+      "intro": "Przeglądaj metale i ich opisy w źródłach historycznych.",
+      "cards": [
+        [
+          "Elektrum",
+          "Naturalne elektrum metaliczne ujawnia truciznę dźwiękiem i barwą."
+        ],
+        [
+          "Srebro",
+          "Srebro zwiększa moc jaspisu i diamentu w oprawie."
+        ],
+        [
+          "Stal",
+          "Diament ma większą moc, gdy jest oprawiony w stal."
+        ],
+        [
+          "Żelazo",
+          "Żelazo długo zachowuje moc magnesu; nadaje też winu i mleku właściwości lecznicze."
+        ],
+        [
+          "Złoto",
+          "Złoto raduje serce i warunkuje moce niektórych kamieni w oprawach."
+        ]
+      ]
+    },
+    "la": {
+      "title": "Metalla",
+      "eyebrow": "5 metalla",
+      "description": "Metallorum virtutes et proprietates ex fontibus historicis.",
+      "intro": "Metalla et eorum testimonia historica inspice.",
+      "cards": [
+        [
+          "Argentum",
+          "Iaspis et adamas maiorem virtutem in argento habent."
+        ],
+        [
+          "Aurum",
+          "Aurum cor laetificat et sapphirus in annulo auri pro medicina ponitur."
+        ],
+        [
+          "Chalybs",
+          "Adamas in chalybe maiorem virtutem habet."
+        ],
+        [
+          "Electrum",
+          "Electrum metallicum venenum sono et coloribus prodit."
+        ],
+        [
+          "Ferrum",
+          "Ferrum magnetis virtutem accipit et diu retinet."
+        ]
+      ]
+    }
+  }
+}

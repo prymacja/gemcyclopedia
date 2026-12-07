@@ -90,7 +90,12 @@
   const results = document.querySelector("#search-results");
   let activeResult = -1;
   const normalize = (value) => (value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().replace(/\s+/g, " ").trim();
-  const searchable = entries.map((page) => ({ ...page, normalizedTitle: normalize(page.title), normalizedText: normalize(page.searchText) }));
+  const searchable = entries.map((page) => ({
+    ...page,
+    normalizedTitle: normalize(page.title),
+    normalizedNames: [page.title, ...(page.searchNames || [])].map(normalize),
+    normalizedText: normalize(page.searchText),
+  }));
   const aliases = Object.fromEntries(Object.entries(data.aliases || {}).map(([name, pageId]) => [normalize(name), pageId]));
 
   const closeResults = () => {
@@ -112,7 +117,7 @@
       const full = page.normalizedText;
       let score = 0;
       let matchKind = "";
-      if (title === q) { score = 1000; matchKind = words.exactTitle || "Exact title"; }
+      if (page.normalizedNames.includes(q)) { score = 1000; matchKind = words.exactTitle || "Exact title"; }
       else if (page.id === exactAlias) { score = 900; matchKind = words.exactAlias || "Exact alternative name"; }
       else if (title.startsWith(q)) score = 70;
       else if (title.includes(q)) score = 45;
@@ -137,7 +142,7 @@
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   })[char]);
-  const categoryName = (category) => (locale === "pl" ? ({ gem: "Klejnot", power: "Moc", location: "Miejsce", source: "Tekst źródłowy" }) : locale === "la" ? ({ gem: "Gemma", power: "Vis", location: "Locus", source: "Textus fontis" }) : ({ gem: "Gem", power: "Power", location: "Location", source: "Source text" }))[category] || (locale === "pl" ? "Artykuł" : locale === "la" ? "Articulus" : "Article");
+  const categoryName = (category) => (locale === "pl" ? ({ gem: "Klejnot", metal: "Metal", power: "Moc", location: "Miejsce", source: "Tekst źródłowy" }) : locale === "la" ? ({ gem: "Gemma", metal: "Metallum", power: "Vis", location: "Locus", source: "Textus fontis" }) : ({ gem: "Gem", metal: "Metal", power: "Power", location: "Location", source: "Source text" }))[category] || (locale === "pl" ? "Artykuł" : locale === "la" ? "Articulus" : "Article");
 
   if (search) {
     search.addEventListener("input", () => runSearch(search.value));
@@ -264,7 +269,21 @@
     const siteRoot = new URL(rootPath, window.location.href);
     return new URL(encodedRoute, siteRoot).href;
   };
-  const navigationPages = { home: "home", gems: "__gems_browse__", powers: "__powers_browse__", locations: "__locations_browse__", sources: "__texts_browse__" };
+  const metalRoute = data.pageLocales?.__metals_browse__?.[locale] || (locale === "pl" ? "pl/Metals/index.html" : locale === "la" ? "la/Metals/index.html" : "Metals/index.html");
+  document.querySelectorAll(".primary-nav").forEach((nav) => {
+    let link = nav.querySelector('[data-i18n="metals"]');
+    if (!link && (currentPage.startsWith("Metals/") || currentPage === "__metals_browse__")) link = nav.querySelector('a[href="index.html"]');
+    if (!link) {
+      link = document.createElement("a");
+      const gemsLink = nav.querySelector('[data-i18n="gems"]');
+      if (gemsLink) gemsLink.after(link);
+      else nav.append(link);
+    }
+    link.dataset.i18n = "metals";
+    link.textContent = words.metals || (locale === "pl" ? "Metale" : locale === "la" ? "Metalla" : "Metals");
+    link.href = siteRouteUrl(metalRoute);
+  });
+  const navigationPages = { home: "home", gems: "__gems_browse__", metals: "__metals_browse__", powers: "__powers_browse__", locations: "__locations_browse__", sources: "__texts_browse__" };
   document.querySelectorAll(".primary-nav [data-i18n], .breadcrumbs [data-i18n='home'], .brand, .site-footer > a").forEach((node) => {
     const key = node.dataset.i18n || (node.matches(".brand, .site-footer > a") ? "home" : "");
     const pageKey = navigationPages[key];
