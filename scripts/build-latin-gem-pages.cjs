@@ -93,6 +93,15 @@ function renderPage(row) {
   const overviewRows = row.overview.map(([label, value]) => `<tr><th scope="row">${esc(label)}</th><td>${esc(value)}</td></tr>`).join("");
   const witnesses = row.sources.map((source, i) => `<section class="latin-testimony"><h3 id="witness-${i + 1}">${esc(source.title)}</h3>${paragraph(cleanSourceText(source.text))}<p><a href="${attr(source.href)}">Textum fontis lege</a></p></section>`).join("\n");
   const sourceList = row.sources.map((source, i) => `<li><a href="${attr(source.href)}">${esc(source.title)}</a></li>`).join("\n");
+  const tocItems = [
+    { id: "overview", level: 2, label: title },
+    { id: "summarium", level: 2, label: "Summarium" },
+    ...(row.variantImages?.length ? [{ id: "species-depictae", level: 2, label: "Species depictae" }] : []),
+    { id: "testimonia", level: 2, label: "Testimonia" },
+    ...row.sources.map((source, i) => ({ id: `witness-${i + 1}`, level: 3, label: source.title })),
+    { id: "fontes", level: 2, label: "Fontes" },
+  ];
+  const toc = tocItems.map((item) => `<a class="toc-level-${item.level}" href="#${attr(item.id)}">${esc(item.label)}</a>`).join("");
   const image = row.featureImage ? `<div class="infobox-image"><figure class="embedded-image"><img alt="${attr(title)}" loading="lazy" src="../../${row.featureImage.split("/").map(encodeURIComponent).join("/")}"/></figure><p><em>${row.imageSource ? `<a href="${attr(row.imageSource)}" target="_blank" rel="noopener noreferrer">Fons imaginis</a>` : `<a href="../../${row.featureImage.split("/").map(encodeURIComponent).join("/")}">Fons imaginis</a>`}.</em></p></div>` : "";
   const variantGallery = row.variantImages?.length ? `<section class="latin-variant-gallery"><h2 id="species-depictae">Species depictae</h2><div class="latin-variant-grid">${row.variantImages.map((item) => `<figure class="latin-variant-card"><img alt="${attr(item.alt)}" loading="lazy" src="../../${item.image.split("/").map(encodeURIComponent).join("/")}"/><figcaption><strong>${esc(item.title)}</strong><br/>${esc(item.caption)} <a href="${attr(item.source)}" target="_blank" rel="noopener noreferrer">Fons imaginis</a>.</figcaption></figure>`).join("")}</div></section>` : "";
   return `<!DOCTYPE html>
@@ -114,7 +123,7 @@ function renderPage(row) {
 <h2 id="summarium">Summarium</h2>${paragraph(summary)}${variantGallery}
 <h2 id="testimonia">Testimonia</h2>${witnesses}
 <h2 id="fontes">Fontes</h2><ol>${sourceList}</ol>
-</div></article><footer class="site-footer"><span>Gemcyclopedia · 2026</span><a href="../../en/index.html">Gemcyclopedia</a></footer></main><aside class="right-rail"><div class="rail-card"><h2 data-i18n="contents">In hac pagina</h2><nav class="toc"></nav></div></aside></div></body></html>`;
+</div></article><footer class="site-footer"><span>Gemcyclopedia · 2026</span><a href="../../en/index.html">Gemcyclopedia</a></footer></main><aside class="right-rail"><div class="rail-card"><h2 data-i18n="contents">In hac pagina</h2><nav class="toc">${toc}</nav></div></aside></div></body></html>`;
 }
 
 function renderIndex(rows) {
