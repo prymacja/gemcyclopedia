@@ -1230,28 +1230,6 @@
     ]
   },
   {
-    "id": "Gems/Leucoptalmus",
-    "title": "Leucoptalmus",
-    "summary": "Leucoptalmus quattuor colores habet et lupi oculo similis est.",
-    "overview": [
-      [
-        "Nomina",
-        "Leucoptalmus."
-      ],
-      [
-        "Species",
-        "Quattuor coloribus, lupi oculo similis."
-      ]
-    ],
-    "sources": [
-      {
-        "title": "Camillus Leonardi, Speculum lapidum",
-        "href": "../Texts/Camillo%20Leonardi%20-%20Speculum%20Lapidum%20cited%20entries%20-%20Latin.html#leucoptalmus",
-        "text": "Leucoptalmus ex quattuor coloribus habens similitudinem lupini oculi lapis est. Unde nomen sumpsit. Quidam putant quod idem sit quod Obtallius."
-      }
-    ]
-  },
-  {
     "id": "Gems/Lichinus",
     "title": "Lychnis",
     "summary": "Lychnis inter gemmas ardentes numeratur. Purpuream vel coccineam speciem habet et in multis locis gignitur; praestantissima apud Indos est.",
