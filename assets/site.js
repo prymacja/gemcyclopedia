@@ -269,21 +269,7 @@
     const siteRoot = new URL(rootPath, window.location.href);
     return new URL(encodedRoute, siteRoot).href;
   };
-  const metalRoute = data.pageLocales?.__metals_browse__?.[locale] || (locale === "pl" ? "pl/Metals/index.html" : locale === "la" ? "la/Metals/index.html" : "Metals/index.html");
-  document.querySelectorAll(".primary-nav").forEach((nav) => {
-    let link = nav.querySelector('[data-i18n="metals"]');
-    if (!link && (currentPage.startsWith("Metals/") || currentPage === "__metals_browse__")) link = nav.querySelector('a[href="index.html"]');
-    if (!link) {
-      link = document.createElement("a");
-      const gemsLink = nav.querySelector('[data-i18n="gems"]');
-      if (gemsLink) gemsLink.after(link);
-      else nav.append(link);
-    }
-    link.dataset.i18n = "metals";
-    link.textContent = words.metals || (locale === "pl" ? "Metale" : locale === "la" ? "Metalla" : "Metals");
-    link.href = siteRouteUrl(metalRoute);
-  });
-  const navigationPages = { home: "home", gems: "__gems_browse__", metals: "__metals_browse__", powers: "__powers_browse__", locations: "__locations_browse__", sources: "__texts_browse__" };
+  const navigationPages = { home: "home", gems: "__gems_browse__", powers: "__powers_browse__", locations: "__locations_browse__", sources: "__texts_browse__" };
   document.querySelectorAll(".primary-nav [data-i18n], .breadcrumbs [data-i18n='home'], .brand, .site-footer > a").forEach((node) => {
     const key = node.dataset.i18n || (node.matches(".brand, .site-footer > a") ? "home" : "");
     const pageKey = navigationPages[key];

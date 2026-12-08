@@ -44,26 +44,29 @@ const imageCaptions = {
 const words = {
   en: {
     home: "Home", gems: "Gems", powers: "Powers", locations: "Locations",
-    sources: "Sources", metals: "Metals", randomArticle: "Open random article",
+    sources: "Sources", randomArticle: "Open random article",
     randomGem: "Open random gem", language: "Language", searchLabel: "Search the encyclopedia",
     search: "Search gems, metals, powers, places, and sources…", discover: "DISCOVER",
     contents: "On this page", generic: "Generic", sourceLink: "Open the cited text",
+    seeAlso: "See also", listOfMetals: "List of metals", listIntro: "The following articles collect historical descriptions of metals and their relations to gems.",
     footer: "Created by Adrian Skoczkowski 2026, Contact at: <a href=\"mailto:pajakiyt@gmail.com\">pajakiyt@gmail.com</a>"
   },
   pl: {
     home: "Strona główna", gems: "Klejnoty", powers: "Moce", locations: "Miejsca",
-    sources: "Źródła", metals: "Metale", randomArticle: "Otwórz losowy artykuł",
+    sources: "Źródła", randomArticle: "Otwórz losowy artykuł",
     randomGem: "Otwórz losowy klejnot", language: "Język", searchLabel: "Przeszukaj encyklopedię",
     search: "Szukaj klejnotów, metali, mocy, miejsc i źródeł…", discover: "ODKRYWAJ",
     contents: "Na tej stronie", generic: "Opis ogólny", sourceLink: "Otwórz cytowany tekst",
+    seeAlso: "Zobacz także", listOfMetals: "Lista metali", listIntro: "Poniższe artykuły zbierają historyczne opisy metali i ich związków z klejnotami.",
     footer: "Utworzono: Adrian Skoczkowski 2026, Kontakt pod adresem: <a href=\"mailto:pajakiyt@gmail.com\">pajakiyt@gmail.com</a>"
   },
   la: {
     home: "Domus", gems: "Gemmae", powers: "Vires", locations: "Loca",
-    sources: "Fontes", metals: "Metalla", randomArticle: "Articulum fortuitum aperi",
+    sources: "Fontes", randomArticle: "Articulum fortuitum aperi",
     randomGem: "Gemmam fortuitam aperi", language: "Lingua", searchLabel: "Quaere in encyclopaedia",
     search: "Quaere gemmas, metalla, vires, loca et fontes…", discover: "INVESTIGA",
     contents: "In hac pagina", generic: "Generatim", sourceLink: "Textum fontis lege",
+    seeAlso: "Vide etiam", listOfMetals: "Index metallorum", listIntro: "Articuli sequentes descriptiones historicas metallorum eorumque relationes ad gemmas colligunt.",
     footer: "Gemcyclopedia · 2026"
   }
 };
@@ -83,7 +86,7 @@ function header(locale) {
     '<div class="search-wrap"><label class="sr-only" for="site-search">' + esc(t.searchLabel) + '</label><input autocomplete="off" id="site-search" placeholder="' + esc(t.search) + '" type="search"/><kbd>⌘ K</kbd><div class="search-results" id="search-results" role="listbox"></div></div>' +
     '<div class="top-actions"><button aria-label="Switch light and dark appearance" class="theme-toggle" id="theme-toggle" title="Switch light and dark appearance" type="button">◐</button><label class="language-select"><span>' + esc(t.language) + '</span><select aria-label="' + esc(t.language) + '" id="language-select">' + options + '</select></label></div></header>' +
     '<div class="page-shell"><aside class="left-rail" id="left-rail"><div class="rail-label">' + esc(t.discover) + '</div><nav class="primary-nav">' +
-    '<a class="home-link" href="' + home + '">' + esc(t.home) + '</a><a href="' + rootHref(locale) + 'Gems/index.html">' + esc(t.gems) + '</a><a href="' + rootHref(locale) + 'Powers/Browse.html">' + esc(t.powers) + '</a><a href="' + rootHref(locale) + 'Locations/Browse.html">' + esc(t.locations) + '</a><a href="index.html">' + esc(t.metals) + '</a><a href="' + rootHref(locale) + 'Texts/index.html">' + esc(t.sources) + '</a></nav><div class="rail-divider"></div><button class="rail-action" id="random-article">' + esc(t.randomArticle) + '</button><button class="rail-action" id="random-gem">' + esc(t.randomGem) + '</button></aside>';
+    '<a class="home-link" href="' + home + '">' + esc(t.home) + '</a><a href="' + rootHref(locale) + 'Gems/index.html">' + esc(t.gems) + '</a><a href="' + rootHref(locale) + 'Powers/Browse.html">' + esc(t.powers) + '</a><a href="' + rootHref(locale) + 'Locations/Browse.html">' + esc(t.locations) + '</a><a href="' + rootHref(locale) + 'Texts/index.html">' + esc(t.sources) + '</a></nav><div class="rail-divider"></div><button class="rail-action" id="random-article">' + esc(t.randomArticle) + '</button><button class="rail-action" id="random-gem">' + esc(t.randomGem) + '</button></aside>';
 }
 
 function renderArticle(article, locale) {
@@ -103,7 +106,8 @@ function renderArticle(article, locale) {
   const toc = '<a class="toc-level-2" href="#overview">' + esc(title) + '</a><a class="toc-level-2" href="#generic">' + esc(t.generic) + '</a>' +
     page.sections.map(section => '<a class="toc-level-3" href="#' + esc(section.id) + '">' + esc(section.title) + '</a>').join("") +
     '<a class="toc-level-2" href="#sources">' + esc(locale === "pl" ? "Źródła" : locale === "la" ? "Fontes" : "Sources") + '</a>' +
-    page.sources.map((source, i) => '<a class="toc-level-3" href="#source-' + (i + 1) + '">' + (i + 1) + '. ' + esc(source.title) + '</a>').join("");
+    page.sources.map((source, i) => '<a class="toc-level-3" href="#source-' + (i + 1) + '">' + (i + 1) + '. ' + esc(source.title) + '</a>').join("") +
+    '<a class="toc-level-2" href="#see-also">' + esc(t.seeAlso) + '</a>';
   const imageData = page.image || (imageCaptions[article.file] && {
     file: imageCaptions[article.file].file,
     alt: imageCaptions[article.file].alt[locale],
@@ -118,28 +122,27 @@ function renderArticle(article, locale) {
   const titleText = title + " · Gemcyclopedia";
   const body = '<!DOCTYPE html>\n<html data-locale="' + locale + '" data-theme="dark" lang="' + locale + '"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark light"/><meta name="description" content="' + esc(page.summary) + '"/><title>' + esc(titleText) + '</title><link rel="icon" type="image/svg+xml" href="' + assetRoot + 'gem-mark.svg"/><link rel="stylesheet" href="' + assetRoot + 'site.css?v=3"/><script defer src="' + assetRoot + 'content-index.js?v=6"></script><script defer src="' + assetRoot + 'site.js?v=6"></script></head>' +
     '<body class="content-page" data-current-page="Metals/' + article.file.replace(/\.html$/i, "") + '" data-site-base="' + siteBase + '">' + header(locale) +
-    '<main class="main-column" id="main-content"><div class="breadcrumbs"><a href="' + home + '">' + esc(t.home) + '</a><span>/</span><a href="index.html">' + esc(t.metals) + '</a><span>/</span><span>' + esc(title) + '</span></div><div class="article-toolbar"><span class="page-type">' + esc(pageType) + '</span></div>' +
+    '<main class="main-column" id="main-content"><div class="breadcrumbs"><a href="' + home + '">' + esc(t.home) + '</a><span>/</span><a href="../Gems/index.html">' + esc(t.gems) + '</a><span>/</span><span>' + esc(title) + '</span></div><div class="article-toolbar"><span class="page-type">' + esc(pageType) + '</span></div>' +
     '<article class="article-content" data-page-title="' + esc(title) + '"><div class="article-heading"><div><h1>' + esc(title) + '</h1></div></div><aside class="article-infobox"><h2 id="overview">' + esc(title) + '</h2>' + image + '<div class="infobox-table"><table class="overview-table"><tbody>' + rows + '</tbody></table></div></aside>' +
-    '<div class="article-text"><p>' + page.summary + '</p><h2 id="generic">' + esc(t.generic) + '</h2>' + sections + '<h2 id="sources">' + esc(locale === "pl" ? "Źródła" : locale === "la" ? "Fontes" : "Sources") + '</h2>' + sourceRows + '</div></article>' +
+    '<div class="article-text"><p>' + page.summary + '</p><h2 id="generic">' + esc(t.generic) + '</h2>' + sections + '<h2 id="sources">' + esc(locale === "pl" ? "Źródła" : locale === "la" ? "Fontes" : "Sources") + '</h2>' + sourceRows + '<h2 id="see-also">' + esc(t.seeAlso) + '</h2><p><a href="List of metals.html">' + esc(t.listOfMetals) + '</a></p></div></article>' +
     '<footer class="site-footer"><span>' + words[locale].footer + '</span><a href="' + home + '">Gemcyclopedia</a></footer></main><aside class="right-rail"><div class="rail-card"><h2>' + esc(t.contents) + '</h2><nav class="toc">' + toc + '</nav></div></aside></div></body></html>';
   return body;
 }
 
-function renderIndex(locale) {
-  const index = data.indexes[locale];
+function renderMetalList(locale) {
   const t = words[locale];
   const home = homeHref(locale);
   const siteBase = locale === "en" ? ".." : "../..";
   const assetRoot = siteBase + "/assets/";
-  const title = index.title;
-  const cards = index.cards.map(card => {
-    const page = data.articles.find(article => article.locales[locale].title === card[0]);
-    const file = page ? page.file : data.articles.find(article => article.locales.en.title === ({ "Elektrum":"Electrum", "Złoto":"Gold", "Żelazo":"Iron", "Srebro":"Silver", "Aurum":"Gold", "Ferrum":"Iron", "Argentum":"Silver" }[card[0]] || card[0]))?.file;
-    return '<a class="index-card" href="' + esc(file || "#") + '"><span class="index-card-title">' + esc(card[0]) + '</span><span class="index-card-summary">' + esc(card[1]) + '</span></a>';
-  }).join("");
-  const pageType = locale === "pl" ? "Indeks metali" : locale === "la" ? "Index metallorum" : "Metal index";
-  return '<!DOCTYPE html>\n<html data-locale="' + locale + '" data-theme="dark" lang="' + locale + '"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark light"/><meta name="description" content="' + esc(index.description) + '"/><title>' + esc(title + " · Gemcyclopedia") + '</title><link rel="icon" type="image/svg+xml" href="' + assetRoot + 'gem-mark.svg"/><link rel="stylesheet" href="' + assetRoot + 'site.css?v=3"/><script defer src="' + assetRoot + 'content-index.js?v=6"></script><script defer src="' + assetRoot + 'site.js?v=6"></script></head>' +
-    '<body class="content-page" data-current-page="__metals_browse__" data-site-base="' + siteBase + '">' + header(locale) + '<main class="main-column" id="main-content"><div class="breadcrumbs"><a href="' + home + '">' + esc(t.home) + '</a><span>/</span><span>' + esc(title) + '</span></div><div class="article-toolbar"><span class="page-type">' + esc(pageType) + '</span></div><section class="index-intro"><p class="eyebrow">' + esc(index.eyebrow) + '</p><h1>' + esc(title) + '</h1><p>' + esc(index.intro) + '</p></section><section class="alpha-group"><div class="index-grid">' + cards + '</div></section><footer class="site-footer"><span>' + words[locale].footer + '</span><a href="' + home + '">Gemcyclopedia</a></footer></main></div></body></html>';
+  const pageType = locale === "pl" ? "Artykuł" : locale === "la" ? "Articulus" : "Article";
+  const sectionTitle = locale === "pl" ? "Metale" : locale === "la" ? "Metalla" : "Metals";
+  const items = data.articles
+    .map(article => ({ file: article.file, ...article.locales[locale] }))
+    .sort((a, b) => a.title.localeCompare(b.title, locale))
+    .map(page => '<li><a href="' + esc(page.file) + '">' + esc(page.title) + '</a> — ' + esc(page.summary) + '</li>')
+    .join("");
+  return '<!DOCTYPE html>\n<html data-locale="' + locale + '" data-theme="dark" lang="' + locale + '"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark light"/><meta name="description" content="' + esc(t.listIntro) + '"/><title>' + esc(t.listOfMetals + " · Gemcyclopedia") + '</title><link rel="icon" type="image/svg+xml" href="' + assetRoot + 'gem-mark.svg"/><link rel="stylesheet" href="' + assetRoot + 'site.css?v=3"/><script defer src="' + assetRoot + 'content-index.js?v=6"></script><script defer src="' + assetRoot + 'site.js?v=6"></script></head>' +
+    '<body class="content-page" data-current-page="Metals/List of metals" data-site-base="' + siteBase + '">' + header(locale) + '<main class="main-column" id="main-content"><div class="breadcrumbs"><a href="' + home + '">' + esc(t.home) + '</a><span>/</span><a href="../Gems/index.html">' + esc(t.gems) + '</a><span>/</span><span>' + esc(t.listOfMetals) + '</span></div><div class="article-toolbar"><span class="page-type">' + pageType + '</span></div><article class="article-content" data-page-title="' + esc(t.listOfMetals) + '"><div class="article-heading"><div><h1>' + esc(t.listOfMetals) + '</h1></div></div><div class="article-text"><p>' + esc(t.listIntro) + '</p><h2 id="metals">' + esc(sectionTitle) + '</h2><ul>' + items + '</ul></div></article><footer class="site-footer"><span>' + words[locale].footer + '</span><a href="' + home + '">Gemcyclopedia</a></footer></main></div></body></html>';
 }
 
 function htmlText(value) {
@@ -168,6 +171,56 @@ function articleFieldsFromHtml(relativePath) {
   return { title, description: htmlText(description), searchText: text, wordCount: (text.match(/\S+/g) || []).length };
 }
 
+function addMetalArticlesToGemIndexes() {
+  const normalize = value => String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const indexPaths = { en: "Gems/index.html", pl: "pl/Gems/index.html", la: "la/Gems/index.html" };
+  for (const locale of ["en", "pl", "la"]) {
+    const indexPath = path.join(siteRoot, indexPaths[locale]);
+    let html = fs.readFileSync(indexPath, "utf8");
+    let added = 0;
+    const collator = new Intl.Collator(locale, { sensitivity: "base" });
+    for (const article of data.articles) {
+      const page = article.locales[locale];
+      const letter = normalize(page.title).charAt(0);
+      const sectionPattern = new RegExp(`(<section[^>]*id="letter-${letter}"[^>]*>)([\\s\\S]*?)(<\\/section>)`, "i");
+      const section = html.match(sectionPattern);
+      if (!section) throw new Error(`${indexPaths[locale]} is missing the ${letter.toUpperCase()} letter group`);
+      const href = `../Metals/${article.file}`;
+      if (section[2].includes(`href="${href}"`)) continue;
+      const card = locale === "la"
+        ? `<li><a href="${href}">${esc(page.title)}</a></li>`
+        : `<a class="index-card" href="${href}"><span class="index-card-title">${esc(page.title)}</span><span class="index-card-summary">${esc(page.summary)}</span></a>`;
+      const titleMatches = locale === "la"
+        ? [...section[2].matchAll(/<li><a href="[^"]+">([^<]+)<\/a><\/li>/g)]
+        : [...section[2].matchAll(/<a class="index-card" href="[^"]+"><span class="index-card-title">([^<]+)<\/span>/g)];
+      const before = titleMatches.find(match => collator.compare(page.title, match[1]) < 0);
+      let updated;
+      if (before) {
+        updated = section[2].slice(0, before.index) + card + section[2].slice(before.index);
+      } else {
+        const closingTag = locale === "la" ? "</ul>" : "</div>";
+        const insertAt = section[2].lastIndexOf(closingTag);
+        if (insertAt < 0) throw new Error(`${indexPaths[locale]} has no index group container for ${page.title}`);
+        updated = section[2].slice(0, insertAt) + card + section[2].slice(insertAt);
+      }
+      html = html.replace(sectionPattern, (_match, opening, _body, closing) => opening + updated + closing);
+      added += 1;
+    }
+    if (added) {
+      html = html.replace(/(<p class="eyebrow">)(\d+)([^<]*<\/p>)/i, (_match, opening, count, remainder) => opening + (Number(count) + added) + remainder);
+    }
+    if (locale === "en") {
+      html = html.replaceAll("Browse all gems and named kinds in the collection.", "Browse gems, named kinds, and metals in the collection.");
+    } else if (locale === "pl") {
+      html = html.replaceAll("Przeglądaj wszystkie klejnoty i nazwane rodzaje w kolekcji.", "Przeglądaj klejnoty, nazwane rodzaje i metale w kolekcji.");
+    } else {
+      html = html.replaceAll("Index alphabeticus gemmarum Latine descriptarum.", "Index alphabeticus gemmarum metallorumque Latine descriptorum.");
+      html = html.replaceAll("gemmae Latine", "gemmae et metalla Latine");
+    }
+    fs.writeFileSync(indexPath, html, "utf8");
+  }
+}
+
 function registerMetalSearchData() {
   const source = fs.readFileSync(contentIndexPath, "utf8");
   const match = source.match(/^window\.GEMCYCLOPEDIA_DATA\s*=\s*([\s\S]*);\s*$/);
@@ -180,17 +233,13 @@ function registerMetalSearchData() {
   siteData.ui.en ||= {};
   siteData.ui.pl ||= {};
   siteData.ui.la ||= {};
-  siteData.ui.en.metals = "Metals";
-  siteData.ui.pl.metals = "Metale";
-  siteData.ui.la.metals = "Metalla";
+  delete siteData.ui.en.metals;
+  delete siteData.ui.pl.metals;
+  delete siteData.ui.la.metals;
   siteData.ui.en.search = "Search gems, metals, powers, places, and sources…";
   siteData.ui.pl.search = "Szukaj klejnotów, metali, mocy, miejsc i źródeł…";
   siteData.ui.la.search = "Quaere gemmas, metalla, vires, loca et fontes…";
-  siteData.pageLocales.__metals_browse__ = {
-    en: "Metals/index.html",
-    pl: "pl/Metals/index.html",
-    la: "la/Metals/index.html",
-  };
+  delete siteData.pageLocales.__metals_browse__;
 
   const normalize = (value) => String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
   for (const article of data.articles) {
@@ -208,10 +257,10 @@ function registerMetalSearchData() {
       }
     }
     const english = fields.en;
-    const page = byId.get(id) || { id, href: `Metals/${article.file}`, category: "metal" };
+    const page = byId.get(id) || { id, href: `Metals/${article.file}`, category: "gem" };
     page.href = `Metals/${article.file}`;
     page.title = english.title;
-    page.category = "metal";
+    page.category = "gem";
     page.description = english.description;
     page.searchText = english.searchText;
     page.wordCount = english.wordCount;
@@ -242,6 +291,33 @@ function registerMetalSearchData() {
   siteData.aliases.electrum = "Gems/Amber";
   siteData.aliases.elektrum = "Gems/Amber";
   delete siteData.aliases.magn;
+
+  const listId = "Metals/List of metals";
+  const listRoutes = {
+    en: "Metals/List of metals.html",
+    pl: "pl/Metals/List of metals.html",
+    la: "la/Metals/List of metals.html",
+  };
+  const listFields = Object.fromEntries(["en", "pl", "la"].map(locale => [locale, articleFieldsFromHtml(listRoutes[locale])]));
+  const listPage = byId.get(listId) || { id: listId, href: listRoutes.en, category: "article" };
+  listPage.href = listRoutes.en;
+  listPage.category = "article";
+  listPage.title = listFields.en.title;
+  listPage.description = listFields.en.description;
+  listPage.searchText = listFields.en.searchText;
+  listPage.wordCount = listFields.en.wordCount;
+  listPage.plTitle = listFields.pl.title;
+  listPage.plDescription = listFields.pl.description;
+  listPage.plSearchText = listFields.pl.searchText;
+  listPage.laTitle = listFields.la.title;
+  listPage.laDescription = listFields.la.description;
+  listPage.laSearchText = listFields.la.searchText;
+  listPage.searchNames = ["List of metals", "Lista metali", "Index metallorum"];
+  if (!byId.has(listId)) siteData.pages.push(listPage);
+  siteData.pageLocales[listId] = listRoutes;
+  for (const name of ["List of metals", "Lista metali", "Index metallorum", "Metals", "Metale", "Metalla"]) {
+    siteData.aliases[normalize(name)] = listId;
+  }
 
   for (const [id, routes] of Object.entries({
     "Gems/Amber": { en: "Gems/Amber.html", pl: "pl/Gems/Amber.html", la: "la/Gems/Amber.html" },
@@ -279,7 +355,10 @@ for (const article of data.articles) {
 }
 for (const locale of ["en", "pl", "la"]) {
   const directory = locale === "en" ? "Metals" : path.join(locale, "Metals");
-  fs.writeFileSync(path.join(siteRoot, directory, "index.html"), renderIndex(locale), "utf8");
+  fs.writeFileSync(path.join(siteRoot, directory, "List of metals.html"), renderMetalList(locale), "utf8");
+  const oldIndex = path.join(siteRoot, directory, "index.html");
+  if (fs.existsSync(oldIndex)) fs.unlinkSync(oldIndex);
 }
+addMetalArticlesToGemIndexes();
 registerMetalSearchData();
-console.log("Built 5 metal articles in English, Polish, and Latin, plus three Metals indexes.");
+console.log("Built 5 metal articles in English, Polish, and Latin and merged them into the Gems browse indexes.");
