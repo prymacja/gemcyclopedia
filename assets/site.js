@@ -5,6 +5,16 @@
   const locale = document.documentElement.dataset.locale || data.locale || "en";
   const words = { ...(data.ui?.en || {}), ...(data.ui?.[locale] || {}) };
   const sourceEntries = data.pages || [];
+  const collectionCounts = sourceEntries.reduce((counts, page) => {
+    if (Object.prototype.hasOwnProperty.call(counts, page.category)) counts[page.category] += 1;
+    return counts;
+  }, { gem: 0, power: 0, location: 0, source: 0 });
+  document.querySelectorAll(".stats-row [data-collection-count]").forEach((node) => {
+    const category = node.dataset.collectionCount;
+    if (Object.prototype.hasOwnProperty.call(collectionCounts, category)) {
+      node.textContent = collectionCounts[category];
+    }
+  });
   const entries = sourceEntries.map((page) => locale === "pl" ? ({
     ...page,
     title: page.plTitle || page.title,
