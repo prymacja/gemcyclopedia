@@ -160,6 +160,15 @@ function htmlText(value) {
     .trim();
 }
 
+function articleCharacterCount(value) {
+  const blockTags = "address|article|aside|blockquote|br|dd|div|dl|dt|fieldset|figcaption|figure|footer|form|h[1-6]|header|hr|li|main|ol|p|pre|section|table|tbody|td|tfoot|th|thead|tr|ul";
+  const visibleText = String(value || "")
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, " ")
+    .replace(new RegExp(`<\\/?(?:${blockTags})\\b[^>]*>`, "gi"), " ")
+    .replace(/<[^>]*>/g, "");
+  return [...htmlText(visibleText)].length;
+}
+
 function articleFieldsFromHtml(relativePath) {
   const html = fs.readFileSync(path.join(siteRoot, relativePath), "utf8");
   const article = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)?.[1] || html;
@@ -168,7 +177,7 @@ function articleFieldsFromHtml(relativePath) {
     || html.match(/<meta\b[^>]*content="([^"]*)"[^>]*name="description"/i)?.[1]
     || "";
   const text = htmlText(article);
-  return { title, description: htmlText(description), searchText: text, wordCount: (text.match(/\S+/g) || []).length };
+  return { title, description: htmlText(description), searchText: text, wordCount: (text.match(/\S+/g) || []).length, characterCount: articleCharacterCount(article) };
 }
 
 function addMetalArticlesToGemIndexes() {
@@ -264,6 +273,8 @@ function registerMetalSearchData() {
     page.description = english.description;
     page.searchText = english.searchText;
     page.wordCount = english.wordCount;
+    page.characterCount = english.characterCount;
+    page.featureImage = `Images/${imageCaptions[article.file].file}`;
     page.searchNames = [...names];
     page.plTitle = fields.pl.title;
     page.plDescription = fields.pl.description;
@@ -335,6 +346,7 @@ function registerMetalSearchData() {
         page.description = fields.description;
         page.searchText = fields.searchText;
         page.wordCount = fields.wordCount;
+        page.characterCount = fields.characterCount;
       } else {
         const prefix = locale === "pl" ? "pl" : "la";
         page[`${prefix}Title`] = fields.title;

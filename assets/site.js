@@ -223,7 +223,7 @@
   if (commonGrid && loadMoreGems) {
     const commonGems = entries
       .filter((page) => page.category === "gem")
-      .sort((a, b) => (b.wordCount || 0) - (a.wordCount || 0) || a.title.localeCompare(b.title));
+      .sort((a, b) => (b.characterCount || 0) - (a.characterCount || 0) || (a.href < b.href ? -1 : a.href > b.href ? 1 : 0));
     const batchSize = 12;
     let shown = 0;
     const addNextBatch = () => {
