@@ -399,7 +399,8 @@
     ]);
     // Reviewed page IDs keep the warning attached to actual divination,
     // necromancy, spirit invocation/control, witchcraft, or a specific harmful
-    // occult operation. This shared ID list applies to EN, PL, and LA routes.
+    // occult operation. This canonical list applies across translations; the
+    // locale exclusions below account for pages that omit the relevant claim.
     // Generic magic and protective or exorcistic powers do not trigger it alone.
     const flaggedGemPages = new Set([
       // Invoking, controlling, or obtaining answers from spirits or demons.
@@ -408,15 +409,28 @@
       "Gems/Glossopetra", "Gems/Heliotrope", "Gems/Magnet", "Gems/Onyx", "Gems/Pontica",
       "Gems/Sapphire", "Gems/Synochitis",
       // Explicit divination, prophecy, augury, or supernatural foreknowledge.
-      "Gems/Amandinus", "Gems/Celontes", "Gems/Chelonites", "Gems/Cimedia",
-      "Gems/Cinaedia", "Gems/Corvina", "Gems/Emerald", "Gems/Eumetis", "Gems/Hiena",
+      "Gems/Amandinus", "Gems/Celontes", "Gems/Chelonites", "Gems/Cinaedia", "Gems/Cimedia",
+      "Gems/Corvina", "Gems/Emerald", "Gems/Eumetis", "Gems/Hiena",
       "Gems/Lignites", "Gems/Quirita", "Gems/Silenite",
       // Explicit use in witchcraft.
       "Gems/Quirus",
-      // Specific harmful magic or attempted occult manipulation.
-      "Gems/Sideritis",
+      // Specific harmful, coercive, or attempted occult manipulation.
+      "Gems/Geranites", "Gems/Hyacinth", "Gems/Sideritis",
     ]);
-    if (flaggedGemPages.has(articlePage.id) || flaggedPowerPages.has(originalArticlePage.id)) {
+    // Latin gem pages sometimes include only a subset of the cited testimony.
+    // Suppress a warning on those routes when the rendered Latin page omits the
+    // qualifying claim, even if the English and Polish articles include it.
+    const unflaggedGemPagesByLocale = {
+      la: new Set([
+        "Gems/Agate", "Gems/Amethyst", "Gems/Beryl", "Gems/Corvina",
+        "Gems/Crystal", "Gems/Galactite", "Gems/Hyacinth", "Gems/Lignites",
+        "Gems/Onyx", "Gems/Sapphire", "Gems/Silenite",
+      ]),
+    };
+    const localeGemExclusions = unflaggedGemPagesByLocale[locale] || new Set();
+    const gemWarningApplies = flaggedGemPages.has(articlePage.id)
+      && !localeGemExclusions.has(articlePage.id);
+    if (gemWarningApplies || flaggedPowerPages.has(originalArticlePage.id)) {
       notices.push(makeNotice(
         "warning",
         words.warningTitle || "Warning! The page contents may contradict the Catholic Faith!",
