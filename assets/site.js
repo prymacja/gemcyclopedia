@@ -300,7 +300,7 @@
     // the page shell and all localized article content together.
     if (next === "pl" && !target.startsWith("pl/")) target = `pl/${target}`;
     if (next !== "pl" && target.startsWith("pl/")) target = target.slice(3);
-    window.location.assign(siteRouteUrl(target));
+    window.location.assign(`${siteRouteUrl(target)}${window.location.hash}`);
   });
 
   const articlePage = pageById.get(currentPage);
