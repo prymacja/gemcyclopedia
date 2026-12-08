@@ -12,31 +12,31 @@ const imageCaptions = {
   "Gold.html": {
     file: "Metal-Gold-Nugget.jpg",
     alt: {en:"Gold nugget",pl:"Samorodek złota",la:"Aurum nativum"},
-    caption: {en:"Gold nugget — Stephan Tournay, CC BY-SA 4.0, via Wikimedia Commons",pl:"Samorodek złota — Stephan Tournay, CC BY-SA 4.0, Wikimedia Commons",la:"Aurum nativum — Stephan Tournay, CC BY-SA 4.0, Wikimedia Commons"},
+    caption: {en:"Gold nugget",pl:"Samorodek złota",la:"Aurum nativum"},
     source: "https://commons.wikimedia.org/wiki/File:Gold_Nugget.jpg"
   },
   "Electrum.html": {
     file: "Metal-Electrum-Specimen.jpg",
     alt: {en:"Metallic electrum specimen",pl:"Okaz elektrum metalicznego",la:"Exemplum electri metallici"},
-    caption: {en:"Metallic electrum specimen — James St. John, CC BY 2.0, via Wikimedia Commons",pl:"Okaz elektrum metalicznego — James St. John, CC BY 2.0, Wikimedia Commons",la:"Exemplum electri metallici — James St. John, CC BY 2.0, Wikimedia Commons"},
+    caption: {en:"Metallic electrum specimen",pl:"Okaz elektrum metalicznego",la:"Exemplum electri metallici"},
     source: "https://commons.wikimedia.org/wiki/File:Electrum_%28Washington_State%2C_USA%29_1_%2817108863329%29.jpg"
   },
   "Iron.html": {
     file: "Metal-Iron-Meteorite.jpg",
     alt: {en:"Iron meteorite",pl:"Meteoryt żelazny",la:"Meteoritum ferreum"},
-    caption: {en:"Iron meteorite — Jurii, CC BY 3.0, via Wikimedia Commons",pl:"Meteoryt żelazny — Jurii, CC BY 3.0, Wikimedia Commons",la:"Meteoritum ferreum — Jurii, CC BY 3.0, Wikimedia Commons"},
+    caption: {en:"Iron meteorite",pl:"Meteoryt żelazny",la:"Meteoritum ferreum"},
     source: "https://commons.wikimedia.org/wiki/File:Iron-meteorite.jpg"
   },
   "Silver.html": {
     file: "Metal-Native-Silver.jpg",
     alt: {en:"Native silver",pl:"Srebro rodzime",la:"Argentum nativum"},
-    caption: {en:"Native silver — Darla Sondrol / GeoDIL 852, CC0, via Wikimedia Commons",pl:"Srebro rodzime — Darla Sondrol / GeoDIL 852, CC0, Wikimedia Commons",la:"Argentum nativum — Darla Sondrol / GeoDIL 852, CC0, Wikimedia Commons"},
+    caption: {en:"Native silver",pl:"Srebro rodzime",la:"Argentum nativum"},
     source: "https://commons.wikimedia.org/wiki/File:Native_silver_%28GeoDIL_number_-_852%29.jpg"
   },
   "Steel.html": {
     file: "Metal-Steel-Bars.jpg",
     alt: {en:"Steel bars",pl:"Stalowe pręty",la:"Vectes chalybis"},
-    caption: {en:"Steel bars — Fornax, CC BY-SA 3.0, via Wikimedia Commons",pl:"Stalowe pręty — Fornax, CC BY-SA 3.0, Wikimedia Commons",la:"Vectes chalybis — Fornax, CC BY-SA 3.0, Wikimedia Commons"},
+    caption: {en:"Steel bars",pl:"Stalowe pręty",la:"Vectes chalybis"},
     source: "https://commons.wikimedia.org/wiki/File:StahlstangenW.jpg"
   }
 };
@@ -96,7 +96,7 @@ function renderArticle(article, locale) {
   const sourceRows = page.sources.map((source, i) => {
     const n = i + 1;
     return '<h3 id="source-' + n + '">' + n + '. ' + esc(source.title) + '</h3><p><a href="' + source.href + '">' + esc(source.label || t.sourceLink) + '</a></p>' +
-      (source.quote ? '<blockquote><p>' + esc(source.quote) + '</p></blockquote>' : '');
+      (source.quote ? '<blockquote>' + String(source.quote).split(/\n\s*\n/).map((paragraph) => '<p>' + esc(paragraph) + '</p>').join('') + '</blockquote>' : '');
   }).join("\n");
   const rows = page.rows.map(row => '<tr><th scope="row">' + esc(row[0]) + '</th><td>' + row[1] + '</td></tr>').join("");
   const sections = page.sections.map(section => '<h3 id="' + esc(section.id) + '">' + esc(section.title) + '</h3><p>' + section.html + '</p>').join("\n");
