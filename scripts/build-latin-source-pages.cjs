@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 "use strict";
 
 const fs = require("node:fs");
@@ -313,7 +313,7 @@ function shell({ title, description, pageId, content, hasLocaleMap }) {
 <link href="../../assets/gem-mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="../../assets/site.css?v=3" rel="stylesheet"/>
 <script defer="" src="../../assets/content-index.js?v=${contentIndexVersion}"></script>
-<script defer="" src="../../assets/site.js?v=6"></script>
+<script defer="" src="../../assets/site.js?v=9"></script>
 <style>.article-text{line-height:1.75}.article-text pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Georgia,serif}.latin-verse-line{display:grid;grid-template-columns:2.8em minmax(0,1fr);font-family:Georgia,serif;line-height:1.55}.latin-line-number{color:var(--muted,#777);font-size:.8em;text-align:right;padding-right:.8em;user-select:none}</style>
 </head>
 <body class="content-page" data-current-page="${escapeHtml(pageId)}" data-site-base="../..">
@@ -677,7 +677,7 @@ function buildIndex(pages) {
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="dark light" name="color-scheme"/>
 <meta content="Index fontium Gemcyclopediae." name="description"/><title>Index fontium · Gemcyclopedia</title>
 <link href="../../assets/gem-mark.svg" rel="icon" type="image/svg+xml"/><link href="../../assets/site.css?v=3" rel="stylesheet"/>
-<script defer="" src="../../assets/content-index.js?v=${contentIndexVersion}"></script><script defer="" src="../../assets/site.js?v=6"></script></head>
+<script defer="" src="../../assets/content-index.js?v=${contentIndexVersion}"></script><script defer="" src="../../assets/site.js?v=9"></script></head>
 <body class="content-page" data-current-page="__texts_browse__" data-site-base="../.."><header class="topbar">
 <button aria-expanded="false" aria-label="Aperi navigationem" class="mobile-nav-toggle" id="mobile-nav-toggle">☰</button><a class="brand" href="../../en/index.html"><strong data-i18n="brand">Gemcyclopedia</strong></a>
 <div class="search-wrap"><label class="sr-only" data-i18n="searchLabel" for="site-search">Quaere in encyclopaedia</label><input autocomplete="off" id="site-search" placeholder="Quaere gemmas, vires, loca et fontes…" type="search"/><kbd>⌘ K</kbd><div class="search-results" id="search-results" role="listbox"></div></div>

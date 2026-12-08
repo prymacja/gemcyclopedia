@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 "use strict";
 
 const fs = require("node:fs");
@@ -111,7 +111,7 @@ function pageHtml({ locale, title, description, content }) {
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="dark light" name="color-scheme"/>
 <meta content="${escapeHtml(description)}" name="description"/><title>${escapeHtml(title)} · Gemcyclopedia</title>
 <link href="${base}/assets/gem-mark.svg" rel="icon" type="image/svg+xml"/><link href="${base}/assets/site.css?v=3" rel="stylesheet"/>
-<script defer="" src="${base}/assets/content-index.js?v=6"></script><script defer="" src="${base}/assets/site.js?v=6"></script>
+<script defer="" src="${base}/assets/content-index.js?v=6"></script><script defer="" src="${base}/assets/site.js?v=9"></script>
 </head><body class="content-page" data-current-page="${escapeHtml(pageId)}" data-site-base="${base}">
 <header class="topbar"><button aria-expanded="false" aria-label="${polish ? "Otwórz nawigację" : "Open navigation"}" class="mobile-nav-toggle" id="mobile-nav-toggle">☰</button>
 <a class="brand" href="${homeLink}"><strong data-i18n="brand">${footerName}</strong></a>

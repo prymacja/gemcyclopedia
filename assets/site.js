@@ -393,34 +393,30 @@
     }
 
     const originalArticlePage = sourcePageById.get(currentPage) || articlePage;
-    const articleText = originalArticlePage.title + " " + originalArticlePage.description + " " + originalArticlePage.searchText;
-    const predictionPattern = /\b(?:divinat\w*|foretell\w*|foretold|prophec\w*|prophes\w*|oracul\w*|necroman\w*|hydroman\w*|astrolog\w*|geomanc\w*|chiromanc\w*|oneiromanc\w*|scry\w*|fortune[\s-]?tell\w*|foreknowledge|presag\w*|forecast\w*|prognosticat\w*|augur\w*)\b|\b(?:predict|foresee|foretell|forecast|presage|augur)\w*/i;
-    const entities = "(?:spirits?|demons?|devils?|ghosts?|shades?|phantasms?|phantoms?|daemons?|the\\s+dead)";
-    const actions = "(?:conjur\\w*|evok\\w*|invok\\w*|call\\s+(?:up|forth)|calls?\\s+(?:spirits?|demons?|ghosts?|phantasms?|phantoms?)|rais\\w*|control\\w*|commands|commanded|commanding|compel\\w*|enslav\\w*|bind\\w*|contact\\w*|communicat\\w*|speak(?:s|ing)?\\s+(?:with|to)|consult\\w*|asks|asked|asking|interrogat\\w*|obtain\\w*\\s+answers?|answer\\w*|obey\\w*)";
-    const occultPracticePattern = new RegExp(
-      `(?:\\b${actions}\\b[^.!?]{0,100}\\b${entities}\\b|\\b${entities}\\b[^.!?]{0,100}\\b${actions}\\b|\\bsummon\\w*[^.!?]{0,100}\\b${entities}\\b|\\banswers?\\b[^.!?]{0,60}\\bfrom\\s+${entities}\\b)`,
-      "i",
-    );
-    const spiritualPowerPattern = /\b(?:power|dominion|control)\s+over\s+(?:the\s+)?(?:spirits?|demons?)\b/i;
-    const magicalUsePattern = /\b(?:useful|used|employed|serves?)\b[^.!?]{0,60}\b(?:magic|magical) arts\b|\b(?:magic|magical) arts\b[^.!?]{0,60}\b(?:useful|used|employed|serves?)\b|\bmagical engravings?\b|\bmagical images?\b/i;
-    const possessionRitualPattern = /\bfor possession\b[\s\S]{0,500}\b(?:demon|spirit)\w*/i;
-    const illicitPracticePattern = /\b(?:practice|practise|perform|work|cast|invoke|conjure)\w*\b[^.!?]{0,80}\b(?:witchcraft|sorcer\w*|enchant\w*|black magic|evil arts)\b|\b(?:witchcraft|sorcer\w*|enchant\w*|black magic|evil arts)\b[^.!?]{0,80}\b(?:practice|practise|perform|work|cast|invoke|conjure)\w*\b/i;
-    // Match the gem actively summoning a creature; a creature merely described as
-    // summoned by someone else can occur in a protective/banishing passage.
-    const summonedCreaturePattern = /\bsummon\w*.{0,80}\b(?:monster|creature)\b.{0,80}\b(?:spell|magic|witchcraft|enchant\w*)\b/i;
     const flaggedPowerPages = new Set([
       "Powers/Divination, Dreams, and Hidden Things",
       "Powers/Necromancy",
     ]);
-    // This article explicitly describes calling up phantoms with magical signs.
-    const flaggedGemPages = new Set(["Gems/Magnet"]);
-    // Jet is Gagates; its passage describes smoke driving demons away. Emerald's
-    // divination reference is descriptive. Keep both pages exempt from the warning.
-    const warningExemptGemPages = new Set(["Gems/Jet", "Gems/Emerald"]);
-    const warnForContent = articlePage.category === "gem"
-      && !warningExemptGemPages.has(articlePage.id)
-      && (predictionPattern.test(articleText) || occultPracticePattern.test(articleText) || spiritualPowerPattern.test(articleText) || magicalUsePattern.test(articleText) || possessionRitualPattern.test(articleText) || summonedCreaturePattern.test(articleText) || illicitPracticePattern.test(articleText));
-    if (warnForContent || flaggedGemPages.has(articlePage.id) || flaggedPowerPages.has(originalArticlePage.id)) {
+    // Reviewed page IDs keep the warning attached to actual divination,
+    // necromancy, spirit invocation/control, witchcraft, or a specific harmful
+    // occult operation. This shared ID list applies to EN, PL, and LA routes.
+    // Generic magic and protective or exorcistic powers do not trigger it alone.
+    const flaggedGemPages = new Set([
+      // Invoking, controlling, or obtaining answers from spirits or demons.
+      "Gems/Agate", "Gems/Amethyst", "Gems/Anancitis", "Gems/Beryl",
+      "Gems/Crystal", "Gems/Diacodos", "Gems/Galactite", "Gems/Haematite",
+      "Gems/Glossopetra", "Gems/Heliotrope", "Gems/Magnet", "Gems/Onyx", "Gems/Pontica",
+      "Gems/Sapphire", "Gems/Synochitis",
+      // Explicit divination, prophecy, augury, or supernatural foreknowledge.
+      "Gems/Amandinus", "Gems/Celontes", "Gems/Chelonites", "Gems/Cimedia",
+      "Gems/Cinaedia", "Gems/Corvina", "Gems/Emerald", "Gems/Eumetis", "Gems/Hiena",
+      "Gems/Lignites", "Gems/Quirita", "Gems/Silenite",
+      // Explicit use in witchcraft.
+      "Gems/Quirus",
+      // Specific harmful magic or attempted occult manipulation.
+      "Gems/Sideritis",
+    ]);
+    if (flaggedGemPages.has(articlePage.id) || flaggedPowerPages.has(originalArticlePage.id)) {
       notices.push(makeNotice(
         "warning",
         words.warningTitle || "Warning! The page contents may contradict the Catholic Faith!",

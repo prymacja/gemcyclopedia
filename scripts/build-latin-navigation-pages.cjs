@@ -1,4 +1,4 @@
-const fs = require("node:fs");
+﻿const fs = require("node:fs");
 const path = require("node:path");
 
 const siteRoot = path.resolve(__dirname, "..");
@@ -146,7 +146,7 @@ function renderShell({ title, count, description, pageId, cards }) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light">
 <meta name="description" content="${html(description)}"><title>${html(title)} · Gemcyclopedia</title>
 <link rel="icon" type="image/svg+xml" href="../../assets/gem-mark.svg"><link rel="stylesheet" href="../../assets/site.css?v=6">
-<script defer src="../../assets/content-index.js?v=6"></script><script defer src="../../assets/site.js?v=6"></script></head>
+<script defer src="../../assets/content-index.js?v=6"></script><script defer src="../../assets/site.js?v=9"></script></head>
 <body class="content-page" data-current-page="${html(pageId)}" data-site-base="../.."><header class="topbar">
 <button aria-expanded="false" aria-label="Aperi navigationem" class="mobile-nav-toggle" id="mobile-nav-toggle">☰</button><a class="brand" href="../../la/index.html"><strong data-i18n="brand">Gemcyclopedia</strong></a>
 <div class="search-wrap"><label class="sr-only" data-i18n="searchLabel" for="site-search">Quaere in encyclopaedia</label><input autocomplete="off" id="site-search" placeholder="Quaere gemmas, vires, loca et fontes…" type="search"><kbd>⌘ K</kbd><div class="search-results" id="search-results" role="listbox"></div></div>
@@ -189,7 +189,7 @@ function buildHome() {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light">
 <meta name="description" content="Gemcyclopedia."><title>Gemcyclopedia · Domus</title>
 <link rel="icon" type="image/svg+xml" href="../assets/gem-mark.svg"><link rel="stylesheet" href="../assets/site.css?v=6">
-<script defer src="../assets/content-index.js?v=6"></script><script defer src="../assets/site.js?v=6"></script></head>
+<script defer src="../assets/content-index.js?v=6"></script><script defer src="../assets/site.js?v=9"></script></head>
 <body class="home-page" data-current-page="home" data-site-base=".."><header class="topbar">
 <button aria-expanded="false" aria-label="Aperi navigationem" class="mobile-nav-toggle" id="mobile-nav-toggle">☰</button><a class="brand" href="index.html"><strong data-i18n="brand">Gemcyclopedia</strong></a>
 <div class="search-wrap"><label class="sr-only" data-i18n="searchLabel" for="site-search">Quaere in encyclopaedia</label><input autocomplete="off" id="site-search" placeholder="Quaere gemmas, vires, loca et fontes…" type="search"><kbd>⌘ K</kbd><div class="search-results" id="search-results" role="listbox"></div></div>
