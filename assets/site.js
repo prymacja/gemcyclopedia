@@ -289,14 +289,21 @@
 
   const langSelect = document.getElementById("language-select");
   const localeMap = data.pageLocales?.[currentPage] || {};
-  if (langSelect && localeMap.la) {
-    let latinOption = langSelect.querySelector('option[value="la"]');
-    if (!latinOption) {
-      latinOption = new Option("Latin · LA", "la");
-      langSelect.append(latinOption);
+  if (langSelect) {
+    const localeLabels = { en: "English · EN", pl: "Polski · PL", la: "Latin · LA" };
+    const availableLocales = ["en", "pl", "la"].filter((code) => typeof localeMap[code] === "string" && localeMap[code]);
+    for (const option of [...langSelect.options]) {
+      if (!availableLocales.includes(option.value)) option.remove();
     }
+    for (const code of availableLocales) {
+      if (!langSelect.querySelector(`option[value="${code}"]`)) {
+        langSelect.append(new Option(localeLabels[code], code));
+      }
+    }
+    if (availableLocales.includes(locale)) langSelect.value = locale;
+    const control = langSelect.closest(".language-select");
+    if (control) control.hidden = availableLocales.length < 2;
   }
-  if (langSelect) langSelect.value = locale;
   langSelect?.addEventListener("change", () => {
     const next = langSelect.value;
     if (next === locale) return;

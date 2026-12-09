@@ -7,7 +7,7 @@ const path = require("node:path");
 const siteRoot = path.resolve(__dirname, "..");
 const vaultTexts = process.env.GEMCYCLOPEDIA_VAULT_TEXTS || "D:/Obsidian/Gemcyclopedia/Texts";
 const outputDir = path.join(siteRoot, "la", "Texts");
-const contentIndexVersion = 6;
+const contentIndexVersion = 7;
 // Only map pages whose complete standalone text or complete cited passages are present.
 const localePages = {
   "Albertus - Book of Minerals - Latin.md": {
@@ -300,10 +300,21 @@ function firstHeading(body, fallback) {
   return match ? match[1].replace(/\*|`/g, "") : fallback;
 }
 
+function renderToc(content) {
+  const headings = [...content.matchAll(/<h([2-4])\b([^>]*)>(.*?)<\/h\1>/gs)];
+  return headings.flatMap(([, level, attrs, inner]) => {
+    const id = attrs.match(/\bid=["']([^"']+)["']/i)?.[1];
+    if (!id) throw new Error(`Latin source heading is missing an id: ${inner}`);
+    return [`<a class="toc-level-${level}" href="#${id}">${inner}</a>`];
+  }).join("");
+}
+
 function shell({ title, description, pageId, content, hasLocaleMap }) {
   const languageControl = hasLocaleMap
     ? '<label class="language-select"><span data-i18n="language">Language</span><select aria-label="Language" id="language-select"><option value="en">English · EN</option><option value="pl">Polski · PL</option></select></label>'
     : '<span class="source-badge">Latin · LA</span>';
+  const toc = renderToc(content);
+  const tocRail = toc ? `<aside class="right-rail"><div class="rail-card"><h2 data-i18n="contents">In hac pagina</h2><nav class="toc">${toc}</nav></div></aside>` : "";
   return `<!DOCTYPE html>
 <html data-locale="la" data-theme="dark" lang="la">
 <head>
@@ -313,7 +324,7 @@ function shell({ title, description, pageId, content, hasLocaleMap }) {
 <link href="../../assets/gem-mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="../../assets/site.css?v=3" rel="stylesheet"/>
 <script defer="" src="../../assets/content-index.js?v=${contentIndexVersion}"></script>
-<script defer="" src="../../assets/site.js?v=9"></script>
+<script defer="" src="../../assets/site.js?v=10"></script>
 <style>.article-text{line-height:1.75}.article-text pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Georgia,serif}.latin-verse-line{display:grid;grid-template-columns:2.8em minmax(0,1fr);font-family:Georgia,serif;line-height:1.55}.latin-line-number{color:var(--muted,#777);font-size:.8em;text-align:right;padding-right:.8em;user-select:none}</style>
 </head>
 <body class="content-page" data-current-page="${escapeHtml(pageId)}" data-site-base="../..">
@@ -323,13 +334,13 @@ function shell({ title, description, pageId, content, hasLocaleMap }) {
 <div class="search-wrap"><label class="sr-only" data-i18n="searchLabel" for="site-search">Quaere in encyclopaedia</label><input autocomplete="off" id="site-search" placeholder="Quaere gemmas, vires, loca et fontes…" type="search"/><kbd>⌘ K</kbd><div class="search-results" id="search-results" role="listbox"></div></div>
 <div class="top-actions"><button aria-label="Switch light and dark appearance" class="theme-toggle" id="theme-toggle" title="Switch light and dark appearance" type="button">◐</button>${languageControl}</div>
 </header>
-<div class="page-shell with-toc">
+<div class="page-shell${toc ? " with-toc" : ""}">
 <aside class="left-rail" id="left-rail"><div class="rail-label" data-i18n="discover">INVESTIGA</div><nav class="primary-nav"><a class="home-link" data-i18n="home" href="../../en/index.html">Domus</a><a data-i18n="gems" href="../../Gems/index.html">Gemmae</a><a data-i18n="powers" href="../../Powers/Browse.html">Vires</a><a data-i18n="locations" href="../../Locations/Browse.html">Loca</a><a data-i18n="sources" href="index.html">Fontes</a></nav><div class="rail-divider"></div><button class="rail-action" data-i18n="randomArticle" id="random-article">Open random article</button><button class="rail-action" data-i18n="randomGem" id="random-gem">Open random gem</button></aside>
 <main class="main-column" id="main-content">
 <div class="breadcrumbs"><a data-i18n="home" href="../../en/index.html">Home</a><span>/</span><a href="index.html">Source library · Latin</a><span>/</span><span>Source text</span></div>
 <article class="article-content" data-page-title="${escapeHtml(title)}"><div class="article-text">${content}</div></article>
 <footer class="site-footer"><span>Gemcyclopedia · 2026</span><a href="../../en/index.html">Gemcyclopedia</a></footer>
-</main><aside class="right-rail"><div class="rail-card"><h2 data-i18n="contents">On this page</h2><nav class="toc"></nav></div></aside>
+</main>${tocRail}
 </div></body></html>
 `;
 }
@@ -356,8 +367,9 @@ function updateLocaleMap(routes) {
   }
   if (objectEnd < 0) throw new Error("Could not find the end of pageLocales");
   const locales = JSON.parse(source.slice(objectStart, objectEnd));
-  for (const locale of Object.values(locales)) {
-    if (locale.la?.startsWith("la/Texts/")) delete locale.la;
+  const generatedIds = new Set(Object.values(localePages).map((page) => page.id));
+  for (const [id, locale] of Object.entries(locales)) {
+    if (generatedIds.has(id) && locale.la?.startsWith("la/Texts/")) delete locale.la;
   }
   for (const [id, route] of Object.entries(routes)) {
     if (!fs.existsSync(path.join(siteRoot, route))) throw new Error(`Latin target is missing: ${route}`);
@@ -677,7 +689,7 @@ function buildIndex(pages) {
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="dark light" name="color-scheme"/>
 <meta content="Index fontium Gemcyclopediae." name="description"/><title>Index fontium · Gemcyclopedia</title>
 <link href="../../assets/gem-mark.svg" rel="icon" type="image/svg+xml"/><link href="../../assets/site.css?v=3" rel="stylesheet"/>
-<script defer="" src="../../assets/content-index.js?v=${contentIndexVersion}"></script><script defer="" src="../../assets/site.js?v=9"></script></head>
+<script defer="" src="../../assets/content-index.js?v=${contentIndexVersion}"></script><script defer="" src="../../assets/site.js?v=10"></script></head>
 <body class="content-page" data-current-page="__texts_browse__" data-site-base="../.."><header class="topbar">
 <button aria-expanded="false" aria-label="Aperi navigationem" class="mobile-nav-toggle" id="mobile-nav-toggle">☰</button><a class="brand" href="../../en/index.html"><strong data-i18n="brand">Gemcyclopedia</strong></a>
 <div class="search-wrap"><label class="sr-only" data-i18n="searchLabel" for="site-search">Quaere in encyclopaedia</label><input autocomplete="off" id="site-search" placeholder="Quaere gemmas, vires, loca et fontes…" type="search"/><kbd>⌘ K</kbd><div class="search-results" id="search-results" role="listbox"></div></div>
