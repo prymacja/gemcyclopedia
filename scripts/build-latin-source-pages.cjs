@@ -380,11 +380,11 @@ function annotateAlbertusSections(content) {
 
 function renderToc(content) {
   const entries = [];
-  for (const match of content.matchAll(/<h([2-4])\b([^>]*)>(.*?)<\/h\1>/gs)) {
+  for (const match of content.matchAll(/<h([2-6])\b([^>]*)>(.*?)<\/h\1>/gs)) {
     const [, level, attrs, inner] = match;
     const id = attrs.match(/\bid=["']([^"']+)["']/i)?.[1];
     if (!id) throw new Error(`Latin source heading is missing an id: ${inner}`);
-    entries.push({ position: match.index, level, id, label: inner });
+    entries.push({ position: match.index, level: String(Math.min(Number(level), 4)), id, label: inner });
   }
   for (const match of content.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/gi)) {
     const [, attrs, inner] = match;
