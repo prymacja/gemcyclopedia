@@ -433,6 +433,9 @@ const latinDisplayTitles = {
   "Bartholomaeus - De proprietatibus rerum XIII.26 and XVIII.68 - Latin.md": "Bartholomaeus Anglicus — De proprietatibus rerum, loci XIII.26 et XVIII.68",
   "Camillo Leonardi - Speculum Lapidum - Latin.md": "Camillus Leonardi — Speculum lapidum (textus integer)",
   "Camillo Leonardi - Speculum Lapidum cited entries - Latin.md": "Camillus Leonardi — Speculum lapidum, loci selecti",
+  "Anonymous - De duodecim lapidibus Collectanea pseudo-Bedae - Latin.md": "Excerptiones pseudo-Bedae — De duodecim lapidibus",
+  "Anonymous - De duodecim lapidibus PL 40 - Latin.md": "De duodecim lapidibus (Pseudo-Augustini, PL 40)",
+  "Anonymous - De duodecim lapidibus Glossa Ordinaria - Latin.md": "Tractatus de duodecim lapidibus — testis Sangallensis 74",
   "Epiphanius - On the Twelve Gemstones - Latin.md": "Epiphanius — Liber de XII gemmis",
   "Hildegard - Physica Stones - Latin.md": "Hildegardis Bingenensis — Physica, liber IV: De lapidibus",
   "Isidore - Etymologies - Latin.md": "Isidorus Hispalensis — Etymologiae",
@@ -454,6 +457,9 @@ const latinDisplayTitles = {
 
 const latinSourceStarts = {
   "Arnoldus Saxo - De gemmarum virtutibus - Latin.md": "Ad tollendas plurimorum ambiguitates",
+  "Anonymous - De duodecim lapidibus Collectanea pseudo-Bedae - Latin.md": "### Chrysolithus",
+  "Anonymous - De duodecim lapidibus PL 40 - Latin.md": "### Iaspis",
+  "Anonymous - De duodecim lapidibus Glossa Ordinaria - Latin.md": "### Iaspis",
   "Aberdeen Bestiary - Fire Stones and Magnes - Latin.md": "## De lapidibus igniferis",
   "Aelian - De natura animalium IV.17 and XV.8 - Latin.md": "## Liber IV, §17",
   "Albertus - Book of Minerals - Latin.md": "TRACTATUS II",
