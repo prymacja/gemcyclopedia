@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 "use strict";
 
 const fs = require("node:fs");
@@ -8,6 +8,24 @@ const siteRoot = path.resolve(__dirname, "..");
 const vaultTexts = process.env.GEMCYCLOPEDIA_VAULT_TEXTS || "D:/Obsidian/Gemcyclopedia/Texts";
 const pageId = "Texts/Arnoldus Saxo - De gemmarum virtutibus";
 const file = "Arnoldus Saxo - De gemmarum virtutibus.html";
+function currentAssetVersion(assetName, fallback) {
+  let version = fallback;
+  const escaped = assetName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(`${escaped}\\?v=([0-9]+)`, "g");
+  for (const relativeDir of ["Texts", path.join("pl", "Texts"), path.join("la", "Texts")]) {
+    const directory = path.join(siteRoot, relativeDir);
+    if (!fs.existsSync(directory)) continue;
+    for (const sourceFile of fs.readdirSync(directory).filter((name) => name.toLowerCase().endsWith(".html"))) {
+      const html = fs.readFileSync(path.join(directory, sourceFile), "utf8");
+      pattern.lastIndex = 0;
+      for (const match of html.matchAll(pattern)) version = Math.max(version, Number(match[1]));
+    }
+  }
+  return version;
+}
+const contentIndexVersion = currentAssetVersion("content-index.js", 12);
+const siteJsVersion = currentAssetVersion("site.js", 12);
+const siteCssVersion = currentAssetVersion("site.css", 7);
 const latinSourceFile = "Arnoldus Saxo - De gemmarum virtutibus - Latin.md";
 
 function escapeHtml(value) {
@@ -110,8 +128,8 @@ function pageHtml({ locale, title, description, content }) {
 <head>
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="dark light" name="color-scheme"/>
 <meta content="${escapeHtml(description)}" name="description"/><title>${escapeHtml(title)} · Gemcyclopedia</title>
-<link href="${base}/assets/gem-mark.svg" rel="icon" type="image/svg+xml"/><link href="${base}/assets/site.css?v=3" rel="stylesheet"/>
-<script defer="" src="${base}/assets/content-index.js?v=7"></script><script defer="" src="${base}/assets/site.js?v=10"></script>
+<link href="${base}/assets/gem-mark.svg" rel="icon" type="image/svg+xml"/><link href="${base}/assets/site.css?v=${siteCssVersion}" rel="stylesheet"/>
+<script defer="" src="${base}/assets/content-index.js?v=${contentIndexVersion}"></script><script defer="" src="${base}/assets/site.js?v=${siteJsVersion}"></script>
 </head><body class="content-page" data-current-page="${escapeHtml(pageId)}" data-site-base="${base}">
 <header class="topbar"><button aria-expanded="false" aria-label="${polish ? "Otwórz nawigację" : "Open navigation"}" class="mobile-nav-toggle" id="mobile-nav-toggle">☰</button>
 <a class="brand" href="${homeLink}"><strong data-i18n="brand">${footerName}</strong></a>
@@ -134,19 +152,40 @@ function card(title, href, summary, locale) {
 function updateIndex(locale, title, summary) {
   const relative = locale === "pl" ? path.join("pl", "Texts", "index.html") : path.join("Texts", "index.html");
   let html = fs.readFileSync(path.join(siteRoot, relative), "utf8");
-  html = html.replace(/<section class="alpha-group" id="letter-a">[\s\S]*?<\/section>/g, "");
+  const escapedHref = encodeURI(file).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const arnoldCard = new RegExp(`<a class="index-card" href="${escapedHref}">[\\s\\S]*?<\\/a>`, "g");
+  html = html.replace(arnoldCard, "");
+
+  const newCard = card(title, encodeURI(file), summary, locale);
+  const alphaSection = /(<section class="alpha-group" id="letter-a">[\s\S]*?<div class="index-grid">)([\s\S]*?)(<\/div><\/section>)/;
+  const sectionMatch = html.match(alphaSection);
+  if (sectionMatch) {
+    const cards = [...sectionMatch[2].matchAll(/<a class="index-card" href="[^"]+">[\s\S]*?<\/a>/g)].map((match) => match[0]);
+    cards.push(newCard);
+    const getTitle = (value) => value.match(/<span class="index-card-title">([^<]*)<\/span>/)?.[1] || "";
+    cards.sort((left, right) => getTitle(left).localeCompare(getTitle(right), locale));
+    html = html.replace(alphaSection, (_, start, _body, end) => `${start}${cards.join("")}${end}`);
+  } else {
+    const section = `<section class="alpha-group" id="letter-a"><h2>A</h2><div class="index-grid">${newCard}</div></section>`;
+    if (/<section class="alpha-group" id="letter-b">/.test(html)) {
+      html = html.replace(/<section class="alpha-group" id="letter-b">/, `${section}<section class="alpha-group" id="letter-b">`);
+    } else {
+      throw new Error(`Could not find or create the A section in ${relative}`);
+    }
+  }
+
   html = html.replace(/<div class="letter-nav">([\s\S]*?)<\/div>/, (_, nav) => {
-    const links = [...nav.matchAll(/<a href="#letter-([^\"]+)">([^<]+)<\/a>/g)].map((match) => ({ id: match[1], label: match[2] }));
+    const links = [...nav.matchAll(/<a href="#letter-([^"]+)">([^<]+)<\/a>/g)].map((match) => ({ id: match[1], label: match[2] }));
     if (!links.some((link) => link.id === "a")) links.push({ id: "a", label: "A" });
     links.sort((a, b) => a.label.localeCompare(b.label, locale));
     return `<div class="letter-nav">${links.map((link) => `<a href="#letter-${link.id}">${link.label}</a>`).join("")}</div>`;
   });
-  const aSection = `<section class="alpha-group" id="letter-a"><h2>A</h2><div class="index-grid">${card(title, encodeURI(file), summary, locale)}</div></section>`;
-  html = html.replace("</section><section class=\"alpha-group\" id=\"letter-b\">", `</section>${aSection}<section class="alpha-group" id="letter-b">`);
-  html = html.replace(/<p class="eyebrow">\d+ (?:entries|wpisów)<\/p>/, `<p class="eyebrow">12 ${locale === "pl" ? "wpisów" : "entries"}</p>`);
+  const count = [...html.matchAll(/class="index-card"/g)].length;
+  html = html.replace(/<p class="eyebrow">\d+ (?:entries|wpisów)<\/p>/, `<p class="eyebrow">${count} ${locale === "pl" ? "wpisów" : "entries"}</p>`);
+  html = html.replace(/<meta content="\d+ entries" name="description"\/>/, `<meta content="${count} entries" name="description"/>`);
+  html = html.replace(/<meta content="\d+ wpisów" name="description"\/>/, `<meta content="${count} wpisów" name="description"/>`);
   fs.writeFileSync(path.join(siteRoot, relative), html, "utf8");
 }
-
 function updateContentIndex(pages, routes) {
   const indexPath = path.join(siteRoot, "assets", "content-index.js");
   const source = fs.readFileSync(indexPath, "utf8");

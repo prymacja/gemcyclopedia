@@ -1,8 +1,26 @@
-﻿const fs = require("node:fs");
+const fs = require("node:fs");
 const path = require("node:path");
 
 const siteRoot = path.resolve(__dirname, "..");
 const indexPath = path.join(siteRoot, "assets", "content-index.js");
+function currentAssetVersion(assetName, fallback) {
+  let version = fallback;
+  const escaped = assetName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(`${escaped}\\?v=([0-9]+)`, "g");
+  for (const relativeDir of ["Texts", path.join("pl", "Texts"), path.join("la", "Texts")]) {
+    const directory = path.join(siteRoot, relativeDir);
+    if (!fs.existsSync(directory)) continue;
+    for (const file of fs.readdirSync(directory).filter((name) => name.toLowerCase().endsWith(".html"))) {
+      const source = fs.readFileSync(path.join(directory, file), "utf8");
+      pattern.lastIndex = 0;
+      for (const match of source.matchAll(pattern)) version = Math.max(version, Number(match[1]));
+    }
+  }
+  return version;
+}
+const contentIndexVersion = currentAssetVersion("content-index.js", 12);
+const siteJsVersion = currentAssetVersion("site.js", 12);
+const siteCssVersion = currentAssetVersion("site.css", 7);
 
 const latinUi = {
   brand: "Gemcyclopedia",
@@ -145,12 +163,12 @@ function renderShell({ title, count, description, pageId, cards }) {
 <html data-locale="la" data-theme="dark" lang="la"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light">
 <meta name="description" content="${html(description)}"><title>${html(title)} · Gemcyclopedia</title>
-<link rel="icon" type="image/svg+xml" href="../../assets/gem-mark.svg"><link rel="stylesheet" href="../../assets/site.css?v=6">
-<script defer src="../../assets/content-index.js?v=7"></script><script defer src="../../assets/site.js?v=10"></script></head>
+<link rel="icon" type="image/svg+xml" href="../../assets/gem-mark.svg"><link rel="stylesheet" href="../../assets/site.css?v=${siteCssVersion}">
+<script defer src="../../assets/content-index.js?v=${contentIndexVersion}"></script><script defer src="../../assets/site.js?v=${siteJsVersion}"></script></head>
 <body class="content-page" data-current-page="${html(pageId)}" data-site-base="../.."><header class="topbar">
 <button aria-expanded="false" aria-label="Aperi navigationem" class="mobile-nav-toggle" id="mobile-nav-toggle">☰</button><a class="brand" href="../../la/index.html"><strong data-i18n="brand">Gemcyclopedia</strong></a>
 <div class="search-wrap"><label class="sr-only" data-i18n="searchLabel" for="site-search">Quaere in encyclopaedia</label><input autocomplete="off" id="site-search" placeholder="Quaere gemmas, vires, loca et fontes…" type="search"><kbd>⌘ K</kbd><div class="search-results" id="search-results" role="listbox"></div></div>
-<div class="top-actions"><button aria-label="Speciem claram elige" class="theme-toggle" id="theme-toggle" title="Speciem claram elige" type="button">◐</button><label class="language-select"><span data-i18n="language">Lingua</span><select aria-label="Lingua" id="language-select"><option value="en">English · EN</option><option value="pl">Polski · PL</option></select></label></div></header>
+<div class="top-actions"><button aria-label="Speciem claram elige" class="theme-toggle" id="theme-toggle" title="Speciem claram elige" type="button">◐</button><label class="language-select"><span data-i18n="language">Lingua</span><select aria-label="Lingua" id="language-select"><option value="en">English · EN</option><option value="pl">Polski · PL</option><option selected="selected" value="la">Latin · LA</option></select></label></div></header>
 <div class="page-shell"><aside class="left-rail" id="left-rail"><div class="rail-label" data-i18n="discover">INSPICE</div><nav class="primary-nav"><a class="home-link" data-i18n="home" href="../../la/index.html">Domus</a><a data-i18n="gems" href="../Gems/index.html">Gemmae</a><a data-i18n="powers" href="../Powers/Browse.html">Vires</a><a data-i18n="locations" href="../Locations/Browse.html">Loca</a><a data-i18n="sources" href="../Texts/index.html">Fontes</a></nav>
 <div class="rail-divider"></div><button class="rail-action" data-i18n="randomArticle" id="random-article">Articulum fortuitum aperi</button><button class="rail-action" data-i18n="randomGem" id="random-gem">Gemmam fortuitam aperi</button></aside>
 <main class="main-column" id="main-content"><div class="breadcrumbs"><a data-i18n="home" href="../../la/index.html">Domus</a><span>/</span><span>${html(title)}</span></div>
@@ -188,12 +206,12 @@ function buildHome() {
 <html data-locale="la" data-theme="dark" lang="la"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light">
 <meta name="description" content="Gemcyclopedia."><title>Gemcyclopedia · Domus</title>
-<link rel="icon" type="image/svg+xml" href="../assets/gem-mark.svg"><link rel="stylesheet" href="../assets/site.css?v=6">
-<script defer src="../assets/content-index.js?v=7"></script><script defer src="../assets/site.js?v=10"></script></head>
+<link rel="icon" type="image/svg+xml" href="../assets/gem-mark.svg"><link rel="stylesheet" href="../assets/site.css?v=${siteCssVersion}">
+<script defer src="../assets/content-index.js?v=${contentIndexVersion}"></script><script defer src="../assets/site.js?v=${siteJsVersion}"></script></head>
 <body class="home-page" data-current-page="home" data-site-base=".."><header class="topbar">
 <button aria-expanded="false" aria-label="Aperi navigationem" class="mobile-nav-toggle" id="mobile-nav-toggle">☰</button><a class="brand" href="index.html"><strong data-i18n="brand">Gemcyclopedia</strong></a>
 <div class="search-wrap"><label class="sr-only" data-i18n="searchLabel" for="site-search">Quaere in encyclopaedia</label><input autocomplete="off" id="site-search" placeholder="Quaere gemmas, vires, loca et fontes…" type="search"><kbd>⌘ K</kbd><div class="search-results" id="search-results" role="listbox"></div></div>
-<div class="top-actions"><button aria-label="Speciem claram elige" class="theme-toggle" id="theme-toggle" title="Speciem claram elige" type="button">◐</button><label class="language-select"><span data-i18n="language">Lingua</span><select aria-label="Lingua" id="language-select"><option value="en">English · EN</option><option value="pl">Polski · PL</option></select></label></div></header>
+<div class="top-actions"><button aria-label="Speciem claram elige" class="theme-toggle" id="theme-toggle" title="Speciem claram elige" type="button">◐</button><label class="language-select"><span data-i18n="language">Lingua</span><select aria-label="Lingua" id="language-select"><option value="en">English · EN</option><option value="pl">Polski · PL</option><option selected="selected" value="la">Latin · LA</option></select></label></div></header>
 <div class="page-shell"><aside class="left-rail" id="left-rail"><div class="rail-label" data-i18n="discover">INSPICE</div><nav class="primary-nav"><a class="home-link" data-i18n="home" href="index.html">Domus</a><a data-i18n="gems" href="../Gems/index.html">Gemmae</a><a data-i18n="powers" href="../Powers/Browse.html">Vires</a><a data-i18n="locations" href="../Locations/Browse.html">Loca</a><a data-i18n="sources" href="../Texts/index.html">Fontes</a></nav>
 <div class="rail-divider"></div><button class="rail-action" data-i18n="randomArticle" id="random-article">Articulum fortuitum aperi</button><button class="rail-action" data-i18n="randomGem" id="random-gem">Gemmam fortuitam aperi</button></aside>
 <main class="main-column" id="main-content"><div class="breadcrumbs"><a data-i18n="home" href="index.html">Domus</a><span>/</span><span>Domus</span></div>
@@ -205,22 +223,16 @@ function buildHome() {
 }
 
 function bumpHtmlAssetVersions() {
-  const visit = (directory) => {
-    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-      if (entry.name === ".git") continue;
-      const filePath = path.join(directory, entry.name);
-      if (entry.isDirectory()) {
-        visit(filePath);
-      } else if (entry.isFile() && entry.name.toLowerCase().endsWith(".html")) {
-        const before = fs.readFileSync(filePath, "utf8");
-        const after = before
-          .replace(/(assets\/site\.js\?v=)\d+/g, (_match, prefix) => prefix + "6")
-          .replace(/(assets\/content-index\.js\?v=)\d+/g, (_match, prefix) => prefix + "6");
-        if (after !== before) fs.writeFileSync(filePath, after, "utf8");
-      }
-    }
-  };
-  visit(siteRoot);
+  for (const relativePath of ["la/index.html", "la/Powers/Browse.html", "la/Locations/Browse.html"]) {
+    const filePath = path.join(siteRoot, relativePath);
+    if (!fs.existsSync(filePath)) continue;
+    const before = fs.readFileSync(filePath, "utf8");
+    const after = before
+      .replace(/(assets\/site\.css\?v=)\d+/g, (_match, prefix) => prefix + siteCssVersion)
+      .replace(/(assets\/content-index\.js\?v=)\d+/g, (_match, prefix) => prefix + contentIndexVersion)
+      .replace(/(assets\/site\.js\?v=)\d+/g, (_match, prefix) => prefix + siteJsVersion);
+    if (after !== before) fs.writeFileSync(filePath, after, "utf8");
+  }
 }
 
 function main() {

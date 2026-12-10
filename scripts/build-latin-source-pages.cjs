@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 "use strict";
 
 const fs = require("node:fs");
@@ -7,12 +7,37 @@ const path = require("node:path");
 const siteRoot = path.resolve(__dirname, "..");
 const vaultTexts = process.env.GEMCYCLOPEDIA_VAULT_TEXTS || "D:/Obsidian/Gemcyclopedia/Texts";
 const outputDir = path.join(siteRoot, "la", "Texts");
-const contentIndexVersion = 7;
+function currentAssetVersion(assetName, fallback) {
+  let version = fallback;
+  const escaped = assetName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(`${escaped}\\?v=([0-9]+)`, "g");
+  for (const relativeDir of ["Texts", path.join("pl", "Texts"), path.join("la", "Texts")]) {
+    const directory = path.join(siteRoot, relativeDir);
+    if (!fs.existsSync(directory)) continue;
+    for (const file of fs.readdirSync(directory).filter((name) => name.toLowerCase().endsWith(".html"))) {
+      const html = fs.readFileSync(path.join(directory, file), "utf8");
+      pattern.lastIndex = 0;
+      for (const match of html.matchAll(pattern)) version = Math.max(version, Number(match[1]));
+    }
+  }
+  return version;
+}
+const contentIndexVersion = currentAssetVersion("content-index.js", 12);
+const siteJsVersion = currentAssetVersion("site.js", 12);
+const siteCssVersion = currentAssetVersion("site.css", 7);
 // Only map pages whose complete standalone text or complete cited passages are present.
 const localePages = {
+  "Aelian - De natura animalium IV.17 and XV.8 - Latin.md": {
+    id: "Texts/Latin/claudius-aelianus-de-natura-animalium",
+    file: "Aelian - De natura animalium IV.17 and XV.8 - Latin.html",
+  },
   "Albertus - Book of Minerals - Latin.md": {
     id: "Texts/Albertus - Book of Minerals (Text Only)",
     file: "Albertus - Book of Minerals - Latin.html",
+  },
+  "Ambrose - Hexaemeron V.33 - Latin.md": {
+    id: "Texts/Latin/ambrosius-hexaemeron-liber-v-33",
+    file: "Ambrose - Hexaemeron V.33 - Latin.html",
   },
   "Augustine - City of God XXI.4 - Latin.md": {
     id: "Texts/Augustine - City of God XXI.4 Excerpts",
@@ -46,9 +71,25 @@ const localePages = {
     id: "Texts/Isidore - Etymologies Book XVI",
     file: "Isidore - Etymologies Book XVI - Latin.html",
   },
+  "Jacques de Vitry - Historia orientalis, cited passages 88 and 90 - Latin.md": {
+    id: "Texts/Latin/jacques-de-vitry-historia-orientalis-cited-passages",
+    file: "Jacques de Vitry - Historia orientalis, cited passages 88 and 90 - Latin.html",
+  },
   "Pliny - Naturalis historia - Latin.md": {
     id: "Texts/Pliny - Naturalis historia",
     file: "Pliny - Naturalis historia - Latin.html",
+  },
+  "Other Sources - Latin.md": {
+    id: "Texts/Other Sources",
+    file: "Other Sources - Latin.html",
+  },
+  "Solinus - Collectanea rerum memorabilium - Latin.md": {
+    id: "Texts/Latin/c-iulii-solini-collectanea-rerum-memorabilium",
+    file: "Solinus - Collectanea rerum memorabilium - Latin.html",
+  },
+  "Tractatus de herbis - Latin.md": {
+    id: "Texts/Tractatus de herbis",
+    file: "Tractatus de herbis - Latin.html",
   },
   "Marbodus - De lapidibus - Latin.md": {
     id: "Texts/Marbodus - De lapidibus",
@@ -256,9 +297,12 @@ function markdownToHtml(markdown, canonicalArnoldEntries = null) {
     if (heading) {
       flushBlocks();
       const level = heading[1].length;
-      const title = heading[2].trim();
+      const headingText = heading[2].trim();
+      const aliasMatch = headingText.match(/^(.*?)\s+\{#([a-z0-9-]+)\}$/i);
+      const title = aliasMatch ? aliasMatch[1].trim() : headingText;
       const id = slug(title.replace(/\*|`/g, ""));
-      out.push(`<h${level} id="${escapeHtml(id)}">${inlineMarkdown(title)}</h${level}>`);
+      const alias = aliasMatch ? `<span id="${escapeHtml(aliasMatch[2])}"></span>` : "";
+      out.push(`<h${level} id="${escapeHtml(id)}">${alias}${inlineMarkdown(title)}</h${level}>`);
       continue;
     }
     const quoteLine = line.match(/^\s*>\s?(.*)$/);
@@ -300,20 +344,79 @@ function firstHeading(body, fallback) {
   return match ? match[1].replace(/\*|`/g, "") : fallback;
 }
 
+function annotateAlbertusSections(content) {
+  const paragraphs = [...content.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/gi)];
+  const occupiedIds = new Set([...content.matchAll(/\bid=["']([^"']+)["']/gi)].map((match) => match[1]));
+  const occurrences = new Map();
+  let paragraphIndex = 0;
+  return content.replace(/<p\b([^>]*)>([\s\S]*?)<\/p>/gi, (whole, attrs, inner) => {
+    const currentIndex = paragraphIndex++;
+    const text = htmlText(inner);
+    const chapter = text.match(/^CAPUT\s+([IVXLCDM]+)\.?$/i);
+    let id = "";
+    let tocLabel = "";
+    if (chapter) {
+      const roman = chapter[1].toLowerCase();
+      id = `albertus-caput-${roman}`;
+      const nextText = paragraphs[currentIndex + 1] ? htmlText(paragraphs[currentIndex + 1][2]) : "";
+      tocLabel = nextText ? `${text.replace(/\.$/, "")} — ${nextText}` : text.replace(/\.$/, "");
+    } else {
+      const entry = text.match(/^([A-Z][A-Z0-9-]{2,})\.?\s+(?=[a-z])/);
+      if (entry && !["CAPUT", "TRACTATUS", "DE"].includes(entry[1])) {
+        const label = entry[1];
+        const baseId = `albertus-gem-${slug(label)}`;
+        const occurrence = (occurrences.get(baseId) || 0) + 1;
+        occurrences.set(baseId, occurrence);
+        id = occurrence === 1 ? baseId : `${baseId}-${occurrence}`;
+        tocLabel = label;
+      }
+    }
+    if (!id) return whole;
+    if (occupiedIds.has(id)) throw new Error(`Duplicate Latin Albertus section ID: ${id}`);
+    occupiedIds.add(id);
+    return `<p${attrs} id="${id}" data-toc-label="${escapeHtml(tocLabel)}">${inner}</p>`;
+  });
+}
+
 function renderToc(content) {
-  const headings = [...content.matchAll(/<h([2-4])\b([^>]*)>(.*?)<\/h\1>/gs)];
-  return headings.flatMap(([, level, attrs, inner]) => {
+  const entries = [];
+  for (const match of content.matchAll(/<h([2-4])\b([^>]*)>(.*?)<\/h\1>/gs)) {
+    const [, level, attrs, inner] = match;
     const id = attrs.match(/\bid=["']([^"']+)["']/i)?.[1];
     if (!id) throw new Error(`Latin source heading is missing an id: ${inner}`);
-    return [`<a class="toc-level-${level}" href="#${id}">${inner}</a>`];
-  }).join("");
+    entries.push({ position: match.index, level, id, label: inner });
+  }
+  for (const match of content.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/gi)) {
+    const [, attrs, inner] = match;
+    const id = attrs.match(/\bid=["']([^"']+)["']/i)?.[1] || "";
+    if (!/^(?:arnold-|albertus-(?:caput|gem)-)/.test(id)) continue;
+    const level = id.startsWith("albertus-gem-") ? "3" : "2";
+    let label = attrs.match(/\bdata-toc-label=["']([^"']*)["']/i)?.[1];
+    if (!label && id.startsWith("arnold-")) {
+      label = inner.match(/^\s*<strong\b[^>]*>([\s\S]*?)<\/strong>/i)?.[1];
+    }
+    label = label ? htmlText(label) : htmlText(inner);
+    if (!label) throw new Error(`Latin source paragraph anchor has no TOC label: ${id}`);
+    entries.push({ position: match.index, level, id, label: escapeHtml(label) });
+  }
+  entries.sort((a, b) => a.position - b.position);
+  return entries.map(({ level, id, label }) => `<a class="toc-level-${level}" href="#${id}">${label}</a>`).join("");
 }
 
 function shell({ title, description, pageId, content, hasLocaleMap }) {
   const languageControl = hasLocaleMap
-    ? '<label class="language-select"><span data-i18n="language">Language</span><select aria-label="Language" id="language-select"><option value="en">English · EN</option><option value="pl">Polski · PL</option></select></label>'
-    : '<span class="source-badge">Latin · LA</span>';
-  const toc = renderToc(content);
+    ? '<label class="language-select"><span data-i18n="language">Language</span><select aria-label="Language" id="language-select"><option value="en">English · EN</option><option value="pl">Polski · PL</option><option selected="selected" value="la">Latin · LA</option></select></label>'
+    : "";
+  const leadingHeading = content.match(/^\s*(<h1\b[^>]*>[\s\S]*?<\/h1>)\s*/i);
+  let headingMarkup = `<h1>${escapeHtml(title)}</h1>`;
+  let articleText = content;
+  if (leadingHeading) {
+    const existingTitle = htmlText(leadingHeading[1].replace(/^<h1\b[^>]*>|<\/h1>$/gi, ""));
+    if (existingTitle !== title) throw new Error(`Leading Latin H1 does not match page title: ${existingTitle} !== ${title}`);
+    headingMarkup = leadingHeading[1];
+    articleText = content.slice(leadingHeading[0].length);
+  }
+  const toc = renderToc(articleText);
   const tocRail = toc ? `<aside class="right-rail"><div class="rail-card"><h2 data-i18n="contents">In hac pagina</h2><nav class="toc">${toc}</nav></div></aside>` : "";
   return `<!DOCTYPE html>
 <html data-locale="la" data-theme="dark" lang="la">
@@ -322,9 +425,9 @@ function shell({ title, description, pageId, content, hasLocaleMap }) {
 <meta content="dark light" name="color-scheme"/><meta content="${escapeHtml(description)}" name="description"/>
 <title>${escapeHtml(title)} · Gemcyclopedia</title>
 <link href="../../assets/gem-mark.svg" rel="icon" type="image/svg+xml"/>
-<link href="../../assets/site.css?v=3" rel="stylesheet"/>
+<link href="../../assets/site.css?v=${siteCssVersion}" rel="stylesheet"/>
 <script defer="" src="../../assets/content-index.js?v=${contentIndexVersion}"></script>
-<script defer="" src="../../assets/site.js?v=10"></script>
+<script defer="" src="../../assets/site.js?v=${siteJsVersion}"></script>
 <style>.article-text{line-height:1.75}.article-text pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Georgia,serif}.latin-verse-line{display:grid;grid-template-columns:2.8em minmax(0,1fr);font-family:Georgia,serif;line-height:1.55}.latin-line-number{color:var(--muted,#777);font-size:.8em;text-align:right;padding-right:.8em;user-select:none}</style>
 </head>
 <body class="content-page" data-current-page="${escapeHtml(pageId)}" data-site-base="../..">
@@ -338,7 +441,7 @@ function shell({ title, description, pageId, content, hasLocaleMap }) {
 <aside class="left-rail" id="left-rail"><div class="rail-label" data-i18n="discover">INVESTIGA</div><nav class="primary-nav"><a class="home-link" data-i18n="home" href="../../en/index.html">Domus</a><a data-i18n="gems" href="../../Gems/index.html">Gemmae</a><a data-i18n="powers" href="../../Powers/Browse.html">Vires</a><a data-i18n="locations" href="../../Locations/Browse.html">Loca</a><a data-i18n="sources" href="index.html">Fontes</a></nav><div class="rail-divider"></div><button class="rail-action" data-i18n="randomArticle" id="random-article">Open random article</button><button class="rail-action" data-i18n="randomGem" id="random-gem">Open random gem</button></aside>
 <main class="main-column" id="main-content">
 <div class="breadcrumbs"><a data-i18n="home" href="../../en/index.html">Home</a><span>/</span><a href="index.html">Source library · Latin</a></div>
-<article class="article-content" data-page-title="${escapeHtml(title)}"><div class="article-text">${content}</div></article>
+<article class="article-content" data-page-title="${escapeHtml(title)}"><div class="article-heading"><div>${headingMarkup}</div></div><div class="article-text">${articleText}</div></article>
 <footer class="site-footer"><span>Gemcyclopedia · 2026</span><a href="../../en/index.html">Gemcyclopedia</a></footer>
 </main>${tocRail}
 </div></body></html>
@@ -348,6 +451,29 @@ function shell({ title, description, pageId, content, hasLocaleMap }) {
 function updateLocaleMap(routes) {
   const indexPath = path.join(siteRoot, "assets", "content-index.js");
   const source = fs.readFileSync(indexPath, "utf8");
+  const { locales, objectStart, objectEnd } = parsePageLocales(source);
+  const generatedIds = new Set(Object.values(localePages).map((page) => page.id));
+  for (const [id, locale] of Object.entries(locales)) {
+    if (generatedIds.has(id) && Object.hasOwn(routes, id) && locale.la?.startsWith("la/Texts/")) delete locale.la;
+  }
+  for (const [id, route] of Object.entries(routes)) {
+    if (!fs.existsSync(path.join(siteRoot, route))) throw new Error(`Latin target is missing: ${route}`);
+    locales[id] = { ...(locales[id] || {}), la: route };
+  }
+  locales.__texts_browse__ = {
+    ...(locales.__texts_browse__ || {}),
+    en: "Texts/index.html",
+    pl: "pl/Texts/index.html",
+    la: "la/Texts/index.html",
+  };
+  locales.home = { ...(locales.home || {}), en: "en/index.html", pl: "pl/index.html", la: "la/index.html" };
+  locales.__gems_browse__ = { ...(locales.__gems_browse__ || {}), en: "Gems/index.html", pl: "pl/Gems/index.html", la: "la/Gems/index.html" };
+  locales.__powers_browse__ = { ...(locales.__powers_browse__ || {}), en: "Powers/Browse.html", pl: "pl/Powers/Browse.html", la: "la/Powers/Browse.html" };
+  locales.__locations_browse__ = { ...(locales.__locations_browse__ || {}), en: "Locations/Browse.html", pl: "pl/Locations/Browse.html", la: "la/Locations/Browse.html" };
+  return source.slice(0, objectStart) + JSON.stringify(locales) + source.slice(objectEnd);
+}
+
+function parsePageLocales(source) {
   const marker = '"pageLocales":';
   const propAt = source.indexOf(marker);
   if (propAt < 0) throw new Error("pageLocales property is missing from content-index.js");
@@ -366,26 +492,7 @@ function updateLocaleMap(routes) {
     if (ch === "}" && --depth === 0) { objectEnd = i + 1; break; }
   }
   if (objectEnd < 0) throw new Error("Could not find the end of pageLocales");
-  const locales = JSON.parse(source.slice(objectStart, objectEnd));
-  const generatedIds = new Set(Object.values(localePages).map((page) => page.id));
-  for (const [id, locale] of Object.entries(locales)) {
-    if (generatedIds.has(id) && locale.la?.startsWith("la/Texts/")) delete locale.la;
-  }
-  for (const [id, route] of Object.entries(routes)) {
-    if (!fs.existsSync(path.join(siteRoot, route))) throw new Error(`Latin target is missing: ${route}`);
-    locales[id] = { ...(locales[id] || {}), la: route };
-  }
-  locales.__texts_browse__ = {
-    ...(locales.__texts_browse__ || {}),
-    en: "Texts/index.html",
-    pl: "pl/Texts/index.html",
-    la: "la/Texts/index.html",
-  };
-  locales.home = { ...(locales.home || {}), en: "en/index.html", pl: "pl/index.html", la: "la/index.html" };
-  locales.__gems_browse__ = { ...(locales.__gems_browse__ || {}), en: "Gems/index.html", pl: "pl/Gems/index.html", la: "la/Gems/index.html" };
-  locales.__powers_browse__ = { ...(locales.__powers_browse__ || {}), en: "Powers/Browse.html", pl: "pl/Powers/Browse.html", la: "la/Powers/Browse.html" };
-  locales.__locations_browse__ = { ...(locales.__locations_browse__ || {}), en: "Locations/Browse.html", pl: "pl/Locations/Browse.html", la: "la/Locations/Browse.html" };
-  return source.slice(0, objectStart) + JSON.stringify(locales) + source.slice(objectEnd);
+  return { locales: JSON.parse(source.slice(objectStart, objectEnd)), objectStart, objectEnd };
 }
 
 function outputFileFor(inputFile) {
@@ -425,10 +532,10 @@ function bumpSourcePageContentIndex() {
 const latinDisplayTitles = {
   "Arnoldus Saxo - De gemmarum virtutibus - Latin.md": "Arnoldus Saxo — De gemmarum virtutibus",
   "Aberdeen Bestiary - Fire Stones and Magnes - Latin.md": "Bestiarium Aberdonense — Loci selecti de lapidibus igniferis et magnete",
-  "Aelian - De natura animalium IV.17 and XV.8 - Latin.md": "Aeliani De natura animalium, IV.17 et XV.8",
+  "Aelian - De natura animalium IV.17 and XV.8 - Latin.md": "Aeliani De natura animalium, loci selecti IV.17 et XV.8",
   "Albertus - Book of Minerals - Latin.md": "Albertus Magnus — De mineralibus, liber II, tractatus II",
-  "Ambrose - Hexaemeron V.33 - Latin.md": "Ambrosius — Hexaemeron V.33",
-  "Augustine - City of God XXI.4 - Latin.md": "Augustinus — De civitate Dei XXI.4",
+  "Ambrose - Hexaemeron V.33 - Latin.md": "Ambrosius — Hexaemeron V.11.33, locus selectus",
+  "Augustine - City of God XXI.4 - Latin.md": "Augustinus — De civitate Dei XXI.4 (capitulum integrum)",
   "Bartholomaeus - De proprietatibus rerum Book XVI - Latin.md": "Bartholomaeus Anglicus — De proprietatibus rerum, liber XVI",
   "Bartholomaeus - De proprietatibus rerum XIII.26 and XVIII.68 - Latin.md": "Bartholomaeus Anglicus — De proprietatibus rerum, loci XIII.26 et XVIII.68",
   "Camillo Leonardi - Speculum Lapidum - Latin.md": "Camillus Leonardi — Speculum lapidum (textus integer)",
@@ -438,21 +545,50 @@ const latinDisplayTitles = {
   "Anonymous - De duodecim lapidibus Glossa Ordinaria - Latin.md": "Tractatus de duodecim lapidibus — testis Sangallensis 74",
   "Epiphanius - On the Twelve Gemstones - Latin.md": "Epiphanius — Liber de XII gemmis",
   "Hildegard - Physica Stones - Latin.md": "Hildegardis Bingenensis — Physica, liber IV: De lapidibus",
-  "Isidore - Etymologies - Latin.md": "Isidorus Hispalensis — Etymologiae",
+  "Isidore - Etymologies - Latin.md": "Isidorus Hispalensis — Etymologiae, liber XVI et loci selecti XII.6.49, 51–53",
   "Isidore - Etymologies Book XVI - Latin.md": "Isidorus Hispalensis — Etymologiae, liber XVI: De lapidibus et metallis",
   "Isidore - Etymologies XII.6.49, 51-53 - Latin.md": "Isidorus Hispalensis — Etymologiae XII.6.49, 51–53",
-  "Jacques de Vitry - Historia orientalis, cited passages 88 and 90 - Latin.md": "Iacobus de Vitriaco — Historia orientalis, capita LXXXVIII et XC",
+  "Jacques de Vitry - Historia orientalis, cited passages 88 and 90 - Latin.md": "Iacobus de Vitriaco — Historia orientalis, loci selecti ex capitibus LXXXVIII et XC",
   "Marbodus - De lapidibus - Latin.md": "Marbodus Redonensis — Liber lapidum",
   "Other Sources - Latin.md": "Fontes ceteri — loci Latini",
   "Ovid - Metamorphoses XV.391-417 - Latin.md": "P. Ovidius Naso — Metamorphoses XV.391–417",
   "Physiologus Version Y - Piroboli and Lapis Indicus - Latin.md": "Physiologus Latinus, versio Y — De lapidibus pirobolis et de lapide senditicho",
-  "Pliny - Naturalis historia - Latin.md": "C. Plinius Secundus — Naturalis historia",
+  "Pliny - Naturalis historia - Latin.md": "C. Plinius Secundus — Naturalis historia, loci selecti",
   "Pliny - Naturalis Historia IX.35 Pearls - Latin.md": "C. Plinius Secundus — Naturalis historia IX.35.105–124",
   "Pliny - Naturalis Historia VIII.57 Lynx-stone - Latin.md": "C. Plinius Secundus — Naturalis historia VIII.57: De lyncurio",
-  "Solinus - Collectanea rerum memorabilium - Latin.md": "C. Iulius Solinus — Collectanea rerum memorabilium",
-  "Thomas Aquinas - De operationibus occultis naturae - Latin.md": "Thomas Aquinas — Ad quendam militem ultramontanum",
-  "Thomas Cantimpre - Liber de natura rerum - Latin.md": "Thomas Cantimpratensis — Liber de natura rerum, liber XIV",
-  "Thomas Cantimpre - Liber de natura rerum IV.15, IV.58, IV.61 - Latin.md": "Thomas Cantimpratensis — Liber de natura rerum, capita IV.15, IV.58 et IV.61",
+  "Solinus - Collectanea rerum memorabilium - Latin.md": "C. Iulius Solinus — Collectanea rerum memorabilium (opus integrum)",
+  "Thomas Aquinas - De operationibus occultis naturae - Latin.md": "Thomas Aquinas — Ad quendam militem ultramontanum (epistula integra)",
+  "Thomas Cantimpre - Liber de natura rerum - Latin.md": "Thomas Cantimpratensis — Liber de natura rerum, liber XIV cum loco selecto VII.51 et parallelo ad VII.59 ex Historia orientali",
+  "Thomas Cantimpre - Liber de natura rerum IV.15, IV.58, IV.61 - Latin.md": "Thomas Cantimpratensis — Liber de natura rerum, capita selecta IV.15, IV.58 et IV.61",
+};
+
+const latinScopeLabels = {
+  "Aelian - De natura animalium IV.17 and XV.8 - Latin.md": "Loci selecti",
+  "Albertus - Book of Minerals - Latin.md": "Textus integer",
+  "Ambrose - Hexaemeron V.33 - Latin.md": "Locus selectus",
+  "Arnoldus Saxo - De gemmarum virtutibus - Latin.md": "Textus integer",
+  "Augustine - City of God XXI.4 - Latin.md": "Capitulum integrum",
+  "Bartholomaeus - De proprietatibus rerum Book XVI - Latin.md": "Liber XVI integer",
+  "Bartholomaeus - De proprietatibus rerum XIII.26 and XVIII.68 - Latin.md": "Loci selecti",
+  "Aberdeen Bestiary - Fire Stones and Magnes - Latin.md": "Loci selecti",
+  "Solinus - Collectanea rerum memorabilium - Latin.md": "Opus integrum",
+  "Pliny - Naturalis historia - Latin.md": "Loci selecti",
+  "Camillo Leonardi - Speculum Lapidum cited entries - Latin.md": "Loci selecti",
+  "Anonymous - De duodecim lapidibus PL 40 - Latin.md": "Textus integer",
+  "Epiphanius - On the Twelve Gemstones - Latin.md": "Epistula integra",
+  "Anonymous - De duodecim lapidibus Collectanea pseudo-Bedae - Latin.md": "Excerpta",
+  "Other Sources - Latin.md": "Collectio",
+  "Hildegard - Physica Stones - Latin.md": "Liber IV integer",
+  "Jacques de Vitry - Historia orientalis, cited passages 88 and 90 - Latin.md": "Loci selecti",
+  "Isidore - Etymologies - Latin.md": "Liber XVI integer et loci selecti",
+  "Marbodus - De lapidibus - Latin.md": "Textus integer",
+  "Ovid - Metamorphoses XV.391-417 - Latin.md": "Excerptum",
+  "Physiologus Version Y - Piroboli and Lapis Indicus - Latin.md": "Loci selecti",
+  "Thomas Aquinas - De operationibus occultis naturae - Latin.md": "Epistula integra",
+  "Thomas Cantimpre - Liber de natura rerum IV.15, IV.58, IV.61 - Latin.md": "Capita selecta",
+  "Thomas Cantimpre - Liber de natura rerum - Latin.md": "Liber XIV integer et loci selecti",
+  "Anonymous - De duodecim lapidibus Glossa Ordinaria - Latin.md": "Textus integer · testis Sangallensis 74",
+  "Tractatus de herbis - Latin.md": "Excerpta",
 };
 
 const latinSourceStarts = {
@@ -515,7 +651,8 @@ function extractExternalLinks(markdown, raw) {
   const found = [];
   const add = (label, url) => {
     const cleanUrl = String(url || "").trim().replace(/[)>.,;]+$/, "");
-    if (!/^https?:\/\//i.test(cleanUrl) || found.some((entry) => entry.url === cleanUrl)) return;
+    const duplicateKey = cleanUrl.replace(/%2A/gi, "*");
+    if (!/^https?:\/\//i.test(cleanUrl) || found.some((entry) => entry.url.replace(/%2A/gi, "*") === duplicateKey)) return;
     // Passage-level scan locators stay in the working transcription; the page
     // footer lists each digital witness once so it remains a short source list.
     if (/\/page\/[^/?#]+(?:\/mode\/1up)?(?:[?#]|$)/i.test(cleanUrl)) return;
@@ -603,7 +740,7 @@ function collectionMarkdown(body) {
     if (inputName && !excludedLatinSources.has(inputName)) entries.push({ href: match[2], title: latinDisplayTitles[inputName] });
   }
   const first = entries.slice(0, 15), second = entries.slice(15);
-  return "# Fontes ceteri — loci Latini\n\n## De lapidibus et animalibus\n\n" +
+  return "# Fontes ceteri — loci Latini\n\n## De lapidibus et animalibus {#theophrastus-lapis-armenus}\n\n" +
     first.map((entry) => "- [" + entry.title + "](" + entry.href + ")").join("\n") +
     "\n\n## De margaritis aliisque rebus\n\n" +
     second.map((entry) => "- [" + entry.title + "](" + entry.href + ")").join("\n");
@@ -612,7 +749,7 @@ function collectionMarkdown(body) {
 function prepareLatinSource(inputFile, body, raw) {
   const links = extractExternalLinks(body, raw);
   if (inputFile === "Other Sources - Latin.md") {
-    return { markdown: collectionMarkdown(body), links, preview: "Sunt lapides igniferi in quodam monte Orientis, qui Graece terrobolem dicuntur, masculus et femina." };
+    return { markdown: collectionMarkdown(body), links, preview: "Collectio locorum ex fontibus antiquis de gemmis et margaritis." };
   }
   const marker = latinSourceStarts[inputFile];
   if (!marker) throw new Error("No Latin text start marker for " + inputFile);
@@ -687,23 +824,76 @@ function buildIndex(pages) {
   const nav = letters.map((letter) => "<a href=\"#letter-" + letter.toLowerCase() + "\">" + letter + "</a>").join("");
   const groups = letters.map((letter) => {
     const cards = sorted.filter((page) => page.title.normalize("NFKD").replace(/[^A-Za-z]/g, "").charAt(0).toUpperCase() === letter)
-      .map((page) => "<a class=\"index-card\" href=\"" + escapeHtml(encodeURI(page.file)) + "\"><span class=\"index-card-title\">" + escapeHtml(page.title) + "</span><span class=\"index-card-summary\">" + escapeHtml(page.summary || "") + "</span></a>").join("");
+      .map((page) => "<a class=\"index-card\" href=\"" + escapeHtml(encodeURI(page.file)) + "\"><span class=\"index-card-title\">" + escapeHtml(page.title) + "</span><span class=\"index-card-summary\">" + escapeHtml(page.summary || "") + "</span><small>" + escapeHtml(page.scopeLabel) + "</small></a>").join("");
     return "<section class=\"alpha-group\" id=\"letter-" + letter.toLowerCase() + "\"><h2>" + letter + "</h2><div class=\"index-grid\">" + cards + "</div></section>";
   }).join("");
   return `<!DOCTYPE html>
 <html data-locale="la" data-theme="dark" lang="la"><head>
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="dark light" name="color-scheme"/>
 <meta content="Index fontium Gemcyclopediae." name="description"/><title>Index fontium · Gemcyclopedia</title>
-<link href="../../assets/gem-mark.svg" rel="icon" type="image/svg+xml"/><link href="../../assets/site.css?v=3" rel="stylesheet"/>
-<script defer="" src="../../assets/content-index.js?v=${contentIndexVersion}"></script><script defer="" src="../../assets/site.js?v=10"></script></head>
+<link href="../../assets/gem-mark.svg" rel="icon" type="image/svg+xml"/><link href="../../assets/site.css?v=${siteCssVersion}" rel="stylesheet"/>
+<script defer="" src="../../assets/content-index.js?v=${contentIndexVersion}"></script><script defer="" src="../../assets/site.js?v=${siteJsVersion}"></script></head>
 <body class="content-page" data-current-page="__texts_browse__" data-site-base="../.."><header class="topbar">
 <button aria-expanded="false" aria-label="Aperi navigationem" class="mobile-nav-toggle" id="mobile-nav-toggle">☰</button><a class="brand" href="../../en/index.html"><strong data-i18n="brand">Gemcyclopedia</strong></a>
 <div class="search-wrap"><label class="sr-only" data-i18n="searchLabel" for="site-search">Quaere in encyclopaedia</label><input autocomplete="off" id="site-search" placeholder="Quaere gemmas, vires, loca et fontes…" type="search"/><kbd>⌘ K</kbd><div class="search-results" id="search-results" role="listbox"></div></div>
-<div class="top-actions"><button aria-label="Modum clarum elige" class="theme-toggle" id="theme-toggle" title="Modum clarum elige" type="button">◐</button><label class="language-select"><span data-i18n="language">Lingua</span><select aria-label="Lingua" id="language-select"><option value="en">English · EN</option><option value="pl">Polski · PL</option></select></label></div></header>
+<div class="top-actions"><button aria-label="Modum clarum elige" class="theme-toggle" id="theme-toggle" title="Modum clarum elige" type="button">◐</button><label class="language-select"><span data-i18n="language">Lingua</span><select aria-label="Lingua" id="language-select"><option value="en">English · EN</option><option value="pl">Polski · PL</option><option selected="selected" value="la">Latin · LA</option></select></label></div></header>
 <div class="page-shell"><aside class="left-rail" id="left-rail"><div class="rail-label" data-i18n="discover">INVESTIGA</div><nav class="primary-nav"><a class="home-link" data-i18n="home" href="../../en/index.html">Domus</a><a data-i18n="gems" href="../../Gems/index.html">Gemmae</a><a data-i18n="powers" href="../../Powers/Browse.html">Vires</a><a data-i18n="locations" href="../../Locations/Browse.html">Loca</a><a data-i18n="sources" href="index.html">Fontes</a></nav></aside><main class="main-column" id="main-content">
 <div class="breadcrumbs"><a data-i18n="home" href="../../en/index.html">Domus</a><span>/</span><span>Index fontium</span></div><div class="article-toolbar"><span class="page-type">Bibliotheca fontium</span></div>
 <section class="index-intro"><p class="eyebrow">${pages.length} textus Latini</p><h1>Index fontium</h1><div class="letter-nav">${nav}</div></section>${groups}
 <footer class="site-footer"><span>Gemcyclopedia · 2026</span><a href="../../en/index.html">Gemcyclopedia</a></footer></main></div></body></html>`;
+}
+
+function decodeHtmlEntities(value) {
+  const named = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+  return String(value).replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (match, entity) => {
+    if (entity[0] !== "#") return named[entity.toLowerCase()] ?? match;
+    const codePoint = entity[1].toLowerCase() === "x"
+      ? Number.parseInt(entity.slice(2), 16)
+      : Number.parseInt(entity.slice(1), 10);
+    return Number.isFinite(codePoint) ? String.fromCodePoint(codePoint) : match;
+  });
+}
+
+function htmlText(fragment) {
+  return decodeHtmlEntities(String(fragment).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim());
+}
+
+function publishedLatinSourcePages(pages, routeMap) {
+  const indexSource = fs.readFileSync(path.join(siteRoot, "assets", "content-index.js"), "utf8");
+  const { locales } = parsePageLocales(indexSource);
+  const ids = new Set(pages.map((page) => page.id).filter(Boolean));
+  const files = new Set(pages.map((page) => page.file.toLocaleLowerCase()));
+
+  for (const [id, pageLocales] of Object.entries(locales)) {
+    const route = pageLocales?.la;
+    if (!id.startsWith("Texts/") || typeof route !== "string" || !route.startsWith("la/Texts/")) continue;
+    if (ids.has(id)) continue;
+
+    const target = path.resolve(siteRoot, route);
+    const relative = path.relative(outputDir, target);
+    if (!relative || relative.startsWith("..") || path.isAbsolute(relative) || !fs.existsSync(target)) continue;
+    const file = path.basename(target);
+    if (files.has(file.toLocaleLowerCase())) continue;
+
+    const html = fs.readFileSync(target, "utf8");
+    const pageId = html.match(/<body\b[^>]*\bdata-current-page="([^"]+)"/i)?.[1];
+    if (pageId !== id) throw new Error(`Latin source route ${route} has page ID ${pageId || "(missing)"}; expected ${id}`);
+
+    const title = htmlText(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || "");
+    if (!title) throw new Error(`Latin source route ${route} has no visible H1`);
+    const descriptionTag = html.match(/<meta\b[^>]*\bname=["']description["'][^>]*>/i)?.[0] || "";
+    const description = descriptionTag.match(/\bcontent=["']([^"']*)["']/i)?.[1] || "";
+    const firstArticleParagraph = html.match(/<article\b[^>]*>[\s\S]*?<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1] || "";
+    const rawSummary = htmlText(firstArticleParagraph || description);
+    const summary = rawSummary.length > 145
+      ? rawSummary.slice(0, 145).replace(/\s+\S*$/, "").replace(/[ ,;:]+$/, "") + "…"
+      : rawSummary;
+
+    pages.push({ id, file, title, author: "", summary });
+    routeMap[id] = route;
+    ids.add(id);
+    files.add(file.toLocaleLowerCase());
+  }
 }
 
 function main() {
@@ -727,17 +917,22 @@ function main() {
     const outputFile = outputFileFor(inputFile);
     const id = mapping?.id || `Texts/Latin/${slug(firstHeading(body, frontMatter.title || inputFile))}`;
     const title = latinDisplayTitles[inputFile] || firstHeading(body, frontMatter.title || inputFile.replace(/\.md$/i, ""));
+    const scopeLabel = latinScopeLabels[inputFile];
+    if (!scopeLabel) throw new Error("No scope label for published Latin source: " + inputFile);
     const prepared = prepareLatinSource(inputFile, body, raw);
-    const description = "Latin source text";
+    const description = prepared.preview || title;
     const canonicalArnoldEntries = inputFile === "Arnoldus Saxo - De gemmarum virtutibus - Latin.md"
       ? [...body.matchAll(/^\*\*([^*]+)\*\*/gm)].map((match) => match[1].replace(/\.$/, "").trim())
       : null;
-    const content = markdownToHtml(prepared.markdown, canonicalArnoldEntries) + "\n" + simpleSourceLinks(frontMatter.author, title, prepared.links);
+    let content = markdownToHtml(prepared.markdown, canonicalArnoldEntries);
+    if (inputFile === "Albertus - Book of Minerals - Latin.md") content = annotateAlbertusSections(content);
+    content += "\n" + simpleSourceLinks(frontMatter.author, title, prepared.links);
     const outputPath = path.join(outputDir, outputFile);
     fs.writeFileSync(outputPath, shell({ title, description, pageId: id, content, hasLocaleMap: Boolean(mapping) }), "utf8");
-    pages.push({ file: outputFile, title, author: frontMatter.author || "", summary: prepared.preview || "" });
+    pages.push({ id, file: outputFile, title, author: frontMatter.author || "", summary: prepared.preview || "", scopeLabel });
     if (mapping) routeMap[mapping.id] = `la/Texts/${outputFile}`;
   }
+  publishedLatinSourcePages(pages, routeMap);
   fs.writeFileSync(path.join(outputDir, "index.html"), buildIndex(pages), "utf8");
   const indexPath = path.join(siteRoot, "assets", "content-index.js");
   const updatedIndex = updateLocaleMap(routeMap);
