@@ -710,7 +710,6 @@
   "allektor": "Gems/Alectorius",
   "allectorius": "Gems/Alectorius",
   "sukcinus": "Gems/Amber",
-  "elektrum": "Gems/Amber",
   "sukcinum": "Gems/Amber",
   "elektro": "Gems/Amber",
   "electro": "Gems/Amber",
@@ -1210,7 +1209,6 @@
   "electrum metallicum": "Metals/Electrum",
   "iron": "Metals/Iron",
   "ferrum": "Metals/Iron",
-  "chalybs": "Metals/Iron",
   "zelazo": "Metals/Iron",
   "silver": "Metals/Silver",
   "argentum": "Metals/Silver",
@@ -1219,12 +1217,6 @@
   "stal": "Metals/Steel",
   "Leucoptalmus": "Gems/Lycopthalmos",
   "Leukoptalmus": "Gems/Lycopthalmos",
-  "list of metals": "Metals/List of metals",
-  "lista metali": "Metals/List of metals",
-  "index metallorum": "Metals/List of metals",
-  "metals": "Metals/List of metals",
-  "metale": "Metals/List of metals",
-  "metalla": "Metals/List of metals",
   "chrusos": "Metals/Gold",
   "kamień samijski": "Gems/Samius"
 }

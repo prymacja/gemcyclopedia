@@ -22,8 +22,8 @@ function currentAssetVersion(assetName, fallback) {
   }
   return version;
 }
-const contentIndexVersion = currentAssetVersion("content-index.js", 12);
-const siteJsVersion = currentAssetVersion("site.js", 12);
+const contentIndexVersion = currentAssetVersion("content-index.js", 13);
+const siteJsVersion = currentAssetVersion("site.js", 13);
 const siteCssVersion = currentAssetVersion("site.css", 7);
 const data = JSON.parse(fs.readFileSync(dataPath, "utf8"));
 const imageCaptions = {
@@ -116,6 +116,7 @@ function renderArticle(article, locale) {
   const siteBase = locale === "en" ? ".." : "../..";
   const assetRoot = siteBase + "/assets/";
   const title = page.title;
+  const brandTitle = locale === "pl" ? "Gemcyklopedia" : "Gemcyclopedia";
   const sourceRows = page.sources.map((source, i) => {
     const n = i + 1;
     return '<h3 id="source-' + n + '">' + n + '. ' + esc(source.title) + '</h3><p><a href="' + source.href + '">' + esc(source.label || t.sourceLink) + '</a></p>' +
@@ -138,7 +139,7 @@ function renderArticle(article, locale) {
   const image = imageData && imageData.file
     ? '<div class="infobox-image"><figure class="embedded-image"><img alt="' + esc(imageData.alt || title) + '" loading="lazy" src="' + imageRoot + imageData.file.split("/").map(encodeURIComponent).join("/") + '"/></figure><p><em>' + (imageData.source ? '<a href="' + esc(imageData.source) + '" target="_blank" rel="noopener noreferrer">' : '') + esc(imageData.caption || (locale === "la" ? "Fons imaginis" : locale === "pl" ? "Źródło ilustracji" : "Image source")) + (imageData.source ? "</a>" : "") + '.</em></p></div>'
     : "";
-  const titleText = title + " · Gemcyclopedia";
+  const titleText = title + " · " + brandTitle;
   const body = '<!DOCTYPE html>\n<html data-locale="' + locale + '" data-theme="dark" lang="' + locale + '"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark light"/><meta name="description" content="' + esc(page.summary) + '"/><title>' + esc(titleText) + '</title><link rel="icon" type="image/svg+xml" href="' + assetRoot + 'gem-mark.svg"/><link rel="stylesheet" href="' + assetRoot + 'site.css?v=' + siteCssVersion + '"/><script defer src="' + assetRoot + 'content-index.js?v=' + contentIndexVersion + '"></script><script defer src="' + assetRoot + 'site.js?v=' + siteJsVersion + '"></script></head>' +
     '<body class="content-page" data-current-page="Metals/' + article.file.replace(/\.html$/i, "") + '" data-site-base="' + siteBase + '">' + header(locale) +
     '<main class="main-column" id="main-content"><div class="breadcrumbs"><a href="' + home + '">' + esc(t.home) + '</a><span>/</span><a href="../Gems/index.html">' + esc(t.gems) + '</a><span>/</span><span>' + esc(title) + '</span></div>' +
@@ -153,14 +154,15 @@ function renderMetalList(locale) {
   const home = homeHref(locale);
   const siteBase = locale === "en" ? ".." : "../..";
   const assetRoot = siteBase + "/assets/";
-  const pageType = locale === "pl" ? "Artykuł" : locale === "la" ? "Articulus" : "Article";
+  const brandTitle = locale === "pl" ? "Gemcyklopedia" : "Gemcyclopedia";
+  const pageType = locale === "pl" ? "Indeks metali" : locale === "la" ? "Index metallorum" : "Metal index";
   const sectionTitle = locale === "pl" ? "Metale" : locale === "la" ? "Metalla" : "Metals";
   const items = data.articles
     .map(article => ({ file: article.file, ...article.locales[locale] }))
     .sort((a, b) => a.title.localeCompare(b.title, locale))
     .map(page => '<li><a href="' + esc(page.file) + '">' + esc(page.title) + '</a> — ' + esc(page.summary) + '</li>')
     .join("");
-  return '<!DOCTYPE html>\n<html data-locale="' + locale + '" data-theme="dark" lang="' + locale + '"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark light"/><meta name="description" content="' + esc(t.listIntro) + '"/><title>' + esc(t.listOfMetals + " · Gemcyclopedia") + '</title><link rel="icon" type="image/svg+xml" href="' + assetRoot + 'gem-mark.svg"/><link rel="stylesheet" href="' + assetRoot + 'site.css?v=' + siteCssVersion + '"/><script defer src="' + assetRoot + 'content-index.js?v=' + contentIndexVersion + '"></script><script defer src="' + assetRoot + 'site.js?v=' + siteJsVersion + '"></script></head>' +
+  return '<!DOCTYPE html>\n<html data-locale="' + locale + '" data-theme="dark" lang="' + locale + '"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark light"/><meta name="description" content="' + esc(t.listIntro) + '"/><title>' + esc(t.listOfMetals + " · " + brandTitle) + '</title><link rel="icon" type="image/svg+xml" href="' + assetRoot + 'gem-mark.svg"/><link rel="stylesheet" href="' + assetRoot + 'site.css?v=' + siteCssVersion + '"/><script defer src="' + assetRoot + 'content-index.js?v=' + contentIndexVersion + '"></script><script defer src="' + assetRoot + 'site.js?v=' + siteJsVersion + '"></script></head>' +
     '<body class="content-page" data-current-page="Metals/List of metals" data-site-base="' + siteBase + '">' + header(locale) + '<main class="main-column" id="main-content"><div class="breadcrumbs"><a href="' + home + '">' + esc(t.home) + '</a><span>/</span><a href="../Gems/index.html">' + esc(t.gems) + '</a><span>/</span><span>' + esc(t.listOfMetals) + '</span></div><div class="article-toolbar"><span class="page-type">' + pageType + '</span></div><article class="article-content" data-page-title="' + esc(t.listOfMetals) + '"><div class="article-heading"><div><h1>' + esc(t.listOfMetals) + '</h1></div></div><div class="article-text"><p>' + esc(t.listIntro) + '</p><h2 id="metals">' + esc(sectionTitle) + '</h2><ul>' + items + '</ul></div></article><footer class="site-footer"><span>' + words[locale].footer + '</span><a href="' + home + '">Gemcyclopedia</a></footer></main></div></body></html>';
 }
 

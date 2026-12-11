@@ -25,8 +25,8 @@ function currentAssetVersion(assetName, fallback) {
   }
   return version;
 }
-const contentIndexVersion = currentAssetVersion("content-index.js", 12);
-const siteJsVersion = currentAssetVersion("site.js", 12);
+const contentIndexVersion = currentAssetVersion("content-index.js", 13);
+const siteJsVersion = currentAssetVersion("site.js", 13);
 const siteCssVersion = currentAssetVersion("site.css", 7);
 
 function esc(value) {

@@ -307,7 +307,7 @@ def main() -> int:
 
     for path in sorted(ROOT.rglob("*.html")):
         rel = safe_rel(path)
-        if rel.startswith((".git/", ".agents/")):
+        if rel.startswith((".git/", ".agents/", "tmp/")):
             continue
         parser = read_html(path)
         if not parser.current_page or parser.locale not in LOCAL_CODES:
@@ -331,7 +331,7 @@ def main() -> int:
     refresh_call = re.compile(r"http-equiv=['\"]?refresh['\"]?[^>]+content=['\"]\s*\d+\s*;\s*url=([^'\"]+)", re.I)
     for path in sorted(ROOT.rglob("*.html")):
         rel = safe_rel(path)
-        if rel.startswith((".git/", ".agents/")) or rel in parsers:
+        if rel.startswith((".git/", ".agents/", "tmp/")) or rel in parsers:
             continue
         try:
             raw = path.read_text(encoding="utf-8-sig")
@@ -384,11 +384,12 @@ def main() -> int:
     page_ids_set = {page["id"] for page in pages}
     seed_aliases = json.loads(ALIASES_PATH.read_text(encoding="utf-8")) if ALIASES_PATH.exists() else {}
 
-    # Supplement maintained aliases with visible Overview names, but do not
-    # invent a one-to-one mapping for a name used by multiple gem articles.
+    # Supplement maintained aliases with visible Overview names. Include metals
+    # in collision detection so a shared name (for example, chalybs) cannot be
+    # assigned as a one-to-one alias to only one article.
     name_targets: dict[str, set[str]] = defaultdict(set)
     for page_id, localized in localized_by_id.items():
-        if category_for(page_id, old_pages.get(page_id, {}).get("category")) != "gem":
+        if category_for(page_id, old_pages.get(page_id, {}).get("category")) not in {"gem", "metal"}:
             continue
         for parser in localized.values():
             for value in parser.name_values:
@@ -402,9 +403,16 @@ def main() -> int:
                     candidate = norm_space(candidate.strip(" .,:;–—"))
                     if not candidate:
                         continue
-                    normalized = normalize_name(candidate)
-                    if normalized and any(char.isalpha() for char in normalized):
-                        name_targets[normalized].add(page_id)
+                    # Overview cells often show a localized spelling followed
+                    # by its source form in parentheses, e.g. "Elektrum
+                    # (Electrum)". Index each independently so collisions with
+                    # another page's title remain detectable.
+                    variants = [candidate, re.sub(r"\s*\([^()]*\)", "", candidate)]
+                    variants.extend(re.findall(r"\(([^()]*)\)", candidate))
+                    for variant in variants:
+                        normalized = normalize_name(norm_space(variant.strip(" .,:;–—")))
+                        if normalized and any(char.isalpha() for char in normalized):
+                            name_targets[normalized].add(page_id)
     # Treat a term as a one-to-one alias only if it resolves to one page across
     # both the names tables and localized titles. This also audits curated seed
     # aliases: a hand-maintained target must not override a visible collision or

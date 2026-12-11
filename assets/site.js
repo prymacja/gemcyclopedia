@@ -16,7 +16,7 @@
       node.textContent = collectionCounts[category];
     }
   });
-  const entries = sourceEntries.map((page) => locale === "pl" ? ({
+  const entries = localeEntries.map((page) => locale === "pl" ? ({
     ...page,
     title: page.plTitle || page.title,
     description: page.plDescription || page.description,

@@ -23,8 +23,8 @@ function currentAssetVersion(assetName, fallback) {
   }
   return version;
 }
-const contentIndexVersion = currentAssetVersion("content-index.js", 12);
-const siteJsVersion = currentAssetVersion("site.js", 12);
+const contentIndexVersion = currentAssetVersion("content-index.js", 13);
+const siteJsVersion = currentAssetVersion("site.js", 13);
 const siteCssVersion = currentAssetVersion("site.css", 7);
 const latinSourceFile = "Arnoldus Saxo - De gemmarum virtutibus - Latin.md";
 
@@ -127,7 +127,7 @@ function pageHtml({ locale, title, description, content }) {
 <html data-locale="${dataLocale}" data-theme="dark" lang="${dataLocale}">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="dark light" name="color-scheme"/>
-<meta content="${escapeHtml(description)}" name="description"/><title>${escapeHtml(title)} · Gemcyclopedia</title>
+<meta content="${escapeHtml(description)}" name="description"/><title>${escapeHtml(title)} · ${footerName}</title>
 <link href="${base}/assets/gem-mark.svg" rel="icon" type="image/svg+xml"/><link href="${base}/assets/site.css?v=${siteCssVersion}" rel="stylesheet"/>
 <script defer="" src="${base}/assets/content-index.js?v=${contentIndexVersion}"></script><script defer="" src="${base}/assets/site.js?v=${siteJsVersion}"></script>
 </head><body class="content-page" data-current-page="${escapeHtml(pageId)}" data-site-base="${base}">
