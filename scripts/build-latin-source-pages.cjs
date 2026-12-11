@@ -537,7 +537,7 @@ const latinDisplayTitles = {
   "Ambrose - Hexaemeron V.33 - Latin.md": "Ambrosius — Hexaemeron V.11.33, locus selectus",
   "Augustine - City of God XXI.4 - Latin.md": "Augustinus — De civitate Dei XXI.4 (capitulum integrum)",
   "Bartholomaeus - De proprietatibus rerum Book XVI - Latin.md": "Bartholomaeus Anglicus — De proprietatibus rerum, liber XVI",
-  "Bartholomaeus - De proprietatibus rerum XIII.26 and XVIII.68 - Latin.md": "Bartholomaeus Anglicus — De proprietatibus rerum, loci XIII.26 et XVIII.68",
+  "Bartholomaeus - De proprietatibus rerum XIII.26 and XVIII.68 - Latin.md": "Bartholomaeus Anglicus — De proprietatibus rerum, loci XIII.26 et XVIII.68 (Liber XVIII: De limace)",
   "Camillo Leonardi - Speculum Lapidum - Latin.md": "Camillus Leonardi — Speculum lapidum (textus integer)",
   "Camillo Leonardi - Speculum Lapidum cited entries - Latin.md": "Camillus Leonardi — Speculum lapidum, loci selecti",
   "Anonymous - De duodecim lapidibus Collectanea pseudo-Bedae - Latin.md": "Excerptiones pseudo-Bedae — De duodecim lapidibus",
@@ -739,8 +739,17 @@ function collectionMarkdown(body) {
     const inputName = Object.keys(latinDisplayTitles).find((name) => name.replace(/\.md$/i, ".html") === target);
     if (inputName && !excludedLatinSources.has(inputName)) entries.push({ href: match[2], title: latinDisplayTitles[inputName] });
   }
+  const passageHeading = /^### Theophrastus\b[^\r\n]*$/m.exec(body);
+  if (!passageHeading) throw new Error("Missing Theophrastus passage in Other Sources - Latin.md");
+  const passageStart = passageHeading.index;
+  const passageBodyStart = passageStart + passageHeading[0].length;
+  const nextSection = /^##\s+/m.exec(body.slice(passageBodyStart));
+  const passage = body.slice(passageStart, nextSection ? passageBodyStart + nextSection.index : body.length).trim();
+  for (const section of ["§39:", "§40:", "§51:", "§55:"]) {
+    if (!passage.includes(section)) throw new Error("Theophrastus passage is missing " + section);
+  }
   const first = entries.slice(0, 15), second = entries.slice(15);
-  return "# Fontes ceteri — loci Latini\n\n## De lapidibus et animalibus {#theophrastus-lapis-armenus}\n\n" +
+  return "# Fontes ceteri — loci Latini\n\n## De lapidibus et animalibus\n\n" + passage + "\n\n" +
     first.map((entry) => "- [" + entry.title + "](" + entry.href + ")").join("\n") +
     "\n\n## De margaritis aliisque rebus\n\n" +
     second.map((entry) => "- [" + entry.title + "](" + entry.href + ")").join("\n");
@@ -749,7 +758,13 @@ function collectionMarkdown(body) {
 function prepareLatinSource(inputFile, body, raw) {
   const links = extractExternalLinks(body, raw);
   if (inputFile === "Other Sources - Latin.md") {
-    return { markdown: collectionMarkdown(body), links, preview: "Collectio locorum ex fontibus antiquis de gemmis et margaritis." };
+    const markdown = collectionMarkdown(body);
+    const embeddedUrls = new Set([...markdown.matchAll(/\[[^\]]+\]\((https?:\/\/[^)]+)\)/g)].map((match) => match[1]));
+    return {
+      markdown,
+      links: links.filter((entry) => !embeddedUrls.has(entry.url)),
+      preview: "Collectio locorum ex fontibus antiquis de gemmis et margaritis.",
+    };
   }
   const marker = latinSourceStarts[inputFile];
   if (!marker) throw new Error("No Latin text start marker for " + inputFile);
