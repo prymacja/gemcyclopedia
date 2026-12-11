@@ -242,6 +242,30 @@ def read_html(path: Path) -> ArticleParser:
     return parser
 
 
+def bump_content_index_cache_version() -> tuple[int, int | None]:
+    pattern = re.compile(rb"content-index\.js\?v=(\d+)")
+    page_paths = [
+        path for path in ROOT.rglob("*.html")
+        if not safe_rel(path).startswith((".git/", ".agents/", "tmp/"))
+    ]
+    versions = []
+    for path in page_paths:
+        versions.extend(int(value) for value in pattern.findall(path.read_bytes()))
+    if not versions:
+        return 0, None
+
+    next_version = max(versions) + 1
+    replacement = f"content-index.js?v={next_version}".encode("ascii")
+    changed = 0
+    for path in page_paths:
+        original = path.read_bytes()
+        updated, count = pattern.subn(replacement, original)
+        if count and updated != original:
+            path.write_bytes(updated)
+            changed += 1
+    return changed, next_version
+
+
 def category_for(page_id: str, old_category: str | None = None) -> str:
     prefix = page_id.split("/", 1)[0]
     if prefix == "Metals":
@@ -518,7 +542,12 @@ def main() -> int:
         )
 
     serialized = "window.GEMCYCLOPEDIA_DATA = " + json.dumps(result, ensure_ascii=False, separators=(",", ":")) + ";\n"
-    INDEX_PATH.write_text(serialized, encoding="utf-8")
+    existing_index = INDEX_PATH.read_text(encoding="utf-8-sig") if INDEX_PATH.exists() else ""
+    if existing_index != serialized:
+        changed_pages, next_version = bump_content_index_cache_version()
+        INDEX_PATH.write_text(serialized, encoding="utf-8")
+        if next_version is not None:
+            print(f"Updated content-index cache URL to v{next_version} in {changed_pages} HTML pages.")
     print(
         f"Built {len(pages)} searchable pages, {len(links)} outgoing and "
         f"{len(backlinks)} backlink lists, "
