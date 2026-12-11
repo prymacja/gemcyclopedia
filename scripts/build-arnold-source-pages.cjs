@@ -144,9 +144,8 @@ function pageHtml({ locale, title, description, content }) {
 <aside class="right-rail"><div class="rail-card"><h2 data-i18n="contents">${polish ? "Na tej stronie" : "On this page"}</h2><nav class="toc"></nav></div></aside></div></body></html>`;
 }
 
-function card(title, href, summary, locale) {
-  const type = locale === "pl" ? "Pełny tekst" : "Full text";
-  return `<a class="index-card" href="${href}"><span class="index-card-title">${escapeHtml(title)}</span><span class="index-card-summary">${escapeHtml(summary)}</span><small>${type}</small></a>`;
+function card(title, href, summary) {
+  return `<a class="index-card" href="${href}"><span class="index-card-title">${escapeHtml(title)}</span><span class="index-card-summary">${escapeHtml(summary)}</span></a>`;
 }
 
 function updateIndex(locale, title, summary) {
@@ -156,7 +155,7 @@ function updateIndex(locale, title, summary) {
   const arnoldCard = new RegExp(`<a class="index-card" href="${escapedHref}">[\\s\\S]*?<\\/a>`, "g");
   html = html.replace(arnoldCard, "");
 
-  const newCard = card(title, encodeURI(file), summary, locale);
+  const newCard = card(title, encodeURI(file), summary);
   const alphaSection = /(<section class="alpha-group" id="letter-a">[\s\S]*?<div class="index-grid">)([\s\S]*?)(<\/div><\/section>)/;
   const sectionMatch = html.match(alphaSection);
   if (sectionMatch) {

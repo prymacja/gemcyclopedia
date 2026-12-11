@@ -562,35 +562,6 @@ const latinDisplayTitles = {
   "Thomas Cantimpre - Liber de natura rerum IV.15, IV.58, IV.61 - Latin.md": "Thomas Cantimpratensis — Liber de natura rerum, capita selecta IV.15, IV.58 et IV.61",
 };
 
-const latinScopeLabels = {
-  "Aelian - De natura animalium IV.17 and XV.8 - Latin.md": "Loci selecti",
-  "Albertus - Book of Minerals - Latin.md": "Textus integer",
-  "Ambrose - Hexaemeron V.33 - Latin.md": "Locus selectus",
-  "Arnoldus Saxo - De gemmarum virtutibus - Latin.md": "Textus integer",
-  "Augustine - City of God XXI.4 - Latin.md": "Capitulum integrum",
-  "Bartholomaeus - De proprietatibus rerum Book XVI - Latin.md": "Liber XVI integer",
-  "Bartholomaeus - De proprietatibus rerum XIII.26 and XVIII.68 - Latin.md": "Loci selecti",
-  "Aberdeen Bestiary - Fire Stones and Magnes - Latin.md": "Loci selecti",
-  "Solinus - Collectanea rerum memorabilium - Latin.md": "Opus integrum",
-  "Pliny - Naturalis historia - Latin.md": "Loci selecti",
-  "Camillo Leonardi - Speculum Lapidum cited entries - Latin.md": "Loci selecti",
-  "Anonymous - De duodecim lapidibus PL 40 - Latin.md": "Textus integer",
-  "Epiphanius - On the Twelve Gemstones - Latin.md": "Epistula integra",
-  "Anonymous - De duodecim lapidibus Collectanea pseudo-Bedae - Latin.md": "Excerpta",
-  "Other Sources - Latin.md": "Collectio",
-  "Hildegard - Physica Stones - Latin.md": "Liber IV integer",
-  "Jacques de Vitry - Historia orientalis, cited passages 88 and 90 - Latin.md": "Loci selecti",
-  "Isidore - Etymologies - Latin.md": "Liber XVI integer et loci selecti",
-  "Marbodus - De lapidibus - Latin.md": "Textus integer",
-  "Ovid - Metamorphoses XV.391-417 - Latin.md": "Excerptum",
-  "Physiologus Version Y - Piroboli and Lapis Indicus - Latin.md": "Loci selecti",
-  "Thomas Aquinas - De operationibus occultis naturae - Latin.md": "Epistula integra",
-  "Thomas Cantimpre - Liber de natura rerum IV.15, IV.58, IV.61 - Latin.md": "Capita selecta",
-  "Thomas Cantimpre - Liber de natura rerum - Latin.md": "Liber XIV integer et loci selecti",
-  "Anonymous - De duodecim lapidibus Glossa Ordinaria - Latin.md": "Textus integer · testis Sangallensis 74",
-  "Tractatus de herbis - Latin.md": "Excerpta",
-};
-
 const latinSourceStarts = {
   "Arnoldus Saxo - De gemmarum virtutibus - Latin.md": "Ad tollendas plurimorum ambiguitates",
   "Anonymous - De duodecim lapidibus Collectanea pseudo-Bedae - Latin.md": "### Chrysolithus",
@@ -839,7 +810,7 @@ function buildIndex(pages) {
   const nav = letters.map((letter) => "<a href=\"#letter-" + letter.toLowerCase() + "\">" + letter + "</a>").join("");
   const groups = letters.map((letter) => {
     const cards = sorted.filter((page) => page.title.normalize("NFKD").replace(/[^A-Za-z]/g, "").charAt(0).toUpperCase() === letter)
-      .map((page) => "<a class=\"index-card\" href=\"" + escapeHtml(encodeURI(page.file)) + "\"><span class=\"index-card-title\">" + escapeHtml(page.title) + "</span><span class=\"index-card-summary\">" + escapeHtml(page.summary || "") + "</span><small>" + escapeHtml(page.scopeLabel) + "</small></a>").join("");
+      .map((page) => "<a class=\"index-card\" href=\"" + escapeHtml(encodeURI(page.file)) + "\"><span class=\"index-card-title\">" + escapeHtml(page.title) + "</span><span class=\"index-card-summary\">" + escapeHtml(page.summary || "") + "</span></a>").join("");
     return "<section class=\"alpha-group\" id=\"letter-" + letter.toLowerCase() + "\"><h2>" + letter + "</h2><div class=\"index-grid\">" + cards + "</div></section>";
   }).join("");
   return `<!DOCTYPE html>
@@ -932,8 +903,6 @@ function main() {
     const outputFile = outputFileFor(inputFile);
     const id = mapping?.id || `Texts/Latin/${slug(firstHeading(body, frontMatter.title || inputFile))}`;
     const title = latinDisplayTitles[inputFile] || firstHeading(body, frontMatter.title || inputFile.replace(/\.md$/i, ""));
-    const scopeLabel = latinScopeLabels[inputFile];
-    if (!scopeLabel) throw new Error("No scope label for published Latin source: " + inputFile);
     const prepared = prepareLatinSource(inputFile, body, raw);
     const description = prepared.preview || title;
     const canonicalArnoldEntries = inputFile === "Arnoldus Saxo - De gemmarum virtutibus - Latin.md"
@@ -944,7 +913,7 @@ function main() {
     content += "\n" + simpleSourceLinks(frontMatter.author, title, prepared.links);
     const outputPath = path.join(outputDir, outputFile);
     fs.writeFileSync(outputPath, shell({ title, description, pageId: id, content, hasLocaleMap: Boolean(mapping) }), "utf8");
-    pages.push({ id, file: outputFile, title, author: frontMatter.author || "", summary: prepared.preview || "", scopeLabel });
+    pages.push({ id, file: outputFile, title, author: frontMatter.author || "", summary: prepared.preview || "" });
     if (mapping) routeMap[mapping.id] = `la/Texts/${outputFile}`;
   }
   publishedLatinSourcePages(pages, routeMap);
