@@ -1,7 +1,7 @@
 import json
 import re
 from pathlib import Path
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Doctype
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "scripts" / "data"
@@ -83,7 +83,14 @@ def make_page(locale, page_id, title, intro, sections, target):
     if page:
         page.string = TEXTS[locale]["kind"]
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(str(soup), encoding="utf-8")
+    write_html(target, soup)
+
+
+def write_html(path, soup):
+    for node in list(soup.contents):
+        if isinstance(node, Doctype):
+            node.extract()
+    path.write_text("<!DOCTYPE html>\n" + str(soup).lstrip(), encoding="utf-8")
 
 
 def entry_count_label(locale, count):
@@ -122,7 +129,7 @@ def update_index(locale, cards):
         d = soup.new_tag("span", **{"class": "index-card-summary"}); d.string = summary
         a.extend([t, d]); grid.append(a)
     count.string = entry_count_label(locale, len(soup.select(".alpha-group a.index-card")))
-    path.write_text("<!DOCTYPE html>\n" + str(soup), encoding="utf-8")
+    write_html(path, soup)
 
 def main():
     cards = {"en": [], "pl": []}

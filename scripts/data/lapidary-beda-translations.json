@@ -3,36 +3,108 @@
     "title": "On Twelve Stones — Pseudo-Bedan Collectanea",
     "intro": "This anonymous short lapidary survives in the Excerptiones or Collectanea transmitted under Bede’s name. The translation follows the Latin text printed in Patrologia Latina 94, columns 551D–552A, as transcribed on Latin Wikisource. The proposed Irish origin and late seventh-century date are scholarly hypotheses. The historical stone names and unusual claims of the text are retained; they should not be read as secure identifications of modern minerals.",
     "sections": [
-      {"heading": "Chrysolithus", "text": "Chrysolithus is a stone whose light is hidden by daylight: it is fiery by night but pale by day."},
-      {"heading": "Sapphirus", "text": "Sapphirus resembles gemstones, but it is not six-sided. It is found in the Red Sea and, when struck by the sun’s rays, emits a fiery brilliance."},
-      {"heading": "Sardius", "text": "Sardius is a purple stone which snakes are said to fear because of its brilliance."},
-      {"heading": "Asbestus", "text": "Asbestus is tinged blood-red by the sun itself. They say that, once kindled, it cannot be extinguished."},
-      {"heading": "Hyacinthus", "text": "Hyacinthus is said to respond to the breezes and to calm weather."},
-      {"heading": "Carbunculus", "text": "Carbunculus is reddish in colour and pleasing to the eyes. It radiates brilliance from afar, but is not visible close at hand."},
-      {"heading": "Cerdamios", "text": "Cerdamios is brilliant beneath the open sky, but indoors it is blue in colour."},
-      {"heading": "Chrysoprasus", "text": "Chrysoprasus gives off a light as though gold and purple were mingled together. Eagles are fond of it."},
-      {"heading": "Beryllus", "text": "Beryllus is covered by a golden cloud and has six sides. It is said to burn the person who holds it in the hand."},
-      {"heading": "Smaragdus", "text": "Smaragdus is said to be purple in colour and similar to hyacinthus in its power; people believe that it sets lunar motions in movement."},
-      {"heading": "Sardonyx", "text": "Sardonyx is a stone of little value, black in colour, and nurtured in deep waters."},
-      {"heading": "Achates", "text": "Achates is a stone sparkling with golden spots. It protects against scorpions and, when taken into the mouth, quenches thirst."}
+      {
+        "heading": "Chrysolithus",
+        "text": "Chrysolithus is a stone that daylight hides: it is fiery by night but pale by day."
+      },
+      {
+        "heading": "Sapphirus",
+        "text": "Sapphirus resembles gemstones, but it is not six-sided. It is found in the Red Sea and, when struck by the sun’s rays, emits a fiery brilliance."
+      },
+      {
+        "heading": "Sardius",
+        "text": "Sardius is a purple stone which snakes are said to fear because of its brilliance."
+      },
+      {
+        "heading": "Asbestus",
+        "text": "Asbestus is tinged blood-red by the sun itself. They say that, once kindled, it cannot be extinguished."
+      },
+      {
+        "heading": "Hyacinthus",
+        "text": "Hyacinthus is said to respond to the breezes and to calm weather."
+      },
+      {
+        "heading": "Carbunculus",
+        "text": "Carbunculus is reddish in colour and pleasing to the eyes. It radiates brilliance from afar, but is not visible close at hand."
+      },
+      {
+        "heading": "Cerdamios",
+        "text": "Cerdamios is brilliant beneath the open sky, but indoors it is blue in colour."
+      },
+      {
+        "heading": "Chrysoprasus",
+        "text": "Chrysoprasus gives off a light as though gold and purple were mingled together. Eagles are fond of it."
+      },
+      {
+        "heading": "Beryllus",
+        "text": "Beryllus is covered by a golden cloud and has six sides. It is said to burn the person who holds it in the hand."
+      },
+      {
+        "heading": "Smaragdus",
+        "text": "Smaragdus is said to be purple in colour and similar to hyacinthus in its power; people believe that it sets the moon in motion."
+      },
+      {
+        "heading": "Sardonyx",
+        "text": "Sardonyx is a stone of little value, black in colour, and nurtured in deep waters."
+      },
+      {
+        "heading": "Achates",
+        "text": "Achates is a stone sparkling with golden spots. It protects against scorpions and, when taken into the mouth, quenches thirst."
+      }
     ]
   },
   "pl": {
     "title": "O dwunastu kamieniach — Collectanea przypisywane Bedzie",
     "intro": "To krótkie anonimowe lapidarium zachowało się w zbiorze Excerptiones, zwanym również Collectanea, przekazywanym pod imieniem Bedy. Przekład oparto na łacińskim tekście wydrukowanym w Patrologia Latina 94, kolumny 551D–552A, w transkrypcji łacińskich Wikiźródeł. Proponowane irlandzkie pochodzenie i datowanie na koniec VII wieku pozostają hipotezami badawczymi. Zachowano dawne nazwy kamieni i osobliwe twierdzenia tekstu; nie należy ich traktować jako pewnych identyfikacji współczesnych minerałów.",
     "sections": [
-      {"heading": "Chrysolithus", "text": "Chrysolithus jest kamieniem, którego blask skrywa światło dzienne: nocą jest ognisty, za dnia zaś blady."},
-      {"heading": "Sapphirus", "text": "Sapphirus przypomina kamienie szlachetne, lecz nie jest sześciokątny. Znajduje się go w Morzu Czerwonym; gdy padają nań promienie słońca, wydaje ognisty blask."},
-      {"heading": "Sardius", "text": "Sardius jest kamieniem purpurowej barwy, którego węże, jak powiadają, lękają się z powodu jego blasku."},
-      {"heading": "Asbestus", "text": "Asbestus zabarwia się krwistą czerwienią od samego słońca. Powiadają, że raz rozpalonego nie sposób ugasić."},
-      {"heading": "Hyacinthus", "text": "O hyacinthus powiadają, że reaguje na powiewy wiatru i pogodę bezchmurną."},
-      {"heading": "Carbunculus", "text": "Carbunculus ma barwę czerwonawą i jest miły dla oczu. Z daleka promieniuje blaskiem, z bliska zaś go nie widać."},
-      {"heading": "Cerdamios", "text": "Cerdamios lśni pod gołym niebem, w domu zaś ma barwę błękitną."},
-      {"heading": "Chrysoprasus", "text": "Chrysoprasus wydaje światło, jak gdyby zmieszano złoto z purpurą. Upodobały go sobie orły."},
-      {"heading": "Beryllus", "text": "Beryllus okrywa złoty obłok i ma on sześć boków. Powiadają, że parzy tego, kto trzyma go w dłoni."},
-      {"heading": "Smaragdus", "text": "O smaragdus mówią, że ma barwę purpurową, a mocą przypomina hyacinthus; sądzą też, że wzbudza on ruchy księżycowe."},
-      {"heading": "Sardonyx", "text": "Sardonyx jest kamieniem małej wartości, czarnej barwy, żywionym w głębokich wodach."},
-      {"heading": "Achates", "text": "Achates jest kamieniem mieniącym się złotymi cętkami. Chroni przed skorpionami, a wzięty do ust gasi pragnienie."}
+      {
+        "heading": "Chrysolithus",
+        "text": "Chrysolithus jest kamieniem, którego blask skrywa światło dzienne: nocą jest ognisty, za dnia zaś blady."
+      },
+      {
+        "heading": "Sapphirus",
+        "text": "Sapphirus przypomina kamienie szlachetne, lecz nie ma sześciu kątów. Znajduje się go w Morzu Czerwonym; gdy padają nań promienie słońca, wydaje ognisty blask."
+      },
+      {
+        "heading": "Sardius",
+        "text": "Sardius jest kamieniem purpurowej barwy, którego węże, jak powiadają, lękają się z powodu jego blasku."
+      },
+      {
+        "heading": "Asbestus",
+        "text": "Asbestus zabarwia się krwistą czerwienią od samego słońca. Powiadają, że raz rozpalonego nie sposób ugasić."
+      },
+      {
+        "heading": "Hyacinthus",
+        "text": "O hyacinthus powiadają, że reaguje na powiewy wiatru i pogodę bezchmurną."
+      },
+      {
+        "heading": "Carbunculus",
+        "text": "Carbunculus ma barwę czerwonawą i jest miły dla oczu. Z daleka promieniuje blaskiem, z bliska zaś go nie widać."
+      },
+      {
+        "heading": "Cerdamios",
+        "text": "Cerdamios lśni pod gołym niebem, w domu zaś ma barwę błękitną."
+      },
+      {
+        "heading": "Chrysoprasus",
+        "text": "Chrysoprasus wydaje światło, jak gdyby zmieszano złoto z purpurą. Upodobały go sobie orły."
+      },
+      {
+        "heading": "Beryllus",
+        "text": "Złoty obłok okrywa kamień zwany beryllus, który ma sześć kątów. Powiadają, że parzy tego, kto trzyma go w dłoni."
+      },
+      {
+        "heading": "Smaragdus",
+        "text": "O smaragdus mówią, że ma barwę purpurową, a mocą przypomina hyacinthus; sądzą też, że wzbudza on ruchy księżycowe."
+      },
+      {
+        "heading": "Sardonyx",
+        "text": "Sardonyx jest kamieniem małej wartości, czarnej barwy, żywionym w głębokich wodach."
+      },
+      {
+        "heading": "Achates",
+        "text": "Achates jest kamieniem mieniącym się złotymi cętkami. Chroni przed skorpionami, a wzięty do ust gasi pragnienie."
+      }
     ]
   }
 }
